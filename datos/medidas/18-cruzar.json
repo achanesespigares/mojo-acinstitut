@@ -1,0 +1,1 @@
+{"que":"un millón de veces, en ns","como":"nueve ejecuciones, la mediana","procesador":"Intel(R) Xeon(R) Processor @ 2.30GHz","nucleos":2,"mojo":"1.3.0","fecha":"2026-12-24","medianas":{"raiz-python":171976011,"raiz-mojo":1573257,"suma-objeto":43896706,"numpy-uno-a-uno":34429387,"numpy-vista":1214074,"numpy-sum":591095}}

@@ -1,0 +1,7 @@
+18.1 6.283185307179586 6.283185307179586
+18.2 module 'math' has no attribute 'raiz'
+18.3 10
+18.4 20 20
+NumPy 2.5.3
+7
+siete

@@ -215,7 +215,7 @@ def traza(prog):
 if __name__ == "__main__":
     mal = 0
     for p in sorted((RAIZ / "programas").glob("*.mojo")):
-        if p.name[:2] in ("13", "15", "16", "17"): continue          # estos se miden, no se trazan: herramientas/medir.py
+        if p.name[:2] in ("13", "15", "16", "17", "18", "20", "cu"): continue          # estos se miden, no se trazan: herramientas/medir.py
         d = traza(p); f = RAIZ / "datos/trazas" / (p.stem + ".json"); nuevo = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         if "--comprobar" in sys.argv:
             ok = f.exists() and f.read_text() == nuevo; mal += not ok; print("bien" if ok else "DISTINTO", p.name)

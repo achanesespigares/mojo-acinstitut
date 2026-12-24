@@ -1,4 +1,4 @@
-"""Compila y ejecuta los programas de medida de la parte IV y guarda lo que sale en datos/medidas/*.json.
+"""Compila y ejecuta los programas de medida de las partes IV y V y guarda lo que sale en datos/medidas/*.json.
 
     MOJO=…/mojo MOJO_MAX=…/mojo python3 herramientas/medir.py [13] [15] [16] [17]
 
@@ -137,4 +137,32 @@ def cap17():
     print("  ", median(f), median(c), cache, {k: round(median(v), 1) for k, v in e.items()})
 
 
-for c in sys.argv[1:] or ["13", "15", "16", "17"]: globals()["cap" + c]()
+def cap18():
+    filas = [l.split("|") for l in compila("herramientas/medidas/18-frontera.mojo", MAX)().splitlines()]
+    guarda("18-frontera", "qué variable nace en cada línea de 18-python-1, su tipo en Mojo y lo que hay detrás en Python", "herramientas/medidas/18-frontera.mojo",
+           codigo=(RAIZ / "programas/18-python-1.mojo").read_text().rstrip(), pasos=[dict(linea=int(l), nombre=n, tipo=t, bytes=int(b or 0), clase=c, valor=v) for l, n, t, b, c, v in filas])
+    m = sueltas("herramientas/medidas/18-cruzar.mojo", MAX, 9)
+    guarda("18-cruzar", "un millón de veces, en ns", "nueve ejecuciones, la mediana", medianas=m); print("  ", m)
+
+
+def cap19():
+    corridas = [json.loads(subprocess.run([str(Path(MAX).parent / "python"), str(RAIZ / "herramientas/medidas/19-comparar.py")], check=True, capture_output=True, text=True).stdout) for _ in range(5)]
+    m = lambda f: median(f(c) for c in corridas)
+    d = dict(python=corridas[0]["python"], numpy=corridas[0]["numpy"],
+             primos=[dict(n=x["n"], hay=x["hay"], python=m(lambda c: c["primos"][i]["python"]), mojo=m(lambda c: c["primos"][i]["mojo"])) for i, x in enumerate(corridas[0]["primos"])],
+             doble={k: m(lambda c: c["doble"][k]) for k in ("python", "mojo")}, cuadrados={k: m(lambda c: c["cuadrados"][k]) for k in ("python", "numpy", "mojo")})
+    guarda("19-comparar", "ns por llamada desde Python: contar primos, un viaje casi vacío y la suma de los cuadrados de un millón de decimales", "cinco ejecuciones; en cada una, la mediana de 15", **d); print("  ", d)
+
+
+def cap20():
+    filas = [l.split() for l in compila("herramientas/medidas/20-bloques.mojo", MAX)().splitlines()]
+    guarda("20-bloques", "lo que calcula cada hilo del programa 20-gpu-1, hecho en el procesador de uno en uno", "herramientas/medidas/20-bloques.mojo",
+           bloques=4, por_bloque=4, n=14, hilos=[dict(bloque=int(b), hilo=int(h), i=int(i), a=a, b=x, c=c) for b, h, i, a, x, c in filas])
+    # el mismo programa, compilado para tres familias de GPU: no se ejecuta, pero se ve lo que recibiría la tarjeta
+    for gpu in ("sm_80", "gfx942", "apple-m4"):
+        subprocess.run([MAX, "build", "--target-accelerator", gpu, str(RAIZ / "programas/20-gpu-1.mojo"), "-o", str(DIR / gpu)], check=True, capture_output=True); print("  compila para", gpu)
+    texto = (DIR / "sm_80").read_bytes().decode("latin-1"); ini = texto.index(".visible .entry"); cuerpo = texto[texto.index("{", ini) + 1:texto.index("\n}", ini)]
+    (RAIZ / "datos/medidas/20-nvidia.ptx").write_text(re.sub(r"gpu_1?_?\w*_param_", "param_", re.sub(r"\[\w+_param_", "[param_", cuerpo)).strip("\n") + "\n")
+
+
+for c in sys.argv[1:] or ["13", "15", "16", "17", "18", "19", "20"]: globals()["cap" + c]()

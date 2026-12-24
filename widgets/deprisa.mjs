@@ -1,7 +1,7 @@
-// deprisa.mjs · Visualizadores de medidas de la parte IV del libro de Mojo (AC Institut · anywidget para MyST / Jupyter Book 2)
+// deprisa.mjs · Visualizadores de las partes IV y V del libro de Mojo (AC Institut · anywidget para MyST / Jupyter Book 2)
 // No calcula tiempos ni resultados: dibuja lo que midieron los programas de herramientas/medidas (datos/medidas/*.json, los escribe herramientas/medir.py).
 // Directiva: {"archivo":"datos/medidas/13-medidas.json","tipo":"medidas","titulo":"…","etiqueta":"…","idea":"…","notas":["paso 1","paso 2", …]}
-// Tipos: medidas (13) · tandas (15) · hilos y carrera (16) · lineas y escalera (17). Con varias corridas o modos, salen botones para elegir.
+// Tipos: medidas (13) · tandas (15) · hilos y carrera (16) · lineas y escalera (17) · frontera (18) · comparar (19) · gpu (20). Con varias corridas o modos, salen botones para elegir.
 const ESTILOS = `
 .dp{
   --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#6B6B6B; --filete:#9A9A9A; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111; --azul:#2B4C8C;
@@ -38,11 +38,17 @@ const ESTILOS = `
 .dp-rejilla{ display:grid; gap:3px; padding:12px; } .dp-rejilla b{ aspect-ratio:1; min-width:0; border:1.5px solid var(--fila); background:#fff; font-size:0; } .dp-rejilla b.par{ background:#EFEFEF; } .dp-rejilla b.vista{ background:#D9C3C9; border-color:#C9A9B1; } .dp-rejilla b.linea{ border-color:var(--acento); border-width:2px; } .dp-rejilla b.ahora{ background:var(--acento); border-color:var(--acento); }
 .dp-marcador{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--fila); } .dp-marcador div{ padding:8px 12px; } .dp-marcador div + div{ border-left:1px solid var(--fila); } .dp-marcador i{ display:block; font:500 12.5px/1.3 var(--texto); color:var(--banda); } .dp-marcador b{ font:600 20px/1.3 var(--mono); }
 .dp-esc{ padding:12px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 10px; align-items:center; font:500 13.5px/1.2 var(--mono); } .dp-esc > span{ text-align:right; } .dp-esc > div{ display:flex; align-items:center; gap:8px; height:22px; } .dp-esc u{ height:100%; background:var(--filete); text-decoration:none; } .dp-esc .hoy u{ background:var(--acento); } .dp-esc .aun{ color:transparent; } .dp-esc .aun u{ background:none; }
+.dp-cod{ margin:0; padding:6px 0; background:var(--fondo); font:400 13.5px/1.75 var(--mono); overflow:auto; border:0; border-radius:0; } .dp-cod span{ display:block; white-space:pre; padding:0 12px; min-width:max-content; } .dp-cod span i{ display:inline-block; width:2.4ch; margin-right:12px; text-align:right; color:var(--banda); font-style:normal; } .dp-cod .activa{ background:color-mix(in srgb,var(--acento) 20%,#fff); }
+.dp-front{ display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); margin-top:12px; border:2px solid var(--tinta); } .dp-front h5{ margin:0; padding:7px 12px; font:600 13px/1.25 var(--titulo); color:#fff; background:var(--acento); } .dp-front h5.m{ background:var(--tinta); } .dp-front h5.py{ background:var(--azul); }
+.dp-front > div{ min-height:58px; padding:8px 12px; border-top:1px solid var(--fila); min-width:0; } .dp-front > div b{ display:block; font:600 14px/1.4 var(--mono); overflow-wrap:anywhere; } .dp-front > div i{ font:500 13px/1.3 var(--mono); color:var(--azul); font-style:normal; } .dp-front .fl{ display:grid; place-items:center; padding:0; font:600 18px/1 var(--titulo); background:var(--fondo); } .dp-front .aun *{ color:transparent; } .dp-front .nueva{ background:color-mix(in srgb,var(--acento) 14%,#fff); }
+.dp-carrera{ padding:14px 12px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 12px; align-items:center; font:600 14px/1.2 var(--titulo); } .dp-carrera div{ display:flex; align-items:center; gap:8px; height:34px; font:600 14px/1 var(--mono); white-space:nowrap; } .dp-carrera u{ height:100%; min-width:2px; text-decoration:none; background:var(--azul); } .dp-carrera .m u{ background:var(--acento); }
+.dp-tarj{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:12px; } @container (max-width:560px){ .dp-tarj{ grid-template-columns:repeat(2,minmax(0,1fr)); } } .dp-tarj > div{ border:1.5px solid var(--tinta); } .dp-tarj h5{ margin:0; padding:5px 8px; font:600 13px/1.3 var(--titulo); background:var(--fondo); } .dp-tarj p{ display:flex; justify-content:space-between; gap:6px; padding:6px 8px; border-top:1px solid var(--fila); font:500 13px/1.3 var(--mono); } .dp-tarj p span{ color:var(--banda); font-family:var(--texto); } .dp-tarj p.on b{ color:var(--acento); } .dp-tarj p.nada b{ color:var(--banda); font-weight:500; }
 .dp:fullscreen{ overflow:auto; margin:0; border-radius:0; font-size:20px; padding:24px 32px; } .dp:fullscreen .dp-tit{ font-size:26px; } .dp:fullscreen .dp-barras{ height:52vh; } .dp:fullscreen .dp-lineas, .dp:fullscreen .dp-esc{ font-size:19px; } .dp:fullscreen .dp-rejilla{ max-width:1100px; }
 `;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const md = t => String(t).split("`").map((s, i) => i % 2 ? "<code>" + esc(s) + "</code>" : esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("");
 const miles = n => { const [e, d] = String(n).split("."); return (e.length > 4 ? e.replace(/\B(?=(\d{3})+$)/g, " ") : e) + (d ? "," + d : ""); };
+const tiempo = ns => ns < 1000 ? miles(Math.round(ns)) + " ns" : ns < 1e6 ? miles((ns / 1000).toFixed(ns < 1e4 ? 1 : 0)) + " µs" : miles((ns / 1e6).toFixed(ns < 1e7 ? 1 : 0)) + " ms";
 const ms = us => (us / 1000).toFixed(1).replace(".", ",") + " ms";
 const barra = (a, b, vino) => '<div class="dp-barra' + (vino ? " vino" : "") + '"><span>' + a + "</span><span>" + b + "</span></div>";
 const MEMO = new Map(), DATOS = new Map();
@@ -116,6 +122,23 @@ const TIPOS = {
     pinta(D, o, k) {
       const T = Math.max(...D.escalera.map(e => e.ns)), [a, b] = this.tramos[k];
       return '<div class="dp-caja">' + barra("Lo que ocupa la lista", "lo que tarda cada lectura") + '<div class="dp-esc">' + D.escalera.map(e => { const c = e.kb > b ? "aun" : e.kb >= a ? "hoy" : ""; return '<span class="' + c + '">' + (e.kb < 1024 ? e.kb + " KB" : e.kb / 1024 + " MB") + '</span><div class="' + c + '"><u style="width:calc((100% - 74px) * ' + e.ns / T + ')"></u>' + miles(e.ns) + " ns</div>"; }).join("") + "</div></div>";
+    } },
+  frontera: {
+    pasos: D => D.pasos.length, datos: () => ({}),
+    pinta(D, o, k) {
+      const p = D.pasos[k], vs = D.pasos.filter(x => x.nombre), van = D.pasos.slice(0, k + 1).filter(x => x.nombre).length, sale = p.nombre ? "" : p.valor;
+      return '<div class="dp-caja">' + barra("Mojo", "línea " + p.linea, true) + '<pre class="dp-cod">' + D.codigo.split("\n").map((l, i) => '<span class="' + (i + 1 === p.linea ? "activa" : "") + '"><i>' + (i + 1) + "</i>" + (esc(l) || " ") + "</span>").join("") + '</pre></div><div class="dp-front"><h5>En Mojo</h5><h5 class="m"></h5><h5 class="py">En Python</h5>' +
+        vs.map((x, i) => { const c = i >= van ? " aun" : i === van - 1 && p.nombre ? " nueva" : "", obj = x.tipo === "PythonObject"; return '<div class="' + c + '"><b>' + esc(x.nombre) + (obj ? "" : " = " + esc(x.valor)) + "</b><i>" + esc(x.tipo) + '</i></div><div class="fl' + (obj ? c : "") + '"><span>' + (obj ? "→" : "") + '</span></div><div class="' + (obj ? c : "") + '">' + (obj ? "<b>" + esc(x.valor) + "</b><i>" + esc(x.clase) + "</i>" : "") + "</div>"; }).join("") + '</div><div class="dp-caja" style="margin-top:12px">' + barra("En la pantalla", "") + '<div class="dp-lineas" style="min-height:0">' + (sale || "&nbsp;") + "</div></div>";
+    } },
+  comparar: {
+    pasos: D => D.primos.length, datos: () => ({}),
+    nota(D, o, k) { const x = D.primos[k], z = x.python / x.mojo; return "Primos que hay antes de " + miles(x.n) + ": **" + miles(x.hay) + "**. Mojo tarda **" + (z < 10 ? miles(z.toFixed(1).replace(/\.0$/, "")) : Math.round(z)) + " veces menos**." + (k === 0 ? " Aquí casi no hay nada que calcular: lo que se ve es, sobre todo, lo que cuesta llamar." : k === D.primos.length - 1 ? " Un viaje largo, y muchísimo trabajo a la llegada." : ""); },
+    pinta(D, o, k) { const x = D.primos[k]; return '<div class="dp-caja">' + barra("primos(" + miles(x.n) + ")", "lo que tarda una llamada") + '<div class="dp-carrera"><span>Python</span><div><u style="width:calc((100% - 84px) * 1)"></u>' + tiempo(x.python) + '</div><span>Mojo</span><div class="m"><u style="width:calc((100% - 84px) * ' + x.mojo / x.python + ')"></u>' + tiempo(x.mojo) + "</div></div></div>"; } },
+  gpu: {
+    pasos: () => 4, datos: () => ({}),
+    pinta(D, o, k) {
+      const t = h => k === 0 ? ["hilo " + h.hilo, ""] : k === 1 ? [h.bloque + " · 4 + " + h.hilo, "i = " + h.i] : k === 2 ? [h.c === "-" ? "i = " + h.i : "i = " + h.i, h.c === "-" ? "nada" : +h.a + " y " + +h.b] : ["c[" + h.i + "]", h.c === "-" ? "nada" : h.c];
+      return '<div class="dp-caja">' + barra("4 bloques de 4 hilos", ["cada hilo sabe quién es", "y calcula su sitio", "lee sus dos números", "y escribe la suma"][k]) + '<div class="dp-tarj">' + Array.from({ length: D.bloques }, (_, b) => "<div><h5>Bloque " + b + "</h5>" + D.hilos.filter(h => h.bloque === b).map(h => { const [x, y] = t(h); return '<p class="' + (k > 1 && h.c === "-" ? "nada" : k ? "on" : "") + '"><span>' + x + "</span><b>" + (y || " ") + "</b></p>"; }).join("") + "</div>").join("") + "</div></div>";
     } },
 };
 

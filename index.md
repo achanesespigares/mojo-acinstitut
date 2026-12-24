@@ -12,7 +12,7 @@ En cada capítulo hay programas cortos, y debajo de cada uno, un visualizador: a
 ```
 
 :::{note} Un libro que está creciendo
-Ya se puede leer las cuatro primeras partes. El resto va llegando. Todo usa **Mojo 1.3**.
+Ya se puede leer las cinco primeras partes. El resto va llegando. Todo usa **Mojo 1.3**.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -46,6 +46,10 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 16. [Varios hilos](capitulos/16-hilos.md) (A fondo)
 17. [La memoria cerca](capitulos/17-cerca.md) (A fondo)
 
-**Parte V · Con el resto del mundo**: Python desde Mojo, Mojo desde Python, leer un programa para GPU.
+**Parte V · Con el resto del mundo**
+
+18. [Python desde Mojo](capitulos/18-usar-python.md)
+19. [Mojo desde Python](capitulos/19-desde-python.md)
+20. [Leer un programa para GPU](capitulos/20-gpu.md) (A fondo)
 
 **Parte VI · Proyectos**: contar las palabras del Quijote, el conjunto de Mandelbrot.
