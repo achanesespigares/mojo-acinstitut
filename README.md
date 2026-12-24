@@ -1,0 +1,39 @@
+# Mirar y ver · Mojo · cómo piensa tu código
+
+Libro de Mojo para quien ya sabe algo de Python. Forma parte de la colección «Mirar y ver»: Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo») y publicación en GitHub Pages, en <https://mojo.antonychanes.com>.
+
+El libro está creciendo. Hecho y comprobado con **Mojo 1.3**.
+
+## Estructura
+
+```
+myst.yml                      configuración e índice
+index.md                      portada
+capitulos/                    un fichero por capítulo
+programas/                    los programas que enseñan los visualizadores
+widgets/datos.mjs             el visualizador de datos: tipo, bytes, valor, dueña y montón
+widgets/carriles.mjs          el visualizador de SIMD
+widgets/{rutas,hilo}.mjs      el interruptor de rutas y los enlaces a los otros libros
+datos/trazas/                 lo que vio el depurador de Mojo, línea a línea
+herramientas/trazar.py        ejecuta los programas en el depurador y escribe las trazas
+herramientas/vista.py         una vista previa del libro en una sola página
+comprobaciones/               lo que afirma el texto y no sale en un visualizador, con su salida
+comprobaciones/errores/       programas que no deben compilar
+estilo/                       piel AC Institut
+.github/workflows/            publicación automática
+```
+
+## Trabajar con el libro
+
+```bash
+npm ci
+npx myst start                                        # vista previa
+MOJO=/ruta/a/mojo python3 herramientas/trazar.py      # tras cambiar un programa
+MOJO=/ruta/a/mojo python3 herramientas/trazar.py --comprobar
+```
+
+Los visualizadores no calculan nada: solo enseñan las trazas.
+
+## Licencia
+
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. © Antonio Chanes Espigares · AC Institut.
