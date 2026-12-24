@@ -1,0 +1,220 @@
+// datos.mjs · Visualizador de Mojo de AC Institut (anywidget para MyST / Jupyter Book 2)
+// Recorre un programa línea a línea y enseña cada dato: su nombre, su tipo, los bytes que ocupa y lo que vale.
+// Hay una caja por función; la que está en marcha va en vino. Si el programa no compila, señala la línea y traduce el mensaje.
+// No calcula nada: los valores son los que vio el depurador de Mojo (datos/trazas/*.json, los escribe herramientas/trazar.py).
+// Cada paso enseña lo que hay DESPUÉS de ejecutar la línea marcada.
+// Directiva: {"archivo":"datos/trazas/02-variables-1.json","titulo":"…","etiqueta":"…","idea":"…",
+//             "notas":{"6":["primera vez {x}","siguientes {x}"],"4fin":"al salir del bucle"},   {x} se cambia por el valor real de x
+//             "bits":true,                      enseña también los bits de los enteros de un byte
+//             "traduce":"lo que quiere decir el error"}                                         solo si no compila
+
+const ESTILOS = `
+.dt{
+  --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#5E5E5E; --filete:#9A9A9A; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111;
+  --titulo:"Montserrat","Helvetica Neue",Arial,sans-serif; --texto:"Arimo","Liberation Sans",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font:400 15px/1.55 var(--texto); color:var(--tinta); background:#fff; container-type:inline-size;
+  display:flex; flex-direction:column; gap:16px; padding:16px; border:1px solid var(--fila); border-radius:10px; margin:1.25rem 0;
+}
+.dt *{ box-sizing:border-box; } .dt p{ margin:0; }
+.dt-cab{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.dt-tit{ font:700 18px/1.2 var(--titulo); }
+.dt-etq{ font:600 12px/1 var(--titulo); color:var(--acento); border:1.5px solid var(--acento); border-radius:6px; padding:5px 8px; }
+.dt-idea{ color:var(--sub); max-width:72ch; }
+.dt-mandos{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.dt-b{ font:600 14px/1 var(--titulo); color:var(--tinta); background:#fff; border:1px solid var(--tinta); border-radius:999px; padding:10px 15px; cursor:pointer; }
+.dt-b:hover{ background:var(--suave); } .dt-b:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+.dt-b.prim{ background:var(--acento); border-color:var(--acento); color:#fff; } .dt-b.prim:hover{ background:var(--oscuro); }
+.dt-b:disabled{ opacity:.35; cursor:default; }
+.dt-cuenta{ font:600 13px var(--titulo); color:var(--banda); }
+.dt-toggle{ font:400 14px var(--texto); display:inline-flex; gap:6px; align-items:center; margin-left:auto; }
+.dt-escena{ display:grid; gap:12px; align-items:start; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-areas:"co me" "na me" "sa me"; grid-template-rows:auto auto 1fr; }
+.dt-cod{ grid-area:co; } .dt-mem{ grid-area:me; display:flex; flex-direction:column; gap:12px; min-width:0; } .dt-narr{ grid-area:na; } .dt-pan{ grid-area:sa; }
+@container (max-width:600px){ .dt-escena{ grid-template-columns:minmax(0,1fr); grid-template-areas:"co" "na" "me" "sa"; grid-template-rows:none; } .dt-toggle{ margin-left:0; flex-basis:100%; } }
+.dt-caja{ border:2px solid var(--tinta); background:#fff; min-width:0; }
+.dt-barra{ background:var(--acento); color:#fff; padding:7px 12px; font:600 13px/1.25 var(--titulo); display:flex; justify-content:space-between; gap:8px; }
+.dt-barra span:last-child{ font-weight:500; text-align:right; }
+.dt-barra.negro{ background:var(--tinta); }
+pre.dt-codigo{ margin:0; font:400 13.5px/1.75 var(--mono); overflow:auto; max-height:min(420px,56vh); position:relative; background:var(--fondo); padding:6px 0; border:0; border-radius:0; color:var(--tinta); }
+.dt .ln{ display:flex; white-space:pre; padding-right:12px; min-width:max-content; }
+.dt .ln .no{ width:2.4ch; flex:none; text-align:right; color:var(--banda); margin:0 12px 0 8px; }
+.dt .ln.activa{ background:color-mix(in srgb,var(--acento) 20%,#fff); } .dt .ln.activa .no{ color:var(--tinta); font-weight:600; }
+.dt .ln.espera{ box-shadow:inset 4px 0 0 var(--filete); }
+.dt .kw{ color:var(--acento); font-weight:600; } .dt .cl{ color:#2B4C8C; font-weight:500; }
+.dt .aqui{ text-decoration:underline wavy var(--acento); text-decoration-thickness:1.5px; text-underline-offset:4px; font-weight:600; }
+.dt-narr{ min-height:6em; padding:10px 12px; background:var(--suave); }
+.dt-narr code, .dt-idea code, .dt-dice code{ font:500 13.5px var(--mono); background:#fff; color:var(--tinta); padding:0 3px; border-radius:3px; }
+.dt-fun{ border:2px solid var(--tinta); background:#fff; }
+.dt-fun.marcha{ border-color:var(--acento); }
+.dt-fun.quieta{ border:2px dashed var(--fila); } .dt-fun.quieta .dt-barra{ background:var(--fondo); color:var(--banda); }
+.dt-datos{ display:flex; flex-direction:column; }
+.dt-dato{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; align-items:center; padding:9px 12px; border-top:1px solid var(--fila); }
+.dt-dato:first-child{ border-top:0; }
+.dt-dato > b{ font:600 14px/1.2 var(--mono); }
+.dt-dato > i{ font:400 13px/1.2 var(--texto); color:var(--banda); font-style:normal; grid-row:2; }
+.dt-dato > i code{ font:500 13px var(--mono); color:#2B4C8C; background:none; padding:0; }
+.dt-valor{ grid-row:1 / span 2; grid-column:2; justify-self:end; font:600 15px/1.25 var(--mono); min-width:58px; max-width:100%; text-align:center; padding:8px 10px; border:1.5px solid var(--tinta); background:#fff; overflow-wrap:anywhere; }
+.dt-dato.nueva .dt-valor{ border-color:var(--acento); background:color-mix(in srgb,var(--acento) 18%,#fff); }
+.dt-dato.aun > b, .dt-dato.aun > i, .dt-dato.aun > i code{ color:#767676; } .dt-dato.aun .dt-valor{ border:1.5px dashed var(--fila); color:transparent; }
+.dt-dato.ancha .dt-valor{ grid-row:3; grid-column:1 / -1; justify-self:start; margin-top:4px; }
+.dt-bytes{ grid-column:1 / -1; display:flex; gap:3px; margin-top:5px; align-items:center; }
+.dt-bytes u{ width:9px; height:9px; background:var(--acento); text-decoration:none; } .dt-dato.aun .dt-bytes u{ background:var(--fila); }
+.dt-bits{ grid-column:1 / -1; display:flex; gap:3px; margin-top:6px; font:600 13px/1 var(--mono); }
+.dt-bits s{ text-decoration:none; width:24px; height:26px; display:grid; place-items:center; border:1.5px solid var(--filete); } .dt-bits s.uno{ background:var(--acento); border-color:var(--acento); color:#fff; }
+.dt-dato.aun .dt-bits s{ color:transparent; border-color:var(--fila); background:none; }
+.dt-nada{ padding:10px 12px; color:var(--banda); font-size:14px; }
+.dt-sal{ margin:0; padding:10px 14px; background:#fff; border:0; font:500 13.5px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--tinta); }
+.dt-tapado{ padding:14px; margin:12px; border:1.5px dashed var(--filete); color:var(--sub); text-align:center; font:600 14px var(--titulo); border-radius:6px; }
+.dt-dice{ padding:12px 14px; display:flex; flex-direction:column; gap:10px; }
+.dt-dice .orig{ font:500 13.5px/1.5 var(--mono); overflow-wrap:anywhere; } .dt-dice .es{ border-left:4px solid var(--acento); padding-left:12px; }
+.dt.falla .dt-escena{ grid-template-columns:minmax(0,1fr); grid-template-areas:"co" "me" "sa"; }
+.dt:fullscreen{ overflow:auto; margin:0; border-radius:0; font-size:19px; padding:24px 32px; }
+.dt:fullscreen pre.dt-codigo{ font-size:20px; max-height:none; } .dt:fullscreen .dt-valor{ font-size:21px; } .dt:fullscreen .dt-dato > b{ font-size:19px; } .dt:fullscreen .dt-dato > i{ font-size:16px; }
+.dt:fullscreen .dt-sal{ font-size:18px; } .dt:fullscreen .dt-tit{ font-size:26px; }
+`;
+
+const PLANTILLA = `
+<div class="dt" tabindex="-1">
+  <div class="dt-cab"><span class="dt-tit"></span><span class="dt-etq"></span></div>
+  <p class="dt-idea"></p>
+  <div class="dt-mandos">
+    <button type="button" class="dt-b dt-atras" aria-label="Paso anterior">◀</button>
+    <button type="button" class="dt-b prim dt-sigue">Paso ▶</button>
+    <button type="button" class="dt-b dt-play">Reproducir</button>
+    <button type="button" class="dt-b dt-proy" title="Pantalla completa, para clase">Proyectar</button>
+    <span class="dt-cuenta"></span>
+    <label class="dt-toggle"><input type="checkbox" class="dt-pred"> Modo predicción</label>
+  </div>
+  <div class="dt-escena">
+    <div class="dt-caja dt-cod"><div class="dt-barra"><span>Mojo</span><span class="dt-donde"></span></div><pre class="dt-codigo"></pre></div>
+    <p class="dt-narr" aria-live="polite"></p>
+    <div class="dt-mem"></div>
+    <div class="dt-caja dt-pan"><div class="dt-barra negro"><span>En la pantalla</span><span></span></div><pre class="dt-sal"></pre></div>
+  </div>
+</div>`;
+
+const BYTES = { Int: 8, Float64: 8, Bool: 1, Int8: 1, UInt8: 1, String: 24, Lista: 24 };   // size_of de cada tipo en Mojo 1.3
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const md = t => String(t).split("`").map((s, i) => i % 2 ? "<code>" + esc(s) + "</code>" : esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("");
+const CLAVES = /("[^"]*")|\b(def|var|for|in|if|elif|else|while|return|raises|try|except|break|continue|struct|trait|comptime|from|import|and|or|not|True|False)\b/g;
+const colorea = l => l.split(/("[^"]*")/).map((t, i) => i % 2 ? '<span class="cl">' + esc(t) + "</span>" : esc(t).replace(CLAVES, (m, a, k) => k ? '<span class="kw">' + k + "</span>" : m)).join("");
+const uno = (x, tipo) => typeof x === "boolean" ? (x ? "True" : "False") : tipo === "Float64" && Number.isInteger(x) ? x + ".0" : String(x);   // como lo escribe Mojo
+const valor = x => x.clase === "texto" ? '"' + x.valores[0] + '"' : x.clase === "lista" ? "[" + x.valores.map(v => uno(v, x.tipo)).join(", ") + "]" : uno(x.valores[0], x.tipo);
+const tipoDe = x => x.clase === "lista" ? "List[" + x.tipo + "]" : x.tipo;
+const MEMO = new Map(), DATOS = new Map();   // el tema de MyST puede volver a montar el visualizador: el paso se guarda aquí
+
+function funciones(codigo) {                 // [{nombre, desde, hasta, vars:[…]}] en el orden del programa
+  const L = codigo.split("\n"), F = [];
+  L.forEach((t, i) => {
+    let m;
+    if ((m = /^def (\w+)\((.*?)\)/.exec(t))) { if (F.length) F.at(-1).hasta = i; F.push({ nombre: m[1], desde: i + 1, hasta: L.length, vars: [...m[2].matchAll(/(\w+):/g)].map(a => ({ n: a[1], s: 4, l: i + 1 })) }); }
+    else if ((m = /^(\s*)(var|for) (\w+)/.exec(t)) && F.length && !F.at(-1).vars.some(v => v.n === m[3])) F.at(-1).vars.push({ n: m[3], s: m[1].length + (m[2] === "for" ? 4 : 0), l: i + 1 });
+  });
+  return F;
+}
+
+function pasosDe(D, F) {
+  // El depurador se para ANTES de cada línea. El paso k enseña lo que hay después de ejecutarla: lo que se ve en la
+  // parada siguiente, más lo que ya estaba y sigue en su bloque (la traza deja de apuntar una variable tras su último uso).
+  const L = D.codigo.split("\n"), P = D.pasos, sal = [], visto = {}, sangria = t => t.length - t.trimStart().length;
+  const deLinea = l => F.find(f => l >= f.desde && l <= f.hasta).nombre;
+  const pila = p => p.pila ? [...p.pila].reverse().map((q, i, a) => ({ f: q.funcion, v: i === a.length - 1 ? p.variables : q.variables || {} })) : [{ f: p.linea ? deLinea(p.linea) : F.at(-1).nombre, v: p.variables }];
+  // sigue a la vista si la línea está en su bloque, y si al saltar a la siguiente (sig) no se ha cerrado ese bloque
+  const mantiene = (f, viejas, linea, sig) => Object.fromEntries(Object.entries(viejas).filter(([n]) => { const v = F.find(x => x.nombre === f).vars.find(v => v.n === n);
+    return v.s <= sangria(L[linea - 1]) && !L.slice(v.l, sig).some(t => t.trim() && sangria(t) < v.s); }));
+  let antes = [];
+  for (let k = 0; k < P.length - 1; k++) {
+    const linea = P[k].linea, texto = L[linea - 1], ahora = pila(P[k]), luego = P[k + 1].linea ? pila(P[k + 1]) : [{ f: ahora[0].f, v: {} }];
+    const marcos = luego.map((m, i) => {
+      const sigue = antes[i] && antes[i].f === m.f && i < ahora.length, base = sigue ? mantiene(m.f, antes[i].v, i === ahora.length - 1 ? linea : ahora.length > 1 ? P[k].pila.at(-1 - i).linea : linea, luego.length === 1 && P[k + 1].linea || 0) : {};
+      return { f: m.f, v: { ...base, ...(i < ahora.length ? ahora[i].v : {}), ...m.v } };
+    });
+    const bucle = /^\s*(for|while) /.test(texto), sig = P[k + 1].linea, dentro = sig && sig > linea && sangria(L[sig - 1]) > sangria(texto);
+    visto[linea] = (visto[linea] || 0) + 1;
+    sal.push({ linea, texto, marcos, espera: ahora.length > 1 ? P[k].pila[1].linea : 0, escrito: P[k + 1].escrito, vez: visto[linea], fin: bucle && !dentro });
+    antes = marcos;
+  }
+  return sal;
+}
+
+function pintaTodo(D, C, el, clave) {
+  el.innerHTML = "<style>" + ESTILOS + "</style>" + PLANTILLA;
+  const q = s => el.querySelector(s), raiz = q(".dt"), L = D.codigo.split("\n"), notas = C.notas || {};
+  q(".dt-tit").textContent = C.titulo || ""; q(".dt-etq").textContent = C.etiqueta || ""; q(".dt-idea").innerHTML = md(C.idea || "");
+  const proy = q(".dt-proy");
+  if (!D.pasos.length) {                                                       // no compila: se señala el sitio y se traduce
+    const m = /:(\d+):(\d+): error: ([^\n]*)/.exec(D.error), li = +m[1], col = +m[2], marca = /\n( *[~^][~^ ]*)/.exec(D.error)[1], largo = /^[~^]*/.exec(marca.slice(col - 1))[0].length || 1;
+    raiz.classList.add("falla"); q(".dt-mandos").remove(); q(".dt-narr").remove();
+    q(".dt-codigo").innerHTML = L.map((l, i) => '<span class="ln' + (i + 1 === li ? " activa" : "") + '"><span class="no">' + (i + 1) + "</span><span>" + (i + 1 === li ? esc(l.slice(0, col - 1)) + '<span class="aqui">' + esc(l.slice(col - 1, col - 1 + largo)) + "</span>" + esc(l.slice(col - 1 + largo)) : colorea(l) || " ") + "</span></span>").join("");
+    q(".dt-donde").textContent = "no compila: línea " + li;
+    q(".dt-mem").innerHTML = '<div class="dt-caja"><div class="dt-barra negro"><span>El compilador</span><span></span></div><div class="dt-dice"><p class="orig" lang="en">error: ' + esc(m[3]) + '</p><p class="es">' + md(C.traduce || "") + "</p></div></div>";
+    q(".dt-sal").innerHTML = '<span style="color:#5E5E5E;font-family:Arimo,Arial,sans-serif">Nada. El programa no ha llegado a empezar.</span>';
+    return () => {};
+  }
+  const F = funciones(D.codigo), P = pasosDe(D, F), N = P.length, tipos = {};
+  P.forEach(p => p.marcos.forEach(m => Object.entries(m.v).forEach(([n, x]) => { tipos[m.f + "." + n] = x; })));
+  let k = 0, oculto = false, timer = null;
+  const ya = MEMO.get(clave); if (ya) { k = ya.k; oculto = ya.oculto; q(".dt-pred").checked = ya.pred; }
+
+  function pinta() {
+    const p = P[k], ant = k ? P[k - 1].marcos : [], arriba = p.marcos.at(-1);
+    q(".dt-codigo").innerHTML = L.map((l, i) => '<span class="ln' + (i + 1 === p.linea ? " activa" : i + 1 === p.espera ? " espera" : "") + '"><span class="no">' + (i + 1) + "</span><span>" + (colorea(l) || " ") + "</span></span>").join("");
+    const act = q(".dt-codigo .activa"), caja = q(".dt-codigo");
+    if (act && caja.scrollHeight > caja.clientHeight) caja.scrollTop = act.offsetTop - caja.clientHeight / 3;
+    q(".dt-donde").textContent = "línea " + p.linea;
+    let nota = (p.fin && notas[p.linea + "fin"]) || notas[p.linea] || "";
+    if (Array.isArray(nota)) nota = nota[Math.min(p.vez, nota.length) - 1];
+    nota = nota.replace(/\{(\w+)\}/g, (m, n) => { for (const f of [...p.marcos].reverse()) if (f.v[n]) return valor(f.v[n]); return m; });
+    q(".dt-narr").innerHTML = md(oculto ? "¿Qué cambiará al ejecutar esta línea? Piénsalo y pulsa **Paso ▶**." : nota);
+    q(".dt-mem").innerHTML = F.map(f => {
+      const i = p.marcos.findIndex(m => m.f === f.nombre), m = p.marcos[i], marcha = m && m === arriba, va = ant.find(a => a.f === f.nombre);
+      const filas = f.vars.filter(v => tipos[f.nombre + "." + v.n]).map(v => {
+        const t = tipos[f.nombre + "." + v.n], x = m && m.v[v.n], y = va && va.v[v.n], b = BYTES[t.clase === "lista" ? "Lista" : t.tipo];
+        const nueva = x && (!y || valor(x) !== valor(y) || new RegExp("^\\s*(var |for )?" + v.n + "\\b[^(]*=").test(p.texto) && marcha);
+        return '<div class="dt-dato' + (x ? nueva ? " nueva" : "" : " aun") + (t.clase === "lista" ? " ancha" : "") + '"><b>' + esc(v.n) + "</b><i><code>" + esc(tipoDe(t)) + "</code> · " + b + (b > 1 ? " bytes" : " byte") + '</i><span class="dt-valor">' + (x ? esc(valor(x)) : "–") + "</span>" +
+          (C.bits && t.bits ? '<span class="dt-bits" aria-label="bits">' + (x || t).bits.split("").map(c => '<s class="' + (x && c === "1" ? "uno" : "") + '">' + c + "</s>").join("") + "</span>" :
+            '<span class="dt-bytes" aria-hidden="true">' + "<u></u>".repeat(b) + "</span>") + "</div>";
+      }).join("");
+      const estado = !m ? "sin llamar" : marcha ? "en marcha" : "espera";
+      return '<div class="dt-fun' + (m ? marcha ? " marcha" : "" : " quieta") + '"><div class="dt-barra' + (marcha ? "" : " negro") + '"><span>' + esc(f.nombre) + "</span><span>" + (F.length > 1 ? estado : "sus datos") + '</span></div><div class="dt-datos">' +
+        (oculto && marcha ? '<div class="dt-tapado">¿Qué habrá aquí?</div>' : filas || '<div class="dt-nada">No guarda ningún dato.</div>') + "</div></div>";
+    }).join("");
+    const total = D.salida.replace(/\n$/, "").split("\n"), van = total.slice(0, oculto ? (k ? P[k - 1].escrito : 0) : p.escrito);
+    q(".dt-sal").textContent = total.map((t, j) => van[j] ?? " ").join("\n");
+    MEMO.set(clave, { k, oculto, pred: q(".dt-pred").checked });
+    q(".dt-cuenta").textContent = "Paso " + (k + 1) + " de " + N;
+    q(".dt-atras").disabled = k === 0; q(".dt-sigue").disabled = k === N - 1 && !oculto;
+  }
+  const para = () => { clearInterval(timer); timer = null; q(".dt-play").textContent = "Reproducir"; };
+  function avanza() { if (oculto) oculto = false; else if (k < N - 1) { k++; oculto = q(".dt-pred").checked; } pinta(); }
+  q(".dt-sigue").addEventListener("click", () => { para(); avanza(); });
+  q(".dt-atras").addEventListener("click", () => { para(); oculto = false; if (k) k--; pinta(); });
+  q(".dt-pred").addEventListener("change", () => { oculto = false; pinta(); });
+  q(".dt-play").addEventListener("click", () => {
+    if (timer) return para();
+    if (k === N - 1) { k = 0; pinta(); }
+    q(".dt-play").textContent = "Pausa";
+    timer = setInterval(() => { avanza(); if (oculto || k === N - 1) para(); }, 2600);
+  });
+  if (!document.fullscreenEnabled || !raiz.requestFullscreen) proy.remove();
+  else proy.addEventListener("click", () => { document.fullscreenElement || (raiz.getRootNode() || {}).fullscreenElement ? document.exitFullscreen() : raiz.requestFullscreen().then(() => raiz.focus()).catch(() => {}); });
+  raiz.addEventListener("keydown", e => {
+    if (e.target.matches("input") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); q(".dt-sigue").click(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); q(".dt-atras").click(); }
+  });
+  pinta();
+  return para;
+}
+
+function render({ model, el }) {
+  const g = n => model.get(n), archivo = g("archivo"), C = Object.fromEntries(["titulo", "etiqueta", "idea", "notas", "bits", "traduce"].map(n => [n, g(n)]));
+  if (DATOS.has(archivo)) return pintaTodo(DATOS.get(archivo), C, el, archivo);
+  el.textContent = "Cargando el visualizador…";
+  let limpia = null;
+  fetch(new URL("../" + archivo, import.meta.url))
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(D => { DATOS.set(archivo, D); limpia = pintaTodo(D, C, el, archivo); })
+    .catch(e => { el.textContent = "No se ha podido cargar el visualizador (" + archivo + "): " + e.message; });
+  return () => { if (limpia) limpia(); };
+}
+export default { render };

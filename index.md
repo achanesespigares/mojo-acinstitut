@@ -1,0 +1,35 @@
+---
+title: Mirar y ver · Mojo
+subtitle: cómo piensa tu código
+---
+
+Mojo se escribe casi como Python y puede correr como C. Este libro enseña qué hay que saber para conseguirlo.
+
+En cada capítulo hay programas cortos, y debajo de cada uno, un visualizador: avanzas línea a línea y ves cada dato, su tipo, cuánto ocupa y cuánto vale.
+
+```{anywidget} ./widgets/rutas.mjs
+{}
+```
+
+:::{note} Un libro que está creciendo
+Ya se puede leer la primera parte entera y un capítulo de la cuarta. El resto va llegando. Todo usa **Mojo 1.3**.
+:::
+
+Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
+
+**Parte I · Primeros pasos**
+
+1. [De Python a Mojo](capitulos/01-python.md)
+2. [Variables y tipos](capitulos/02-variables.md)
+3. [Decidir y repetir](capitulos/03-decidir.md)
+4. [Funciones](capitulos/04-funciones.md)
+
+**Parte II · De quién es cada dato**: valores y copias, prestar y cambiar, dar un dato, cuándo muere un dato.
+
+**Parte III · Dar forma a los datos**: tus propios tipos, listas y diccionarios, *traits*, cálculo al compilar.
+
+**Parte IV · Ir deprisa**: medir antes de correr, [varios números a la vez](capitulos/14-simd.md), vectorizar un bucle, varios hilos, la memoria cerca.
+
+**Parte V · Con el resto del mundo**: Python desde Mojo, Mojo desde Python, leer un programa para GPU.
+
+**Parte VI · Proyectos**: contar las palabras del Quijote, el conjunto de Mandelbrot.
