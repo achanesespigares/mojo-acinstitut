@@ -11,8 +11,8 @@ En cada capítulo hay programas cortos, y debajo de cada uno, un visualizador: a
 {}
 ```
 
-:::{note} Un libro que está creciendo
-Ya se puede leer las cinco primeras partes. El resto va llegando. Todo usa **Mojo 1.3**.
+:::{note} Con qué versión
+Todos los programas se han ejecutado con **Mojo 1.3**. Es un lenguaje joven y cambia deprisa: si algo no te compila, mira primero tu versión.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -52,4 +52,7 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 19. [Mojo desde Python](capitulos/19-desde-python.md)
 20. [Leer un programa para GPU](capitulos/20-gpu.md) (A fondo)
 
-**Parte VI · Proyectos**: contar las palabras del Quijote, el conjunto de Mandelbrot.
+**Parte VI · Proyectos**
+
+21. [Las palabras del Quijote](capitulos/21-quijote.md)
+22. [El conjunto de Mandelbrot](capitulos/22-mandelbrot.md)

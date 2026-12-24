@@ -6,3 +6,4 @@ _templates/
 __pycache__/
 vista/
 __mojocache__/
+*.pgm

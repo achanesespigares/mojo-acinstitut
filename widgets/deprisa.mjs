@@ -1,7 +1,7 @@
-// deprisa.mjs · Visualizadores de las partes IV y V del libro de Mojo (AC Institut · anywidget para MyST / Jupyter Book 2)
+// deprisa.mjs · Visualizadores de las partes IV, V y VI del libro de Mojo (AC Institut · anywidget para MyST / Jupyter Book 2)
 // No calcula tiempos ni resultados: dibuja lo que midieron los programas de herramientas/medidas (datos/medidas/*.json, los escribe herramientas/medir.py).
 // Directiva: {"archivo":"datos/medidas/13-medidas.json","tipo":"medidas","titulo":"…","etiqueta":"…","idea":"…","notas":["paso 1","paso 2", …]}
-// Tipos: medidas (13) · tandas (15) · hilos y carrera (16) · lineas y escalera (17) · frontera (18) · comparar (19) · gpu (20). Con varias corridas o modos, salen botones para elegir.
+// Tipos: medidas (13) · tandas (15) · hilos y carrera (16) · lineas y escalera (17) · frontera (18) · comparar (19) · gpu (20) · corte y etapas (21) · orbita y caen (22). Con varias corridas o modos, salen botones para elegir.
 const ESTILOS = `
 .dp{
   --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#6B6B6B; --filete:#9A9A9A; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111; --azul:#2B4C8C;
@@ -43,6 +43,10 @@ const ESTILOS = `
 .dp-front > div{ min-height:58px; padding:8px 12px; border-top:1px solid var(--fila); min-width:0; } .dp-front > div b{ display:block; font:600 14px/1.4 var(--mono); overflow-wrap:anywhere; } .dp-front > div i{ font:500 13px/1.3 var(--mono); color:var(--azul); font-style:normal; } .dp-front .fl{ display:grid; place-items:center; padding:0; font:600 18px/1 var(--titulo); background:var(--fondo); } .dp-front .aun *{ color:transparent; } .dp-front .nueva{ background:color-mix(in srgb,var(--acento) 14%,#fff); }
 .dp-carrera{ padding:14px 12px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 12px; align-items:center; font:600 14px/1.2 var(--titulo); } .dp-carrera div{ display:flex; align-items:center; gap:8px; height:34px; font:600 14px/1 var(--mono); white-space:nowrap; } .dp-carrera u{ height:100%; min-width:2px; text-decoration:none; background:var(--azul); } .dp-carrera .m u{ background:var(--acento); }
 .dp-tarj{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:12px; } @container (max-width:560px){ .dp-tarj{ grid-template-columns:repeat(2,minmax(0,1fr)); } } .dp-tarj > div{ border:1.5px solid var(--tinta); } .dp-tarj h5{ margin:0; padding:5px 8px; font:600 13px/1.3 var(--titulo); background:var(--fondo); } .dp-tarj p{ display:flex; justify-content:space-between; gap:6px; padding:6px 8px; border-top:1px solid var(--fila); font:500 13px/1.3 var(--mono); } .dp-tarj p span{ color:var(--banda); font-family:var(--texto); } .dp-tarj p.on b{ color:var(--acento); } .dp-tarj p.nada b{ color:var(--banda); font-weight:500; }
+.dp-bytes{ display:flex; flex-wrap:wrap; gap:4px; padding:14px 12px 10px; } .dp-bytes span{ width:42px; text-align:center; } .dp-bytes b{ display:grid; place-items:center; height:36px; border:1.5px solid var(--filete); font:600 15px/1 var(--mono); } .dp-bytes i{ display:block; font:400 11.5px/1.5 var(--mono); color:var(--banda); font-style:normal; } .dp-bytes .va b{ background:color-mix(in srgb,var(--acento) 18%,#fff); border-color:var(--acento); } .dp-bytes .hoy b{ background:var(--acento); border-color:var(--acento); color:#fff; } .dp-bytes .fin b{ background:var(--fondo); }
+.dp-pila{ padding:12px; display:flex; flex-direction:column; gap:6px; } .dp-pila h5{ margin:6px 0 0; display:flex; justify-content:space-between; gap:8px; font:600 14px/1.3 var(--titulo); } .dp-pila h5 span:last-child{ font-family:var(--mono); } .dp-pila .aun{ color:var(--banda); font-weight:500; } .dp-pila > div{ display:flex; height:30px; background:var(--fondo); } .dp-pila u{ text-decoration:none; height:100%; } .dp-ley{ display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px 12px 12px; border-top:1px solid var(--fila); font-size:13.5px; } .dp-ley span::before{ content:""; display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; background:var(--c); }
+.dp-lienzo{ position:relative; line-height:0; } .dp-lienzo img{ width:100%; height:auto; display:block; margin:0; } .dp-lienzo svg{ position:absolute; inset:0; width:100%; height:100%; }
+.dp-ocho{ padding:12px; display:grid; gap:4px; grid-template-columns:auto repeat(8,minmax(0,1fr)); font:600 13px/1 var(--mono); align-items:center; } .dp-ocho i{ font:500 12px/1.2 var(--texto); font-style:normal; color:var(--banda); text-align:center; } .dp-ocho b{ height:150px; position:relative; background:var(--fondo); } .dp-ocho b u{ position:absolute; left:0; right:0; bottom:0; background:var(--acento); } .dp-ocho b u.ya{ background:var(--filete); } .dp-ocho b s{ position:absolute; left:0; right:0; text-decoration:none; background:repeating-linear-gradient(45deg,#fff 0 4px,var(--fila) 4px 6px); }
 .dp:fullscreen{ overflow:auto; margin:0; border-radius:0; font-size:20px; padding:24px 32px; } .dp:fullscreen .dp-tit{ font-size:26px; } .dp:fullscreen .dp-barras{ height:52vh; } .dp:fullscreen .dp-lineas, .dp:fullscreen .dp-esc{ font-size:19px; } .dp:fullscreen .dp-rejilla{ max-width:1100px; }
 `;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -140,6 +144,44 @@ const TIPOS = {
       const t = h => k === 0 ? ["hilo " + h.hilo, ""] : k === 1 ? [h.bloque + " · 4 + " + h.hilo, "i = " + h.i] : k === 2 ? [h.c === "-" ? "i = " + h.i : "i = " + h.i, h.c === "-" ? "nada" : +h.a + " y " + +h.b] : ["c[" + h.i + "]", h.c === "-" ? "nada" : h.c];
       return '<div class="dp-caja">' + barra("4 bloques de 4 hilos", ["cada hilo sabe quién es", "y calcula su sitio", "lee sus dos números", "y escribe la suma"][k]) + '<div class="dp-tarj">' + Array.from({ length: D.bloques }, (_, b) => "<div><h5>Bloque " + b + "</h5>" + D.hilos.filter(h => h.bloque === b).map(h => { const [x, y] = t(h); return '<p class="' + (k > 1 && h.c === "-" ? "nada" : k ? "on" : "") + '"><span>' + x + "</span><b>" + (y || " ") + "</b></p>"; }).join("") + "</div>").join("") + "</div></div>";
     } },
+  corte: {
+    ritmo: 1700, pasos: D => D.pasos.length, datos: () => ({}),
+    nota(D, o, k) {
+      const p = D.pasos[k], b = D.bytes[p.j];
+      if (p.que === "letra") return p.mide === 2 ? "Un **195**: es la primera mitad de una letra con tilde, o de una ñ. Se avanza **dos** bytes de golpe." : "El " + b + " está entre 97 y 122: es una letra. `j` avanza uno.";
+      if (p.que === "palabra") return (p.j < D.bytes.length ? "El " + b + " no es una letra. " : "") + "La palabra va del " + p.i + " al " + (p.j - 1) + ": **" + p.palabra + "**. Se apunta, y se sigue desde ahí.";
+      return "El " + b + " no es una letra, y no hay ninguna palabra a medias. Se pasa al siguiente.";
+    },
+    pinta(D, o, k) {
+      const p = D.pasos[k], ya = D.pasos.slice(0, k + 1).filter(x => x.que === "palabra"), letras = []; let i = 0;
+      while (i < D.bytes.length) { const n = D.bytes[i] < 128 ? 1 : 2, t = new TextDecoder().decode(new Uint8Array(D.bytes.slice(i, i + n))); letras.push(t === " " ? "␣" : t); if (n === 2) letras.push("·"); i += n; }
+      const hasta = p.que === "letra" ? p.j + p.mide : p.j;
+      return '<div class="dp-caja">' + barra("Los bytes de «" + esc(D.texto.join(" ")) + "»", "i = " + p.i + " · j = " + (p.que === "letra" ? hasta : p.j)) + '<div class="dp-bytes">' + D.bytes.map((x, n) => '<span class="' + (p.que === "letra" && n >= p.j && n < hasta || p.que === "nada" && n === p.i ? "hoy" : p.que !== "nada" && n >= p.i && n < hasta ? "va" : n < p.i ? "fin" : "") + '"><i>' + letras[n] + "</i><b>" + x + "</b><i>" + n + "</i></span>").join("") + '</div><div class="dp-marcador"><div><i>palabras encontradas</i><b>' + (ya.map(x => x.palabra).join(", ") || "–") + "</b></div><div><i>cuántas</i><b>" + ya.length + "</b></div></div></div>";
+    } },
+  etapas: {
+    pasos: D => D.versiones.length, datos: () => ({}),
+    pinta(D, o, k) {
+      const T = Math.max(...D.versiones.map(v => v.total)), col = ["#9A9A9A", "#7A1F36", "#2B4C8C", "#111"], n = ["leer", "minúsculas", "contar", "ordenar"], t = ["1 · Tal cual", "2 · Minúsculas con carriles", "3 · Sin copiar palabras", "4 · Con dos hilos"];
+      return '<div class="dp-caja">' + barra("Dónde se va el tiempo", "el Quijote entero") + '<div class="dp-pila">' + D.versiones.map((v, j) => "<h5" + (j > k ? ' class="aun"' : "") + "><span>" + t[j] + "</span><span>" + (j > k ? "" : ms(v.total)) + "</span></h5><div>" + (j > k ? "" : v.etapas.map((e, i) => '<u style="width:' + e / T * 100 + "%;background:" + col[i] + '"></u>').join("")) + "</div>").join("") + '</div><div class="dp-ley">' + n.map((x, i) => '<span style="--c:' + col[i] + '">' + x + "</span>").join("") + "</div></div>";
+    } },
+  orbita: {
+    ritmo: 420, salta: true, opciones: D => D.puntos.map((p, i) => "Punto " + (i + 1)), pasos: (D, o) => D.puntos[o].z.length, datos: () => ({}),
+    nota(D, o, k) {
+      const p = D.puntos[o], N = p.z.length, z = p.z[k], r2 = z[0] * z[0] + z[1] * z[1], par = (v, d) => "(" + v.map(x => String(+x.toFixed(d)).replace(".", ",").replace("-", "−")).join("; ") + ")", c = par(p.c, 2), aqui = par(z, 3), se = r2 > 4;
+      if (!k) return "El punto elegido es " + c + ". El viaje empieza siempre en el **0**.";
+      if (se) return "Vuelta " + k + ", en " + aqui + ". Se ha salido del círculo de radio 2, y ya no vuelve. Este punto **no** es del conjunto. Ha aguantado " + p.vueltas + " vueltas: de ahí sale su color.";
+      if (k === N - 1) return ["Se ha quedado casi quieto, en (−0,366; 0).", "Ha acabado saltando entre **cuatro** sitios, siempre en el mismo orden.", "Y así para siempre: del 0 al −1 y del −1 al 0. **Dos** sitios.", "Ha acabado dando saltos entre **ocho** sitios, siempre en el mismo orden."][o] + " Con 200 tampoco se va. Se pinta de **negro**.";
+      return "Vuelta " + k + ". El punto de antes, al cuadrado, más " + c + ": ahora está en **" + aqui + "**.";
+    },
+    pinta(D, o, k) {
+      const p = D.puntos[o], X = x => (x + 2.2) / 3.2 * 960, Y = y => (1.2 - y) / 2.4 * 720, zs = p.z.slice(0, k + 1).map(z => [X(z[0]), Y(z[1])]), u = zs.at(-1), url = new URL("../datos/medidas/22-mandelbrot.png", import.meta.url);
+      return '<div class="dp-caja">' + barra("El plano, de −2,2 a 1 y de −1,2 a 1,2", "vuelta " + k) + '<div class="dp-lienzo"><img src="' + url + '" alt="El conjunto de Mandelbrot, dibujado con las vueltas que ha contado Mojo" width="960" height="720"><svg viewBox="0 0 960 720" aria-hidden="true"><polyline points="' + zs.map(z => z.join(",")).join(" ") + '" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><polyline points="' + zs.map(z => z.join(",")).join(" ") + '" fill="none" stroke="#2B4C8C" stroke-width="3" stroke-linejoin="round"/>' + zs.map(z => '<circle cx="' + z[0] + '" cy="' + z[1] + '" r="5" fill="#fff" stroke="#2B4C8C" stroke-width="2.5"/>').join("") + '<circle cx="' + u[0] + '" cy="' + u[1] + '" r="11" fill="#2B4C8C" stroke="#fff" stroke-width="3"/><path d="M' + (X(p.c[0]) - 17) + " " + Y(p.c[1]) + "h34M" + X(p.c[0]) + " " + (Y(p.c[1]) - 17) + 'v34" stroke="#fff" stroke-width="11"/><path d="M' + (X(p.c[0]) - 14) + " " + Y(p.c[1]) + "h28M" + X(p.c[0]) + " " + (Y(p.c[1]) - 14) + 'v28" stroke="#7A1F36" stroke-width="5"/></svg></div></div>';
+    } },
+  caen: {
+    ritmo: 700, salta: true, pasos: D => Math.max(...D.vueltas) + 1, datos: () => ({}),
+    nota(D, o, k) { const v = D.vueltas, T = Math.max(...v), vivos = v.filter(x => x > k).length, caen = v.map((x, i) => x === k ? i : -1).filter(i => i >= 0);
+      return k === 0 ? "Ocho puntos vecinos, uno por carril. Salen todos a la vez." : k === T ? "Vuelta " + k + ". Se ha ido el último, y `any(dentro)` da `False`: se acaba la tanda. Lo rayado es trabajo tirado: los carriles que esperaban." : caen.length ? "Vuelta " + k + ". Se ha escapado el carril " + caen.join(" y el ") + ". Su máscara pasa a `False` y ya no suma vueltas, pero la palanca sigue bajando para todos. " + (vivos === 1 ? "Queda uno." : "Quedan " + vivos + ".") : "Vuelta " + k + ". " + (vivos === 1 ? "Uno solo, y los otros siete esperan." : "Siguen dentro " + vivos + "."); },
+    pinta(D, o, k) { const T = Math.max(...D.vueltas); return '<div class="dp-caja">' + barra("Una tanda de ocho puntos", "vuelta " + k + " de " + T) + '<div class="dp-ocho"><i>vueltas</i>' + D.vueltas.map((v, i) => { const h = Math.min(v, k) / T * 100; return '<b><u class="' + (k >= v ? "ya" : "") + '" style="height:' + h + '%"></u>' + (k > v ? '<s style="bottom:' + h + "%;height:" + (k - v) / T * 100 + '%"></s>' : "") + "</b>"; }).join("") + "<i></i>" + D.vueltas.map(v => "<i>" + Math.min(v, k) + "</i>").join("") + "<i>dentro</i>" + D.vueltas.map(v => '<i style="color:' + (k >= v ? "#6B6B6B" : "#7A1F36") + ';font-weight:700">' + (k >= v ? "no" : "sí") + "</i>").join("") + "</div></div>"; } },
 };
 
 function pintaTodo(D, C, el, clave) {

@@ -1,11 +1,11 @@
-"""Compila y ejecuta los programas de medida de las partes IV y V y guarda lo que sale en datos/medidas/*.json.
+"""Compila y ejecuta los programas de medida de las partes IV, V y VI y guarda lo que sale en datos/medidas/*.json.
 
     MOJO=…/mojo MOJO_MAX=…/mojo python3 herramientas/medir.py [13] [15] [16] [17]
 
 MOJO_MAX es un Mojo con el paquete max instalado (pip install max): hace falta para `parallelize`.
 Nada de lo que dibujan los visualizadores se calcula en el navegador: sale de aquí.
 """
-import datetime, json, os, re, subprocess, sys, tempfile
+import datetime, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 from statistics import mean, median
 
@@ -165,4 +165,70 @@ def cap20():
     (RAIZ / "datos/medidas/20-nvidia.ptx").write_text(re.sub(r"gpu_1?_?\w*_param_", "param_", re.sub(r"\[\w+_param_", "[param_", cuerpo)).strip("\n") + "\n")
 
 
-for c in sys.argv[1:] or ["13", "15", "16", "17", "18", "19", "20"]: globals()["cap" + c]()
+def corre_en(exe, *args, donde=RAIZ / "textos"):
+    return subprocess.run([str(exe), *args], check=True, capture_output=True, text=True, cwd=donde).stdout
+
+
+def reloj(orden, n=41):
+    t = []
+    for _ in range(n):
+        a = time.perf_counter(); subprocess.run(orden, check=True, capture_output=True, cwd=RAIZ / "textos"); t.append((time.perf_counter() - a) * 1e3)
+    return round(median(t), 1)
+
+
+def cap21():
+    filas = [l.split(" ") for l in compila("herramientas/medidas/21-corte.mojo")().splitlines()]
+    bytes_ = [int(f[1]) for f in filas if f[0] == "byte"]
+    guarda("21-corte", "cómo recorre el programa los bytes de «¡Él, SEÑOR!», ya en minúsculas", "herramientas/medidas/21-corte.mojo",
+           texto=next(f for f in filas if f[0] == "texto")[1:], bytes=bytes_, pasos=[dict(que=f[0], i=int(f[1]), j=int(f[2]), mide=int(f[3]), palabra=f[4] if len(f) > 4 else "") for f in filas if f[0] in ("letra", "palabra", "nada")])
+    compila("herramientas/medidas/21-etapas.mojo", MAX); exe = DIR / "21-etapas"
+    v, listas = {}, {}
+    for _ in range(41):
+        for l in corre_en(exe).splitlines(): p = l.split(); v.setdefault(p[1], []).append([int(x) for x in p[2:]])
+    for l in corre_en(exe, "lista").splitlines():
+        if l.startswith("version "): actual = listas.setdefault(l.split()[1], [])
+        else: actual.append(l)
+    assert listas["1"] == listas["2"] == listas["3"] == listas["4"] and len(listas["1"]) == 22943, "las versiones no coinciden"
+    (RAIZ / "datos/medidas/21-palabras.txt").write_text("\n".join(listas["1"]) + "\n")
+    versiones = [dict(etapas=[round(median(c)) for c in zip(*r)], total=round(median(sum(x) for x in r)), menor=min(sum(x) for x in r), mayor=sorted(sum(x) for x in r)[-3]) for r in (v[k] for k in "1234")]
+    # programas enteros, con el arranque: Python, C y Rust (los de los libros hermanos) y los dos de este
+    for p in ("programas/21-quijote-1.mojo", "programas/21-quijote-3.mojo", "programas/21-quijote-4.mojo"): compila(p, MAX)
+    py = str(Path(MAX).parent / "python"); subprocess.run(["rustc", "-O", str(RAIZ / "herramientas/medidas/21-palabras.rs"), "-o", str(DIR / "rs")], check=True, capture_output=True)
+    ordenes = dict(python=[py, str(RAIZ / "herramientas/medidas/21-palabras.py")], rust=[str(DIR / "rs")], mojo_1=[str(DIR / "21-quijote-1")], mojo_3=[str(DIR / "21-quijote-3")], mojo_4=[str(DIR / "21-quijote-4")])
+    if os.environ.get("LIBRO_C"): subprocess.run(["gcc", "-O3", os.environ["LIBRO_C"] + "/programas/26-palabras-6.c", "-o", str(DIR / "c")], check=True); ordenes["c"] = [str(DIR / "c")]
+    bien = [l.split() for l in corre_en(*ordenes["mojo_1"]).splitlines()]
+    for n, o in ordenes.items(): assert [l.split() for l in corre_en(*o).splitlines()][:11] == bien, n
+    t = {n: reloj(o) for n, o in ordenes.items()}
+    guarda("21-etapas", "las cuatro versiones por etapas (leer, minúsculas, contar y ordenar), en µs, y los programas enteros, en ms", "41 ejecuciones, la mediana", versiones=versiones, programas=t); print("  ", versiones, t)
+
+
+def cap22():
+    from PIL import Image
+    compila("herramientas/medidas/22-tiempos.mojo", MAX); exe = DIR / "22-tiempos"; ts = {}
+    for _ in range(21):
+        for l in corre_en(exe).splitlines(): n, x = l.split(); ts.setdefault(n, []).append(int(x))
+    assert set(ts.pop("distintos")) == {0}
+    m = {n: median(x) for n, x in ts.items()}
+    py = [l.split() for l in subprocess.run([str(Path(MAX).parent / "python"), str(RAIZ / "herramientas/medidas/22-mandelbrot.py")], check=True, capture_output=True, text=True).stdout.splitlines()]
+    v = [int(x) for x in corre_en(exe, "imagen").split()]
+    assert {int(p[2]) for p in py} == {sum(v)}, "no salen las mismas vueltas que en Python"
+    for p in py: m[p[0]] = round(float(p[1]) * 1000)
+    # los colores se ponen aquí; las vueltas son las de Mojo
+    from math import log
+    claro, vino, tinta = (246, 240, 238), (122, 31, 54), (17, 17, 17)
+    mezcla = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+    color = [tinta if n == 200 else mezcla(claro, vino, min(1, log(max(n, 1)) / log(60))) for n in range(201)]
+    im = Image.new("RGB", (960, 720)); im.putdata([color[n] for n in v]); im.quantize(64).save(RAIZ / "datos/medidas/22-mandelbrot.png", optimize=True)
+    orb = []
+    for l in corre_en(exe, "orbitas").splitlines():
+        p = l.split()
+        if p[0] == "c": orb.append(dict(c=[float(p[1]), float(p[2])], vueltas=int(p[3]), z=[]))
+        else: orb[-1]["z"].append([round(float(p[1]), 4), round(float(p[2]), 4)])
+    f, c = 615, 664; g = [int(l.split()[1]) for l in corre_en(exe, "tanda", str(f), str(c)).splitlines()]
+    assert g == v[f * 960 + c:f * 960 + c + 8]
+    guarda("22-orbitas", "el camino de z para seis puntos, hasta 40 vueltas", "herramientas/medidas/22-tiempos.mojo orbitas", puntos=orb)
+    guarda("22-tanda", "las vueltas de ocho puntos vecinos, y cuánto del trabajo de las tandas de ocho es útil en todo el dibujo", "herramientas/medidas/22-tiempos.mojo tanda", vueltas=g, util=round(sum(v) / sum(8 * max(v[i:i + 8]) for i in range(0, len(v), 8)), 3))
+    guarda("22-tiempos", "el dibujo de 960 × 720 con 200 vueltas como mucho, en µs", "21 ejecuciones, la mediana; Python y NumPy, una", total_vueltas=sum(v), medianas=m); print("  ", m)
+
+
+for c in sys.argv[1:] or ["13", "15", "16", "17", "18", "19", "20", "21", "22"]: globals()["cap" + c]()

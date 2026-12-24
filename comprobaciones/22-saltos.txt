@@ -1,0 +1,4 @@
+(-0.5+0j) se repite cada 1
+(0.3+0.5j) se repite cada 4
+(-1+0j) se repite cada 2
+(0.36+0.1j) se repite cada 8
