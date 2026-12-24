@@ -1,0 +1,9 @@
+cap 5: mismo sitio True
+cap 5: tras cambiar False
+cap 5: ej 1 3 10 3
+cap 5: ej 2 [9, 2] [1, 2]
+cap 6: mayor 3
+cap 6: duplica [6, 2, 4]
+cap 7: ej 1 [5] [1, 2]
+cap 7: ej 4 con copia [3, 1, 2] [1, 2, 3]
+cap 7: ej 4 sin copia [1, 2, 3]

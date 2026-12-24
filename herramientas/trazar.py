@@ -21,9 +21,19 @@ def num(t):
     except ValueError: return None                                # NaN o basura: aún no se ha calculado
 
 def lee_variables(texto):
-    """De la salida de «frame variable» a {nombre: valor}."""
-    r = {}
-    texto = re.sub(r"= \{\n(.*?)\n\}", lambda m: "= (" + re.sub(r"\s*\(\w+\) (\[\d+\] = \w+)\n?", r"\1, ", m[1] + "\n") + ")", texto, flags=re.S)
+    """De la salida de «frame variable -L» a {nombre: valor}. Las direcciones quedan en «_dir» (la variable) y «_monton» (los elementos de una lista)."""
+    r, dirs, monton = {}, {}, {}
+    lineas, actual = [], None
+    for l in texto.splitlines():                                    # -L pone la dirección delante de cada línea
+        m = re.match(r"(0x[0-9a-f]+)?: (.*)$", l); d, l = (m[1], m[2]) if m else (None, l)
+        if n := re.match(r"\(.+?\) (\w+) = ", l): actual = n[1]; dirs[actual] = d
+        elif re.match(r"\s+\[0\] = ", l) and actual: monton.setdefault(actual, d)
+        lineas.append(l)
+    texto = "\n".join(lineas)
+    for m in re.finditer(r"^\((\w+)\) (\w+) = \{\n((?:  \w+ = .*\n)+)\}", texto, re.M):   # un struct, con sus campos
+        campos = re.findall(r'  (\w+) = "(.*)"', m[3])
+        if campos: r[m[2]] = {"clase": "objeto", "tipo": m[1], "campos": dict(campos), "valores": [v for _, v in campos]}
+    texto = re.sub(r"= \{\n(.*?)\n\}", lambda m: "= (" + re.sub(r"\s*(?:\(\w+\) )?(\[\d+\] = [\w.+-]+)\n?", r"\1, ", m[1] + "\n") + ")", texto, flags=re.S)
     for l in texto.splitlines():
         m = re.match(r"\((.+)\) (\w+) = (.*)$", l)
         if not m: continue
@@ -40,6 +50,9 @@ def lee_variables(texto):
         elif "<bool>" in tipo or tipo == "Bool": r[n] = {"clase": "logico", "tipo": "Bool", "valores": [v == "True"]}
         elif m := re.search(r"<([su])i8>", tipo): r[n] = {"clase": "numero", "tipo": "Int8" if m[1] == "s" else "UInt8", "valores": [num(v)], "bits": f"{int(v) & 255:08b}"}
         elif re.fullmatch(r"-?[\d.]+(e[+-]?\d+)?", v): r[n] = {"clase": "numero", "tipo": "Float64" if "f64" in tipo else "Int", "valores": [num(v)]}
+    for n, x in r.items():
+        x["_dir"] = dirs.get(n)
+        if x["clase"] == "lista": x["_monton"] = monton.get(n)
     return r
 
 def ambitos(cod):
@@ -47,9 +60,9 @@ def ambitos(cod):
     L = cod.split("\n"); sang = lambda i: len(L[i]) - len(L[i].lstrip())
     decl = []
     for i, l in enumerate(L):
-        if m := re.match(r"def \w+\((.*?)\)", l): decl += [(a, i, 4) for a in re.findall(r"(\w+):", m[1])]
+        if m := re.match(r"def \w+\((.*)\)", l): decl += [(a, i, 4) for a in re.findall(r"(\w+):", m[1])]
         if m := re.match(r"\s*var (\w+)", l): decl.append((m[1], i, sang(i)))
-        if m := re.match(r"\s*for (\w+) in", l): decl.append((m[1], i, sang(i) + 4))
+        if m := re.match(r"\s*for (?:ref )?(\w+) in", l): decl.append((m[1], i, sang(i) + 4))
     apunta = {m[1]: m[2] for l in L if (m := re.match(r"\s*var (\w+) = (\w+)\.unsafe_ptr\(\)", l))}
     bucles = [(i, max(j for j in range(i, len(L)) if j == i or all(sang(k) > sang(i) for k in range(i + 1, j + 1) if L[k].strip()) and L[j].strip()))
               for i, l in enumerate(L) if re.match(r"\s*for ", l)]
@@ -80,30 +93,53 @@ def traza(prog):
         exe = pathlib.Path(t) / "p"
         r = orden(MOJO, "build", "-O0", "-g2", prog, "-o", exe)
         assert exe.exists(), r.stderr
-        ejec = [i + 1 for i, l in enumerate(L) if l.startswith("    ") and l.strip()]
-        g = [f"plugin load {PAQ}/lib/libMojoLLDB.so"] + [f"breakpoint set --file {prog.name} --line {i}" for i in ejec] + ["run"]
+        con_struct = "struct " in cod                                # entonces solo se para en main y en las funciones sueltas
+        dentro = lambda i: next((L[k] for k in range(i, -1, -1) if L[k] and not L[k][0].isspace()), "").startswith("struct ")
+        ejec = [i + 1 for i, l in enumerate(L) if l.startswith("    ") and l.strip() and not dentro(i)]
+        salida = pathlib.Path(t) / "salida"
+        g = [f"plugin load {PAQ}/lib/libMojoLLDB.so"] + [f"breakpoint set --file {prog.name} --line {i}" for i in ejec] + [f"process launch -o {salida}"]
         varias = len(re.findall(r"^def ", cod, re.M)) > 1
-        for _ in range(140): g += ["frame variable"] + (["bt 4", "frame select 1", "frame variable"] if varias else []) + ["continue"]
+        for _ in range(140): g += ["frame variable -L"] + (["bt 4", "frame select 1", "frame variable -L"] if varias else []) + [f"platform shell wc -l {salida}", "continue"]
         (pathlib.Path(t) / "g").write_text("\n".join(g) + "\nquit\n")
         s = orden(PAQ / "bin/mojo-lldb", "--batch", "-s", pathlib.Path(t) / "g", exe).stdout
     vista, pasos = ambitos(cod), []
-    declarada = dict(re.findall(r"var (\w+): List\[(\w+)\]", cod))      # el depurador solo dice «List»
+    letras, ultimos = {}, set()                                     # los bloques de memoria se llaman A, B, C… por orden de aparición
+    def ordena(vs, suyas={}, quien=""):
+        """Cambia las direcciones por algo que se pueda leer: el bloque, y si es la misma variable de quien ha llamado."""
+        for n, x in vs.items():
+            d = x.pop("_dir", None); b = x.pop("_monton", None)
+            if b: x["bloque"] = b
+            if igual := [k for k, y in suyas.items() if d and y.get("_dir") == d]: x["es"] = f"{quien}.{igual[0]}"
+        return vs
+    tipo_lista = lambda n: (re.search(rf"\b{n}: List\[(\w+)\]", cod) or re.search(r"List\[(\w+)\]", cod))[1]      # el depurador solo dice «List»
     for trozo in re.split(r"Process \d+ stopped\n", s)[1:]:
         m = re.search(r"^-> (\d+)\s", trozo, re.M)
         if not m: continue
         li = int(m[1])
         if pasos and pasos[-1]["linea"] == li: continue            # varias paradas en la misma línea: vale la primera
-        partes = trozo.split("(lldb) frame variable")
-        vs = lee_variables(partes[1].split("(lldb) bt")[0]) if len(partes) > 1 else {}
+        partes = trozo.split("(lldb) frame variable -L")
+        vs = lee_variables(re.split(r"\(lldb\) (?:bt|platform)", partes[1])[0]) if len(partes) > 1 else {}
         for n, x in vs.items():
-            if x["clase"] == "lista": x["tipo"] = declarada[n]
+            if x["clase"] == "lista": x["tipo"] = tipo_lista(n)
         pasos.append({"linea": li, "variables": a_la_vista(vs, vista[li]), "todo": vs})
+        if con_struct: pasos[-1]["lineas"] = int(re.search(r"^\s*(\d+) \S*/salida", trozo, re.M)[1])
         if varias:                                                 # quién ha llamado a quién, con sus variables
             pila = re.findall(rf"frame #\d+: \S+ [^\n]*?::(\w+)\([^\n]*? at {re.escape(prog.name)}:(\d+)", trozo.split("(lldb) bt")[1].split("(lldb) frame select")[0])
             assert len(pila) <= 2, "el trazador solo mira una función y quien la llama"
             pasos[-1]["pila"] = [{"funcion": f, "linea": int(l)} for f, l in pila]
             if len(pila) == 2:
-                w = lee_variables(partes[2]); pasos[-1]["pila"][1]["variables"] = a_la_vista(w, vista[int(pila[1][1])])
+                w = lee_variables(partes[2].split("(lldb) platform")[0])
+                for n, x in w.items():
+                    if x["clase"] == "lista": x["tipo"] = tipo_lista(n)
+                ordena(vs, w, pila[1][0]); pasos[-1]["pila"][1]["variables"] = ordena(a_la_vista(w, vista[int(pila[1][1])]))
+        ordena(vs)
+        todas = [x for m in [pasos[-1]["variables"]] + [q.get("variables", {}) for q in pasos[-1].get("pila", [])] for x in m.values() if "bloque" in x]
+        ahora = {x["bloque"] for x in todas}
+        for b in [x["bloque"] for x in todas]:
+            if b not in letras or b not in ultimos: letras[b] = chr(65 + len(set(letras.values()))) if b not in letras else letras[b] + "'"
+            ultimos.add(b)
+        ultimos = ahora
+        for x in todas: x["bloque"] = letras[x["bloque"]]
         assert all(None not in v.get("valores", []) for v in pasos[-1]["variables"].values()), (prog.name, li)
     sal = sola.stdout.splitlines(True)
     # El depurador pasa de largo por algunas líneas que solo guardan un valor fijo («var suma = 0.0»). Se añaden:
@@ -132,6 +168,9 @@ def traza(prog):
         p["escrito"] = k
         if L[p["linea"] - 1].strip().startswith("print("): debe.append(hondo)
     k += len(debe)
+    if con_struct:                                                 # lo que hay escrito de verdad en cada parada
+        for p in pasos: p["escrito"] = p.pop("lineas")
+        k = len(sal)
     assert k == len(sal), f"{prog.name}: {k} print y {len(sal)} líneas"
     pasos.append({"linea": 0, "variables": {}, "escrito": k})
     d["pasos"] = pasos; return d

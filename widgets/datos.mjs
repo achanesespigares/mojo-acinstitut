@@ -6,6 +6,9 @@
 // Directiva: {"archivo":"datos/trazas/02-variables-1.json","titulo":"…","etiqueta":"…","idea":"…",
 //             "notas":{"6":["primera vez {x}","siguientes {x}"],"4fin":"al salir del bucle"},   {x} se cambia por el valor real de x
 //             "bits":true,                      enseña también los bits de los enteros de un byte
+//             "monton":true,                    enseña aparte la memoria de las listas, y de quién es cada bloque
+//             "muertes":true,                   dice cuándo deja de existir cada dato
+//             "desde":12,                       esconde las líneas anteriores del programa (ya explicadas en el texto)
 //             "traduce":"lo que quiere decir el error"}                                         solo si no compila
 
 const ESTILOS = `
@@ -52,7 +55,7 @@ pre.dt-codigo{ margin:0; font:400 13.5px/1.75 var(--mono); overflow:auto; max-he
 .dt-dato > b{ font:600 14px/1.2 var(--mono); }
 .dt-dato > i{ font:400 13px/1.2 var(--texto); color:var(--banda); font-style:normal; grid-row:2; }
 .dt-dato > i code{ font:500 13px var(--mono); color:#2B4C8C; background:none; padding:0; }
-.dt-valor{ grid-row:1 / span 2; grid-column:2; justify-self:end; font:600 15px/1.25 var(--mono); min-width:58px; max-width:100%; text-align:center; padding:8px 10px; border:1.5px solid var(--tinta); background:#fff; overflow-wrap:anywhere; }
+.dt-valor{ display:grid; place-items:center; min-height:44px; grid-row:1 / span 2; grid-column:2; justify-self:end; font:600 15px/1.25 var(--mono); min-width:58px; max-width:100%; text-align:center; padding:8px 10px; border:1.5px solid var(--tinta); background:#fff; overflow-wrap:anywhere; }
 .dt-dato.nueva .dt-valor{ border-color:var(--acento); background:color-mix(in srgb,var(--acento) 18%,#fff); }
 .dt-dato.aun > b, .dt-dato.aun > i, .dt-dato.aun > i code{ color:#767676; } .dt-dato.aun .dt-valor{ border:1.5px dashed var(--fila); color:transparent; }
 .dt-dato.ancha .dt-valor{ grid-row:3; grid-column:1 / -1; justify-self:start; margin-top:4px; }
@@ -61,6 +64,17 @@ pre.dt-codigo{ margin:0; font:400 13.5px/1.75 var(--mono); overflow:auto; max-he
 .dt-bits{ grid-column:1 / -1; display:flex; gap:3px; margin-top:6px; font:600 13px/1 var(--mono); }
 .dt-bits s{ text-decoration:none; width:24px; height:26px; display:grid; place-items:center; border:1.5px solid var(--filete); } .dt-bits s.uno{ background:var(--acento); border-color:var(--acento); color:#fff; }
 .dt-dato.aun .dt-bits s{ color:transparent; border-color:var(--fila); background:none; }
+.dt-dato.ida > b, .dt-dato.muerta > b{ text-decoration:line-through; color:var(--banda); }
+.dt-dato.ida .dt-valor, .dt-dato.muerta .dt-valor{ border:1.5px dashed var(--filete); background:none; color:var(--banda); font:600 13px/1.3 var(--titulo); }
+.dt-dato.ida.nueva .dt-valor, .dt-dato.muerta.nueva .dt-valor{ border-color:var(--acento); color:var(--acento); }
+.dt-dato.ida .dt-bytes u, .dt-dato.muerta .dt-bytes u{ background:var(--fila); }
+.dt-flecha{ display:inline-flex; align-items:center; gap:6px; } .dt-letra{ flex:none; display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 4px; background:var(--tinta); color:#fff; font:700 13px/1 var(--titulo); }
+.dt-pres{ grid-column:1 / -1; font:600 12.5px/1.3 var(--titulo); color:var(--acento); margin-top:4px; }
+.dt-monton{ border:2px solid var(--tinta); background:#fff; }
+.dt-bloque{ padding:10px 12px; border-top:1px solid var(--fila); display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 10px; align-items:center; } .dt-bloque:first-child{ border-top:0; }
+.dt-bloque p{ font-size:14px; line-height:20px; min-height:40px; display:flex; align-items:center; } .dt-bloque.libre p{ color:var(--banda); } .dt-bloque.libre .dt-letra{ background:#fff; color:var(--banda); box-shadow:inset 0 0 0 1.5px var(--filete); }
+.dt-celdas{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:4px; } .dt-celdas b{ min-width:44px; height:32px; padding:0 6px; display:grid; place-items:center; font:600 14px/1 var(--mono); border:1.5px solid var(--tinta); background:#fff; }
+.dt-celdas b.nueva{ border-color:var(--acento); background:color-mix(in srgb,var(--acento) 18%,#fff); } .dt-bloque.libre .dt-celdas b{ border:1.5px dashed var(--fila); color:transparent; }
 .dt-nada{ padding:10px 12px; color:var(--banda); font-size:14px; }
 .dt-sal{ margin:0; padding:10px 14px; background:#fff; border:0; font:500 13.5px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--tinta); }
 .dt-tapado{ padding:14px; margin:12px; border:1.5px dashed var(--filete); color:var(--sub); text-align:center; font:600 14px var(--titulo); border-radius:6px; }
@@ -92,13 +106,13 @@ const PLANTILLA = `
   </div>
 </div>`;
 
-const BYTES = { Int: 8, Float64: 8, Bool: 1, Int8: 1, UInt8: 1, String: 24, Lista: 24 };   // size_of de cada tipo en Mojo 1.3
+const BYTES = { Int: 8, Float64: 8, Bool: 1, Int8: 1, UInt8: 1, String: 24, Lista: 24, Lampara: 24 };   // size_of de cada tipo en Mojo 1.3
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const md = t => String(t).split("`").map((s, i) => i % 2 ? "<code>" + esc(s) + "</code>" : esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")).join("");
 const CLAVES = /("[^"]*")|\b(def|var|for|in|if|elif|else|while|return|raises|try|except|break|continue|struct|trait|comptime|from|import|and|or|not|True|False)\b/g;
 const colorea = l => l.split(/("[^"]*")/).map((t, i) => i % 2 ? '<span class="cl">' + esc(t) + "</span>" : esc(t).replace(CLAVES, (m, a, k) => k ? '<span class="kw">' + k + "</span>" : m)).join("");
 const uno = (x, tipo) => typeof x === "boolean" ? (x ? "True" : "False") : tipo === "Float64" && Number.isInteger(x) ? x + ".0" : String(x);   // como lo escribe Mojo
-const valor = x => x.clase === "texto" ? '"' + x.valores[0] + '"' : x.clase === "lista" ? "[" + x.valores.map(v => uno(v, x.tipo)).join(", ") + "]" : uno(x.valores[0], x.tipo);
+const valor = x => x.clase === "objeto" ? Object.entries(x.campos).map(([n, v]) => n + ': "' + v + '"').join(", ") : x.clase === "texto" ? '"' + x.valores[0] + '"' : x.clase === "lista" ? "[" + x.valores.map(v => uno(v, x.tipo)).join(", ") + "]" : uno(x.valores[0], x.tipo);
 const tipoDe = x => x.clase === "lista" ? "List[" + x.tipo + "]" : x.tipo;
 const MEMO = new Map(), DATOS = new Map();   // el tema de MyST puede volver a montar el visualizador: el paso se guarda aquí
 
@@ -106,8 +120,8 @@ function funciones(codigo) {                 // [{nombre, desde, hasta, vars:[�
   const L = codigo.split("\n"), F = [];
   L.forEach((t, i) => {
     let m;
-    if ((m = /^def (\w+)\((.*?)\)/.exec(t))) { if (F.length) F.at(-1).hasta = i; F.push({ nombre: m[1], desde: i + 1, hasta: L.length, vars: [...m[2].matchAll(/(\w+):/g)].map(a => ({ n: a[1], s: 4, l: i + 1 })) }); }
-    else if ((m = /^(\s*)(var|for) (\w+)/.exec(t)) && F.length && !F.at(-1).vars.some(v => v.n === m[3])) F.at(-1).vars.push({ n: m[3], s: m[1].length + (m[2] === "for" ? 4 : 0), l: i + 1 });
+    if ((m = /^def (\w+)\((.*)\)/.exec(t))) { if (F.length) F.at(-1).hasta = i; F.push({ nombre: m[1], desde: i + 1, hasta: L.length, vars: [...m[2].matchAll(/(?:(mut|var) )?(\w+):/g)].map(a => ({ n: a[2], s: 4, l: i + 1, modo: a[1] || "mira" })) }); }
+    else if ((m = /^(\s*)(var|for)(?: ref)? (\w+)/.exec(t)) && F.length && !F.at(-1).vars.some(v => v.n === m[3])) F.at(-1).vars.push({ n: m[3], s: m[1].length + (m[2] === "for" ? 4 : 0), l: i + 1 });
   });
   return F;
 }
@@ -123,14 +137,30 @@ function pasosDe(D, F) {
     return v.s <= sangria(L[linea - 1]) && !L.slice(v.l, sig).some(t => t.trim() && sangria(t) < v.s); }));
   let antes = [];
   for (let k = 0; k < P.length - 1; k++) {
+    const sig = P[k + 1].linea;
     const linea = P[k].linea, texto = L[linea - 1], ahora = pila(P[k]), luego = P[k + 1].linea ? pila(P[k + 1]) : [{ f: ahora[0].f, v: {} }];
     const marcos = luego.map((m, i) => {
-      const sigue = antes[i] && antes[i].f === m.f && i < ahora.length, base = sigue ? mantiene(m.f, antes[i].v, i === ahora.length - 1 ? linea : ahora.length > 1 ? P[k].pila.at(-1 - i).linea : linea, luego.length === 1 && P[k + 1].linea || 0) : {};
-      return { f: m.f, v: { ...base, ...(i < ahora.length ? ahora[i].v : {}), ...m.v } };
+      const sigue = antes[i] && antes[i].f === m.f && i < ahora.length, suya = i === ahora.length - 1 ? linea : ahora.length > 1 ? P[k].pila.at(-1 - i).linea : linea;
+      const queda = x => mantiene(m.f, x, suya, luego.length === 1 && sig || 0), base = sigue ? queda(antes[i].v) : {};
+      const v = { ...base, ...(i < ahora.length && ahora[i].f === m.f ? queda(ahora[i].v) : {}), ...m.v };
+      Object.keys(base).forEach(n => { if (base[n].ida && !new RegExp("^\\s*(var )?" + n + " = ").test(texto)) v[n] = base[n]; });   // lo dado, dado está
+      // si esta línea la cambia y el depurador ya no la ve (se acaba la vuelta), mejor nada que un valor viejo
+      const tocada = i === ahora.length - 1 && /^\s*(\w+) [-+*\/%]*= /.exec(texto)?.[1];
+      if (tocada && v[tocada] && !v[tocada].ida && !(tocada in m.v) && sig && m.f === ahora[i].f) delete v[tocada];
+      return { f: m.f, v };
     });
-    const bucle = /^\s*(for|while) /.test(texto), sig = P[k + 1].linea, dentro = sig && sig > linea && sangria(L[sig - 1]) > sangria(texto);
+    const bucle = /^\s*(for|while) /.test(texto), dentro = sig && sig > linea && sangria(L[sig - 1]) > sangria(texto);
     visto[linea] = (visto[linea] || 0) + 1;
     sal.push({ linea, texto, marcos, espera: ahora.length > 1 ? P[k].pila[1].linea : 0, escrito: P[k + 1].escrito, vez: visto[linea], fin: bucle && !dentro });
+    // Los que se han dado (a^) y los que han muerto: el depurador ya no los encuentra
+    const activo = marcos[ahora.length - 1], dado = /(\w+)\^/.exec(texto);
+    if (activo && activo.f === ahora.at(-1).f && dado && activo.v[dado[1]]) {
+      const a = /^\s*var (\w+) = \w+\^/.exec(texto), nuevo = a ? a[1] : marcos.length > ahora.length ? marcos.at(-1).f : /(\w+)\(\w+\^\)/.exec(texto)?.[1];
+      activo.v[dado[1]] = { ...activo.v[dado[1]], ida: nuevo };
+    }
+    marcos.forEach((m, i) => Object.entries(m.v).forEach(([n, x]) => {
+      if (["objeto", "lista", "texto"].includes(x.clase) && !x.ida && !(n in luego[i].v)) m.v[n] = { ...x, muerta: true };
+    }));
     antes = marcos;
   }
   return sal;
@@ -144,20 +174,25 @@ function pintaTodo(D, C, el, clave) {
   if (!D.pasos.length) {                                                       // no compila: se señala el sitio y se traduce
     const m = /:(\d+):(\d+): error: ([^\n]*)/.exec(D.error), li = +m[1], col = +m[2], marca = /\n( *[~^][~^ ]*)/.exec(D.error)[1], largo = /^[~^]*/.exec(marca.slice(col - 1))[0].length || 1;
     raiz.classList.add("falla"); q(".dt-mandos").remove(); q(".dt-narr").remove();
-    q(".dt-codigo").innerHTML = L.map((l, i) => '<span class="ln' + (i + 1 === li ? " activa" : "") + '"><span class="no">' + (i + 1) + "</span><span>" + (i + 1 === li ? esc(l.slice(0, col - 1)) + '<span class="aqui">' + esc(l.slice(col - 1, col - 1 + largo)) + "</span>" + esc(l.slice(col - 1 + largo)) : colorea(l) || " ") + "</span></span>").join("");
+    q(".dt-codigo").innerHTML = L.map((l, i) => i + 1 < (C.desde || 0) ? "" : '<span class="ln' + (i + 1 === li ? " activa" : "") + '"><span class="no">' + (i + 1) + "</span><span>" + (i + 1 === li ? esc(l.slice(0, col - 1)) + '<span class="aqui">' + esc(l.slice(col - 1, col - 1 + largo)) + "</span>" + esc(l.slice(col - 1 + largo)) : colorea(l) || " ") + "</span></span>").join("");
     q(".dt-donde").textContent = "no compila: línea " + li;
     q(".dt-mem").innerHTML = '<div class="dt-caja"><div class="dt-barra negro"><span>El compilador</span><span></span></div><div class="dt-dice"><p class="orig" lang="en">error: ' + esc(m[3]) + '</p><p class="es">' + md(C.traduce || "") + "</p></div></div>";
     q(".dt-sal").innerHTML = '<span style="color:#5E5E5E;font-family:Arimo,Arial,sans-serif">Nada. El programa no ha llegado a empezar.</span>';
     return () => {};
   }
   const F = funciones(D.codigo), P = pasosDe(D, F), N = P.length, tipos = {};
-  P.forEach(p => p.marcos.forEach(m => Object.entries(m.v).forEach(([n, x]) => { tipos[m.f + "." + n] = x; })));
+  P.forEach(p => p.marcos.forEach(m => Object.entries(m.v).forEach(([n, x]) => { if (!tipos[m.f + "." + n]) tipos[m.f + "." + n] = x; })));
+  const suyo = x => x && !x.es && !x.ida && !x.muerta && x.bloque;                     // de quién es de verdad el bloque
+  const bloques = C.monton ? [...new Set(P.flatMap(p => p.marcos.flatMap(m => Object.values(m.v).map(x => x.bloque).filter(Boolean))))].sort() : [];
+  const vista = p => bloques.map(b => { const quien = p.marcos.flatMap(m => Object.entries(m.v).map(([n, x]) => ({ n, x, f: m.f }))).filter(o => o.x.bloque === b);
+    const modo = o => F.find(f => f.nombre === o.f).vars.find(v => v.n === o.n).modo;
+    const due = quien.find(o => modo(o) === "var" && !o.x.ida && !o.x.muerta) || quien.find(o => suyo(o.x)), pres = quien.filter(o => o !== due && o.x.es && !o.x.muerta); return { b, due, pres, modo }; });
   let k = 0, oculto = false, timer = null;
   const ya = MEMO.get(clave); if (ya) { k = ya.k; oculto = ya.oculto; q(".dt-pred").checked = ya.pred; }
 
   function pinta() {
     const p = P[k], ant = k ? P[k - 1].marcos : [], arriba = p.marcos.at(-1);
-    q(".dt-codigo").innerHTML = L.map((l, i) => '<span class="ln' + (i + 1 === p.linea ? " activa" : i + 1 === p.espera ? " espera" : "") + '"><span class="no">' + (i + 1) + "</span><span>" + (colorea(l) || " ") + "</span></span>").join("");
+    q(".dt-codigo").innerHTML = L.map((l, i) => i + 1 < (C.desde || 0) ? "" : '<span class="ln' + (i + 1 === p.linea ? " activa" : i + 1 === p.espera ? " espera" : "") + '"><span class="no">' + (i + 1) + "</span><span>" + (colorea(l) || " ") + "</span></span>").join("");
     const act = q(".dt-codigo .activa"), caja = q(".dt-codigo");
     if (act && caja.scrollHeight > caja.clientHeight) caja.scrollTop = act.offsetTop - caja.clientHeight / 3;
     q(".dt-donde").textContent = "línea " + p.linea;
@@ -169,15 +204,23 @@ function pintaTodo(D, C, el, clave) {
       const i = p.marcos.findIndex(m => m.f === f.nombre), m = p.marcos[i], marcha = m && m === arriba, va = ant.find(a => a.f === f.nombre);
       const filas = f.vars.filter(v => tipos[f.nombre + "." + v.n]).map(v => {
         const t = tipos[f.nombre + "." + v.n], x = m && m.v[v.n], y = va && va.v[v.n], b = BYTES[t.clase === "lista" ? "Lista" : t.tipo];
-        const nueva = x && (!y || valor(x) !== valor(y) || new RegExp("^\\s*(var |for )?" + v.n + "\\b[^(]*=").test(p.texto) && marcha);
-        return '<div class="dt-dato' + (x ? nueva ? " nueva" : "" : " aun") + (t.clase === "lista" ? " ancha" : "") + '"><b>' + esc(v.n) + "</b><i><code>" + esc(tipoDe(t)) + "</code> · " + b + (b > 1 ? " bytes" : " byte") + '</i><span class="dt-valor">' + (x ? esc(valor(x)) : "–") + "</span>" +
+        const fuera = x && (x.ida ? "ida" : C.muertes && x.muerta ? "muerta" : ""), antesFuera = y && (y.ida ? "ida" : C.muertes && y.muerta ? "muerta" : "");
+        const nueva = fuera ? fuera !== antesFuera : x && (!y || antesFuera || valor(x) !== valor(y) || new RegExp("^\\s*(var |for )?" + v.n + "\\b[^(]*=").test(p.texto) && marcha && !(C.monton && t.bloque));
+        const alMonton = C.monton && t.clase === "lista", pone = !x ? "–" : fuera === "ida" ? "dada a " + esc(x.ida) : fuera ? "ya no existe" : alMonton ? '<span class="dt-flecha">→ <span class="dt-letra">' + x.bloque + "</span></span>" : esc(valor(x));
+        const presta = C.monton && v.modo && t.clase === "lista" ? '<span class="dt-pres">' + ({ mira: "prestada, solo para mirar", mut: "prestada, y se puede cambiar", var: "es suya" })[v.modo] + "</span>" : "";
+        return '<div class="dt-dato' + (x ? (nueva ? " nueva " : " ") + (fuera || "") : " aun") + (t.clase === "lista" && !alMonton || t.clase === "objeto" ? " ancha" : "") + '"><b>' + esc(v.n) + "</b><i><code>" + esc(tipoDe(t)) + "</code> · " + b + (b > 1 ? " bytes" : " byte") + '</i><span class="dt-valor">' + pone + "</span>" + presta +
           (C.bits && t.bits ? '<span class="dt-bits" aria-label="bits">' + (x || t).bits.split("").map(c => '<s class="' + (x && c === "1" ? "uno" : "") + '">' + c + "</s>").join("") + "</span>" :
             '<span class="dt-bytes" aria-hidden="true">' + "<u></u>".repeat(b) + "</span>") + "</div>";
       }).join("");
       const estado = !m ? "sin llamar" : marcha ? "en marcha" : "espera";
       return '<div class="dt-fun' + (m ? marcha ? " marcha" : "" : " quieta") + '"><div class="dt-barra' + (marcha ? "" : " negro") + '"><span>' + esc(f.nombre) + "</span><span>" + (F.length > 1 ? estado : "sus datos") + '</span></div><div class="dt-datos">' +
         (oculto && marcha ? '<div class="dt-tapado">¿Qué habrá aquí?</div>' : filas || '<div class="dt-nada">No guarda ningún dato.</div>') + "</div></div>";
-    }).join("");
+    }).join("") + (bloques.length ? '<div class="dt-monton"><div class="dt-barra negro"><span>El montón</span><span>las listas, por dentro</span></div>' + vista(p).map(({ b, due, pres }, i) => {
+      const va = k ? vista(P[k - 1])[i].due : null, xs = due ? due.x.valores : null, hay = Math.max(...P.flatMap(z => z.marcos.flatMap(m => Object.values(m.v).filter(x => x.bloque === b).map(x => x.valores.length))));
+      const ya = P.slice(0, k + 1).some(z => vista(z)[i].due);
+      const dice = due ? "Es de <b>" + esc(due.n) + "</b>" + (pres.length ? ". La usa, prestada, <b>" + esc(pres[0].n) + "</b>." : ".") : ya ? "Devuelto. Ya no es de nadie." : "Todavía no se ha pedido.";
+      return '<div class="dt-bloque' + (due ? "" : " libre") + '"><span class="dt-letra">' + b + '</span><p><span>' + dice + '</span></p><span class="dt-celdas">' + Array.from({ length: hay }, (_, j) => '<b class="' + (xs && xs[j] !== undefined && (!va || va.x.valores[j] !== xs[j]) ? "nueva" : "") + '">' + (xs && xs[j] !== undefined ? uno(xs[j], due.x.tipo) : "–") + "</b>").join("") + "</span></div>";
+    }).join("") + "</div>" : "");
     const total = D.salida.replace(/\n$/, "").split("\n"), van = total.slice(0, oculto ? (k ? P[k - 1].escrito : 0) : p.escrito);
     q(".dt-sal").textContent = total.map((t, j) => van[j] ?? " ").join("\n");
     MEMO.set(clave, { k, oculto, pred: q(".dt-pred").checked });
@@ -207,7 +250,7 @@ function pintaTodo(D, C, el, clave) {
 }
 
 function render({ model, el }) {
-  const g = n => model.get(n), archivo = g("archivo"), C = Object.fromEntries(["titulo", "etiqueta", "idea", "notas", "bits", "traduce"].map(n => [n, g(n)]));
+  const g = n => model.get(n), archivo = g("archivo"), C = Object.fromEntries(["titulo", "etiqueta", "idea", "notas", "bits", "traduce", "monton", "muertes", "desde"].map(n => [n, g(n)]));
   if (DATOS.has(archivo)) return pintaTodo(DATOS.get(archivo), C, el, archivo);
   el.textContent = "Cargando el visualizador…";
   let limpia = null;
