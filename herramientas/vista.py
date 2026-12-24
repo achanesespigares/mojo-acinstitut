@@ -7,7 +7,7 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-python", "02-variables", "03-decidir", "04-funciones"]), ("De quién es cada dato", ["05-copias", "06-prestar", "07-dar", "08-muere"]), ("Ir deprisa", ["14-simd"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Primeros pasos", ["01-python", "02-variables", "03-decidir", "04-funciones"]), ("De quién es cada dato", ["05-copias", "06-prestar", "07-dar", "08-muere"]), ("Dar forma a los datos", ["09-tipos", "10-listas", "11-traits", "12-comptime"]), ("Ir deprisa", ["14-simd"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def bloques(lineas):
     """Convierte las directivas de MyST que usa el libro; el resto es Markdown."""
@@ -63,7 +63,7 @@ for c in ("widgets", "datos"): shutil.copytree(RAIZ / c, SAL / c, dirs_exist_ok=
 (SAL / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mojo · primeros capítulos</title>
-<meta name="claude:search" content="Primeros capítulos del libro de Mojo en español: de Python a Mojo, variables y tipos, decidir y repetir, funciones, copias, préstamos, dueños y SIMD. Quien lo lee avanza paso a paso por programas, ve cada dato con su tipo y sus bytes, y hace ejercicios con solucionario.">
+<meta name="claude:search" content="Primeros capítulos del libro de Mojo en español: de Python a Mojo, variables y tipos, decidir y repetir, funciones, copias, préstamos, dueños, tipos propios, colecciones y SIMD. Quien lo lee avanza paso a paso por programas, ve cada dato con su tipo y sus bytes, y hace ejercicios con solucionario.">
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Arimo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 :root{{color-scheme:light dark;--bg:light-dark(#fff,#161214);--ink:light-dark(#111,#f1ecee);--mut:light-dark(#555,#b9b0b4);--ac:light-dark(#7A1F36,#e79aad);--sua:light-dark(#F6F0EE,#2a2024);--lin:light-dark(#d4d4d4,#443a3e);--cod:light-dark(#f4f4f4,#211b1e)}}

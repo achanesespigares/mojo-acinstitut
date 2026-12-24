@@ -32,6 +32,12 @@ project:
         - file: capitulos/06-prestar.md
         - file: capitulos/07-dar.md
         - file: capitulos/08-muere.md
+    - title: Parte III · Dar forma a los datos
+      children:
+        - file: capitulos/09-tipos.md
+        - file: capitulos/10-listas.md
+        - file: capitulos/11-traits.md
+        - file: capitulos/12-comptime.md
     - title: Parte IV · Ir deprisa
       children:
         - file: capitulos/14-simd.md

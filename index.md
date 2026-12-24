@@ -12,7 +12,7 @@ En cada capítulo hay programas cortos, y debajo de cada uno, un visualizador: a
 ```
 
 :::{note} Un libro que está creciendo
-Ya se puede leer las dos primeras partes enteras y un capítulo de la cuarta. El resto va llegando. Todo usa **Mojo 1.3**.
+Ya se puede leer las tres primeras partes enteras y un capítulo de la cuarta. El resto va llegando. Todo usa **Mojo 1.3**.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -31,7 +31,12 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 7. [Dar un dato](capitulos/07-dar.md)
 8. [Cuándo muere un dato](capitulos/08-muere.md) (A fondo)
 
-**Parte III · Dar forma a los datos**: tus propios tipos, listas y diccionarios, *traits*, cálculo al compilar.
+**Parte III · Dar forma a los datos**
+
+9. [Tus propios tipos](capitulos/09-tipos.md)
+10. [Listas, diccionarios y opcionales](capitulos/10-listas.md)
+11. [Traits](capitulos/11-traits.md)
+12. [Cálculo al compilar](capitulos/12-comptime.md) (A fondo)
 
 **Parte IV · Ir deprisa**: medir antes de correr, [varios números a la vez](capitulos/14-simd.md), vectorizar un bucle, varios hilos, la memoria cerca.
 

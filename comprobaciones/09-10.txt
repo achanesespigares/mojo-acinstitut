@@ -1,0 +1,16 @@
+cap 9: ej 1 Don Quijote 1250
+cap 9: ej 4 y 5 Fraccion(arriba=2, abajo=6) True
+cap 9: ej 6 Alumno(nombre=Vic, nota=5.0) Leo
+cap 10: ej 2 1 [3, 5, 8] 3
+cap 10: se muda con 1 y caben 1
+cap 10: se muda con 2 y caben 2
+cap 10: se muda con 3 y caben 4
+cap 10: se muda con 5 y caben 8
+cap 10: se muda con 9 y caben 16
+cap 10: se muda con 17 y caben 32
+cap 10: se muda con 33 y caben 64
+cap 10: se muda con 65 y caben 128
+cap 10: ej 3 8
+cap 10: ej 4 {7: 3, 5: 2, 9: 1}
+cap 10: ej 5 7 -1
+cap 10: get 0 False
