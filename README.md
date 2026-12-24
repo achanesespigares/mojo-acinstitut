@@ -16,6 +16,7 @@ widgets/carriles.mjs          el visualizador de SIMD
 widgets/{rutas,hilo}.mjs      el interruptor de rutas y los enlaces a los otros libros
 datos/trazas/                 lo que vio el depurador de Mojo, línea a línea
 herramientas/trazar.py        ejecuta los programas en el depurador y escribe las trazas
+herramientas/medir.py         repite las medidas de la parte IV (MOJO_MAX: un Mojo con el paquete max) y las guarda en datos/medidas
 herramientas/vista.py         una vista previa del libro en una sola página
 comprobaciones/               lo que afirma el texto y no sale en un visualizador, con su salida
 comprobaciones/errores/       programas que no deben compilar

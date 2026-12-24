@@ -165,7 +165,7 @@ En C y en C++, ese programa compila. A veces funciona, a veces escribe un númer
 ## Conexiones
 
 - La regla de «muchos leen o uno escribe» es la misma que usan las bases de datos y los documentos compartidos.
-- Con varios hilos trabajando a la vez, esta regla deja de ser una manía y te salva la vida (capítulo 16).
+- Con varios hilos trabajando a la vez, saltarse esta regla sale carísimo. Y ahí, hoy por hoy, Mojo no siempre te avisa (capítulo 16).
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[

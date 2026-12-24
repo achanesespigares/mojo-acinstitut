@@ -12,7 +12,7 @@ En cada capítulo hay programas cortos, y debajo de cada uno, un visualizador: a
 ```
 
 :::{note} Un libro que está creciendo
-Ya se puede leer las tres primeras partes enteras y un capítulo de la cuarta. El resto va llegando. Todo usa **Mojo 1.3**.
+Ya se puede leer las cuatro primeras partes. El resto va llegando. Todo usa **Mojo 1.3**.
 :::
 
 Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
@@ -38,7 +38,13 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 11. [Traits](capitulos/11-traits.md)
 12. [Cálculo al compilar](capitulos/12-comptime.md) (A fondo)
 
-**Parte IV · Ir deprisa**: medir antes de correr, [varios números a la vez](capitulos/14-simd.md), vectorizar un bucle, varios hilos, la memoria cerca.
+**Parte IV · Ir deprisa**
+
+13. [Medir antes de correr](capitulos/13-medir.md)
+14. [Varios números a la vez: SIMD](capitulos/14-simd.md)
+15. [Vectorizar un bucle](capitulos/15-vectorizar.md)
+16. [Varios hilos](capitulos/16-hilos.md) (A fondo)
+17. [La memoria cerca](capitulos/17-cerca.md) (A fondo)
 
 **Parte V · Con el resto del mundo**: Python desde Mojo, Mojo desde Python, leer un programa para GPU.
 

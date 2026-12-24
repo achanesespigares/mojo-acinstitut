@@ -1,0 +1,1 @@
+{"que":"sumar dos millones de notas, en ns: de una lista de fichas de 64 bytes, de una lista de notas, y copiar la matriz de 4096 × 4096","como":"cinco ejecuciones; medianas de 21 y de 9","procesador":"Intel(R) Xeon(R) Processor @ 2.30GHz","nucleos":2,"mojo":"1.3.0","fecha":"2026-12-24","medianas":{"fichas":7838778,"notas":2563154,"copia":20602505}}
