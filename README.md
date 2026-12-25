@@ -1,5 +1,7 @@
 # Mirar y ver · Mojo · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1509843675.svg)](https://doi.org/10.5281/zenodo.25641641)
+
 Libro de Mojo para quien ya sabe algo de Python. Forma parte de la colección «Mirar y ver»: Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo») y publicación en GitHub Pages, en <https://mojo.antonychanes.com>.
 
 Completo: 22 capítulos en seis partes. Hecho y comprobado con **Mojo 1.3**.
@@ -37,6 +39,12 @@ MOJO=/ruta/a/mojo python3 herramientas/trazar.py --comprobar
 ```
 
 Los visualizadores no calculan nada: solo enseñan las trazas.
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · Mojo · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641642>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641641>, que lleva a la última versión.
 
 ## Licencia
 
