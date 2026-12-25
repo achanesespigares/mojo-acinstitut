@@ -1,0 +1,31 @@
+{
+  "title": "Mirar y ver · Mojo · cómo piensa tu código",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "version": "0.1.0",
+  "language": "spa",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0",
+  "creators": [
+    {
+      "name": "Chanes Espigares, Antonio"
+    }
+  ],
+  "imprint_publisher": "AC Institut",
+  "description": "<p>Libro para aprender Mojo, pensado para quien ya sabe algo de Python. Cada programa se ve línea a línea: cada dato, su tipo, cuánto ocupa y cuánto vale. Hecho y comprobado con Mojo 1.3. Dos rutas en cada capítulo (base y a fondo).</p><p>Son 22 capítulos. Se lee en <a href=\"https://mojo.antonychanes.com\">mojo.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. Lo que no es del autor conserva sus condiciones: el Quijote, de dominio público (transcripción de Project Gutenberg).</p>",
+  "keywords": [
+    "Mojo",
+    "programación",
+    "rendimiento",
+    "gestión de memoria",
+    "educación",
+    "visualización de código",
+    "Jupyter Book"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mojo.antonychanes.com",
+      "relation": "isSourceOf"
+    }
+  ]
+}
