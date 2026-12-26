@@ -56,3 +56,9 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 
 21. [Las palabras del Quijote](capitulos/21-quijote.md)
 22. [El conjunto de Mandelbrot](capitulos/22-mandelbrot.md)
+
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · Mojo · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641642](https://zenodo.org/records/25641642)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641641](https://zenodo.org/records/25641641), que lleva siempre a la última.
+:::
