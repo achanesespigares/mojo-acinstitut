@@ -4,3 +4,7 @@
 02-variables.md | cifras | Se dice qué es el IVA («VAT, the sales tax in Europe, which is usually 21% in Spain»), que en inglés no se da por sabido.
 02-variables.md | texto | Corregido un error del original: en el capítulo 2 no se puede decir «acuérdate de la tostadora del capítulo 14», que el lector aún no ha visto.
 03-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5.
+05-copies.md | texto | «24 bytes, una dirección…», igual. El texto largo es otro, también de más de 23 bytes (vuelto a ejecutar).
+10-lists.md | texto | El segundo apellido se explica: en España casi todo el mundo tiene dos. Corregido un error del original: el ejercicio 4 se titula «Contar letras» y cuenta notas.
+11-traits.md | texto | Las letras de los tipos son S y T (de «shape»), no F y G.
+12-comptime.md | texto | `dado[caras](tirada)` es `roll[sides](number)`: en inglés, `die` se lee como «morir».
