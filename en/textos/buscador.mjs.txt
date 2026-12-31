@@ -1,0 +1,9 @@
+# widgets/buscador.mjs · una frase por línea: español⟹inglés
+n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, " ")⟹n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, ",")
+<label>Escribe una palabra<input⟹<label>Type a word<input
+Cargando la lista…⟹Loading the list…
+"Hay " + miles(DATOS.orden.length) + " palabras distintas esperando."⟹"There are " + miles(DATOS.orden.length) + " different words waiting."
+(x.n === 1 ? " vez" : " veces") + "</b>Es la número " + miles(x.puesto) + " de "⟹(x.n === 1 ? " time" : " times") + "</b>It's number " + miles(x.puesto) + " out of "
+": ninguna</b>"⟹": not once</b>"
+"¿Buscabas " + parecidas.map(q => "«" + esc(q) + "»").join(", ") + "?" : "Cervantes no la usa ni una vez."⟹"Were you looking for " + parecidas.map(q => "“" + esc(q) + "”").join(", ") + "?" : "Cervantes doesn't use it even once."
+"No se ha podido cargar la lista: "⟹"The list couldn't be loaded: "

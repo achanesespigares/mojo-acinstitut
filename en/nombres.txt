@@ -1,0 +1,405 @@
+#: nombres.txt · los nombres, los textos y los comentarios de los programas del libro, en inglés. Cómo se lee: en codigo.py.
+# ── de todo el libro
+nombre⟹name
+nota⟹grade
+notas⟹grades
+suma⟹total
+media⟹average
+precio⟹price
+edad⟹age
+altura⟹height
+texto⟹text
+clase⟹group
+mayor⟹largest
+doble⟹double
+cuantos⟹count
+cuantas⟹how_many
+hucha⟹piggy_bank
+"hola"⟹"hello"
+"Fin"⟹"Done"
+"siete"⟹"seven"
+"euros"⟹"euros"
+# ── 0 · Cómo leer
+[00] $uv init prueba⟹uv init trial
+[00] $cd prueba⟹cd trial
+[00] $hola.mojo⟹hello.mojo
+[00] "Hola"⟹"Hello"
+# ── 1 · De Python a Mojo
+[01] pasos⟹steps
+[01] inicio⟹start
+[01] p⟹s
+[01] puntos⟹points
+[01] puntso⟹ponits
+"Hola,"⟹"Hi,"
+"Tu nota es"⟹"Your grade is"
+$Sumando...⟹Adding...
+"Son"⟹"That's"
+mejor⟹best
+# ── 2 · Variables y tipos
+alta⟹tall
+"dieciocho"⟹"eighteen"
+caramelos⟹candies
+amigos⟹friends
+tocan⟹each
+sobran⟹left_over
+exacto⟹exact
+IVA⟹VAT
+minutos⟹minutes
+[02] notas⟹exams
+# ── 3 · Decidir y repetir
+semanas⟹weeks
+"semanas:"⟹"weeks:"
+aprobadas⟹num_passed
+resto⟹remainder
+"Sobresaliente"⟹"Excellent"
+"Aprobado"⟹"Pass"
+"Suspenso"⟹"Fail"
+intentos⟹tries
+"Otra vez"⟹"Again"
+# ── 4 · Funciones
+sube⟹add_point
+examen⟹exam
+nueva⟹new_grade
+lee⟹parse
+"diez"⟹"ten"
+"Eso no es un número"⟹"That's not a number"
+iva⟹vat
+"ja"⟹"ha"
+reparte⟹split
+entre⟹among
+toca⟹each
+sobra⟹left_over
+[04] mayor⟹larger
+saluda⟹greet
+abre⟹open_file
+archivo⟹file
+cambia⟹change
+media_aprobadas⟹passing_average
+# ── 5 · Valores y copias
+"hola a todos, esto es un texto bastante largo de verdad"⟹"hello everybody, this is a pretty long piece of text"
+# ── 6 · Prestar y cambiar
+[06] total⟹add_up
+[06] suma⟹total
+corrige⟹correct
+pasa⟹add_all
+destino⟹target
+origen⟹source
+primera⟹first
+vacia⟹clear
+duplica⟹double_all
+compara⟹compare
+mezcla⟹mix
+# ── 7 · Dar un dato
+guarda⟹store
+tabla⟹table
+siete⟹seven
+ordena⟹in_order
+# ── 8 · Cuándo muere un dato
+Lampara⟹Lamp
+sitio⟹name
+"Enciendo la de la"⟹"Turning on the"
+"Apago la de la"⟹"Turning off the"
+"mesa"⟹"desk lamp"
+"cocina"⟹"kitchen lamp"
+"Leo con la de la"⟹"Reading by the"
+"Voy a cenar"⟹"Off to have dinner"
+"Ceno con la de la"⟹"Having dinner by the"
+recoge⟹put_away
+"Recojo la de la"⟹"Putting away the"
+"Cierro la puerta"⟹"Closing the door"
+"Uno"⟹"One"
+"Dos"⟹"Two"
+"La de la"⟹"This is the"
+[08] $Enciendo la de la mesa⟹Turning on the desk lamp
+[08] $Apago la de la mesa⟹Turning off the desk lamp
+[08] $La de la mesa⟹This is the desk lamp
+# ── 9 · Tus propios tipos
+Alumno⟹Student
+Hucha⟹PiggyBank
+mete⟹deposit
+cuanto⟹amount
+[09] veces⟹times
+Fraccion⟹Fraction
+arriba⟹top
+abajo⟹bottom
+otra⟹other
+otro⟹other
+Libro⟹Book
+titulo⟹title
+paginas⟹pages
+prestado⟹on_loan
+"Don Quijote"⟹"Don Quixote"
+Punto⟹Point
+"rojo"⟹"red"
+# ── 10 · Listas, diccionarios y opcionales
+cola⟹queue
+busca⟹find
+cual⟹target
+ocho⟹eight
+diez⟹ten
+"El 8 está en el sitio"⟹"The 8 is at position"
+"No hay ningún 10"⟹"There's no 10"
+palabras⟹words
+[10] veces⟹counts
+[10] p⟹w
+"sol"⟹"sun"
+"luna"⟹"moon"
+ultimo⟹last
+# ── 11 · Traits
+Figura⟹Shape
+Cuadrado⟹Square
+lado⟹side
+Rectangulo⟹Rectangle
+pintura⟹paint
+pared⟹wall
+metros⟹meters
+Circulo⟹Circle
+radio⟹radius
+"figura"⟹"shape"
+[11] mayor⟹larger
+mas_grande⟹larger_area
+Volador⟹Flyer
+vuela⟹fly
+lanza⟹launch
+Paloma⟹Pigeon
+Piedra⟹Rock
+# ── 12 · Cálculo al compilar
+CINCO⟹FIVE
+dado⟹roll
+caras⟹sides
+tirada⟹number
+"un dado necesita al menos dos caras"⟹"a die needs at least two sides"
+repite⟹repeat
+[12] veces⟹times
+lados⟹sides
+"hace falta al menos una nota"⟹"at least one grade is needed"
+# ── 13 · Medir antes de correr
+[13] suma⟹add_up
+tiempos⟹times
+antes⟹start
+ahora⟹end
+"en"⟹"in"
+[13] $5000.0 en⟹5000.0 in
+$sin usarla:⟹not used: 
+$con keep:  ⟹with keep:
+prueba⟹trial
+$µs de media, en⟹µs on average, in
+[13] "veces"⟹"runs"
+[13] $1178793 veces⟹1178793 runs
+la_menor⟹fastest
+menor⟹smallest
+# ── 14 · SIMD
+sumas⟹sums
+enteras⟹full
+aprueba⟹passing
+puntos⟹points
+mayores⟹largest
+unos⟹ones
+$de uno en uno:         ⟹one at a time:  
+$de cuatro en cuatro:  ⟹four at a time: 
+# ── 15 · Vectorizar un bucle
+tanda⟹batch
+ancho⟹width
+"tanda de"⟹"batch of"
+"desde el"⟹"from"
+a_fahrenheit⟹to_fahrenheit
+distancia⟹distance
+# ── 16 · Varios hilos
+primos⟹primes
+desde⟹start
+hasta⟹end
+parte⟹parts
+trozo⟹chunk
+media_lista⟹half_list
+aprobados⟹num_passed
+mios⟹mine
+mitad⟹half
+$una detrás de otra:⟹one after the other:
+$las dos a la vez:  ⟹both at once:       
+# ── 17 · La memoria cerca
+por_filas⟹by_rows
+por_columnas⟹by_columns
+[17] f⟹r
+"por filas:   "⟹"by rows:   "
+"por columnas:"⟹"by columns:"
+fichas⟹cards
+$var fichas: List[Alumno]     # cada ficha, 8 datos: 64 bytes⟹var cards: List[Student]     # each card, 8 pieces of data: 64 bytes
+$var notas: List[Float64]     # solo las notas, seguidas⟹var grades: List[Float64]    # just the grades, one after another
+medias⟹averages
+# ── 18 · Python desde Mojo
+estad⟹stats
+"Python se queja:"⟹"Python complains:"
+[18] $Python se queja:⟹Python complains:
+"Y aquí seguimos."⟹"And we're still here."
+[18] $Y aquí seguimos.⟹And we're still here.
+[18] $has no attribute 'media'⟹has no attribute 'average'
+vista⟹view
+raiz⟹root
+fechas⟹dates
+"Falta NumPy. Se instala con: pip install numpy"⟹"NumPy is missing. To install it: pip install numpy"
+# ── 19 · Mojo desde Python
+cuentas⟹calc
+PyInit_cuentas⟹PyInit_calc
+"cuentas"⟹"calc"
+cuentas2⟹calc2
+PyInit_cuentas2⟹PyInit_calc2
+"cuentas2"⟹"calc2"
+"primos"⟹"primes"
+[19] hasta⟹limit
+es_primo⟹is_prime
+"es_primo"⟹"is_prime"
+cuadrados⟹squares
+"primos: el número no puede ser negativo"⟹"primes: the number can't be negative"
+[19] 'hola'⟹'hello'
+# ── 20 · Leer un programa para GPU
+[20] suma⟹add
+BLOQUES⟹BLOCKS
+POR_BLOQUE⟹PER_BLOCK
+aqui_a⟹here_a
+aqui_b⟹here_b
+aqui_c⟹here_c
+"Aquí no hay GPU"⟹"There's no GPU here"
+[20] $mi sitio en el bloque⟹my place in the block
+[20] $mi bloque⟹my block
+[20] $cuántos somos por bloque⟹how many of us per block
+[20] $bloque × cuántos⟹block × how many
+[20] $+ mi sitio: ya tengo i⟹+ my place: now I have i
+[20] $¿i es mayor que 13?⟹is i greater than 13?
+[20] $entonces, a la salida⟹then, to the exit
+[20] $leo a[i]⟹I read a[i]
+[20] $leo b[i]⟹I read b[i]
+[20] $sumo⟹I add
+[20] $escribo c[i]⟹I write c[i]
+# ── 21 · Las palabras del Quijote
+Ficha⟹Card
+palabra⟹word
+[21] $var veces: Int⟹var count: Int
+[21] $.veces⟹.count
+[21] veces⟹counts
+largo_letra⟹letter_length
+cuenta_palabras⟹count_words
+[21] $var p = String(texto[byte=i:j])⟹var w = String(text[byte=i:j])
+[21] $var p = texto[byte=i:j]⟹var w = text[byte=i:j]
+[21] $veces[p] = veces.get(p, 0) + 1⟹counts[w] = counts.get(w, 0) + 1
+va_antes⟹goes_first
+"palabras,"⟹"words,"
+"distintas"⟹"different"
+[21] $palabras, 22943 distintas⟹words, 22943 different
+minusculas⟹lowercase
+previo⟹previous
+frase⟹phrase
+# Se corta por un espacio, para no partir ninguna palabra⟹# It cuts at a space, so as not to split any word
+medio⟹middle
+todo⟹whole
+partes⟹parts
+unicas⟹only_once
+larga⟹longest
+# ── 22 · El conjunto de Mandelbrot
+vueltas⟹turns
+tope⟹limit
+nuevo⟹new_x
+fila⟹row
+linea⟹line
+dentro⟹inside
+Tanda⟹Batch
+CARRILES⟹LANES
+ANCHO⟹WIDTH
+ALTO⟹HEIGHT
+TOPE⟹LIMIT
+imagen⟹image
+[22] pasos⟹steps
+[22] $def fila(f: Int)⟹def row(r: Int)
+[22] $Float64(f)⟹Float64(r)
+[22] $f * ANCHO + c⟹r * WIDTH + c
+"hecho"⟹"done"
+[09] $'self.veces'⟹'self.times'
+[11] $lanza(Paloma())      # struct Paloma(Volador)⟹launch(Pigeon())      # struct Pigeon(Flyer)
+[11] $lanza(Piedra())      # struct Piedra⟹launch(Rock())        # struct Rock
+# ── las comprobaciones
+[c01-04] notas⟹grades
+[c01-04] $var notas = 3⟹var exams = 3
+[c01-04] $suma / notas⟹total / exams
+[c01-04] $Float64(notas))⟹Float64(exams))
+# Lo que afirman los capítulos 1 a 4 y no sale en un visualizador: tamaños, límites, funciones sueltas y ejercicios.⟹# What chapters 1 to 4 say and no viewer shows: sizes, limits, loose functions, and exercises.
+"cap 1: pasos"⟹"ch 1: steps"
+"cap 2: bytes"⟹"ch 2: bytes"
+"cap 2: limites"⟹"ch 2: limits"
+"cap 2: 0.1 + 0.2"⟹"ch 2: 0.1 + 0.2"
+"cap 2: Int(3.9)"⟹"ch 2: Int(3.9)"
+"cap 2: ej"⟹"ch 2: ex"
+"cap 2: ej 3"⟹"ch 2: ex 3"
+"cap 2: ej 5 y 6"⟹"ch 2: ex 5 and 6"
+"cap 3: factorial"⟹"ch 3: factorial"
+"cap 4:"⟹"ch 4:"
+# Lo que afirman los capítulos 5 a 8 y no sale en un visualizador: textos que se copian al escribir y soluciones de los ejercicios.⟹# What chapters 5 to 8 say and no viewer shows: strings that are copied on write, and the answers to the exercises.
+"cap 5: mismo sitio"⟹"ch 5: same place"
+"cap 5: tras cambiar"⟹"ch 5: after the change"
+"cap 5: ej 1"⟹"ch 5: ex 1"
+"cap 5: ej 2"⟹"ch 5: ex 2"
+"cap 6: mayor"⟹"ch 6: largest"
+"cap 6: duplica"⟹"ch 6: double_all"
+"cap 7: ej 1"⟹"ch 7: ex 1"
+"cap 7: ej 4 con copia"⟹"ch 7: ex 4 with a copy"
+"cap 7: ej 4 sin copia"⟹"ch 7: ex 4 without a copy"
+"copiar ms"⟹"copy ms"
+"prestar ns"⟹"lend ns"
+[c09-10] veces⟹times
+"cap 9: ej 1"⟹"ch 9: ex 1"
+"cap 9: ej 4 y 5"⟹"ch 9: ex 4 and 5"
+"cap 9: ej 6"⟹"ch 9: ex 6"
+bloque⟹block
+"cap 10: ej 2"⟹"ch 10: ex 2"
+"cap 10: se muda con"⟹"ch 10: it moves with"
+"y caben"⟹"and there's room for"
+"cap 10: ej 3"⟹"ch 10: ex 3"
+"cap 10: ej 4"⟹"ch 10: ex 4"
+"cap 10: ej 5"⟹"ch 10: ex 5"
+"cap 10: get"⟹"ch 10: get"
+"circulo"⟹"circle"
+"cap 11: ej 1 y 4"⟹"ch 11: ex 1 and 4"
+"cap 11: mayor"⟹"ch 11: larger"
+"cap 12:"⟹"ch 12:"
+"cap 12: ej 2"⟹"ch 12: ex 2"
+[12] es⟹is_it
+# Lo que afirman los ejercicios y apartados de los capítulos 13 y 15.⟹# What the exercises and sections of chapters 13 and 15 say.
+[c13-15] suma⟹total
+llamadas⟹calls
+"y 16 carriles con 10:"⟹"and 16 lanes with 10:"
+# Lo que el capítulo 14 afirma y no sale en un visualizador: apartados 5 y 6, y las soluciones de los ejercicios.⟹# What chapter 14 says and no viewer shows: sections 5 and 6, and the answers to the exercises.
+"carriles"⟹"lanes"
+una⟹one_by_one
+"0.1 mil veces"⟹"0.1 a thousand times"
+# ejercicio 1⟹# exercise 1
+# ejercicio 2⟹# exercise 2
+# ejercicio 3⟹# exercise 3
+# ejercicio 5⟹# exercise 5
+"ej 1"⟹"ex 1"
+"ej 2"⟹"ex 2"
+"ej 3"⟹"ex 3"
+"ej 5"⟹"ex 5"
+"aprobado"⟹"pass"
+# Lo que afirman los ejercicios y apartados de los capítulos 16 y 17 (necesita el paquete max).⟹# What the exercises and sections of chapters 16 and 17 say (it needs the max package).
+"atómico"⟹"atomic"
+# Lo que afirman los ejercicios del capítulo 18.⟹# What the exercises of chapter 18 say.
+con_red⟹with_net
+# El núcleo del ejercicio 3 del capítulo 20: solo se compila.⟹# The kernel from exercise 3 of chapter 20: it's only compiled.
+# Los ejercicios 1, 2 y 3 del capítulo 21. Se ejecuta desde textos/, donde está quijote.txt.⟹# Exercises 1, 2, and 3 of chapter 21. It runs from textos/, where quijote.txt is.
+"una sola vez:"⟹"only once:"
+"la más larga:"⟹"the longest:"
+# Lo que afirman los ejercicios de los capítulo 22.⟹# What the exercises of chapter 22 say.
+[c22] turnos⟹turns
+"  pasa en el turno "⟹"  goes past it on turn "
+"  no pasa"⟹"  doesn't go past it"
+negros⟹black
+"22.2 negros con 200 y con 1000:"⟹"22.2 black with 200 and with 1000:"
+"""Capítulo 22, apartado 1: dónde acaba cada punto que no se escapa (cada cuántos turnos se repite)."""⟹"""Chapter 22, section 1: where each point that doesn't escape ends up (every how many turns it repeats)."""
+camino⟹path
+"se repite cada"⟹"repeats every"
+# Las soluciones de los ejercicios 3 y 5 del capítulo 19, montadas como módulo.⟹# The answers to exercises 3 and 5 of chapter 19, put together as a module.
+[11] F⟹S
+[11] G⟹T
+[10] edad⟹ages
+"estad"⟹"stats"
+"notas"⟹"grades"
+"media"⟹"average"
+apunta⟹jot

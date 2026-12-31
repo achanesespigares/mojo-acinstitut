@@ -1,0 +1,55 @@
+"Ana"
+"C"
+"EN UN LUGAR DE LA MANCHA, ¡DIJO EL SEÑOR ÁLVARO!"
+"Leo"
+"P5\n"
+"Pol"
+"Vic"
+"\n255\n"
+"mandelbrot.pgm"
+"ns"
+"quijote.txt"
+"r"
+"statistics"
+"tor"
+"w"
+"µs"
+Bool Byte Copyable DType DeviceContext Dict F Float32 Float64 Int Int8 List MutAnyOrigin N None Optional Pointer Python 
+PythonModuleBuilder PythonObject SIMD Span String StringSpan True Unit Writable _ __add__ __deinit__ __init__ a abi abort 
+algorithm ana and any append area as as_bytes assert b base benchmark bindings block_dim break byte byte_length bytes c col 
+comptime continue copy cx cy d def def_function deinit e elif else enqueue_create_buffer enqueue_function eq euros except export 
+f factorial fieldwise_init fill final finalize float32 float64 for from ge get global_idx gpu grid_dim h has_accelerator host i 
+if imm import import_module importer in items iters j k keep key l le len length leo list lower m main map_to_host max mean mojo 
+mut n ne not open origin os out p parallelize pass perf_counter_ns print py python r raises range read reduce_add ref return run 
+s select self simd_width_of simple sort std struct synchronize sys t time total totl trait try uint8 unsafe_as_bytes_mut 
+unsafe_load unsafe_offset unsafe_ptr unsafe_store us v value var vectorize while width with write write_bytes x y 
+'__mul__'
+'rhs'
+'Float64'
+'Int'
+'totl'
+'total'
+'__add__'
+'SIMD[.float64, 8]'
+'SIMD[.float64, 4]'
+'statistics'
+"h"
+"min"
+"Fizz"
+"Buzz"
+"FizzBuzz"
+"Zoe"
+"ana"
+"leo"
+"numpy"
+"NumPy"
+"math"
+"builtins"
+"float64"
+"datetime"
+size_of Tuple min UInt8 u record t1 t2 q False __mul__ __eq__ __lt__ Comparable pop w capacity or_else G T ImplicitlyCopyable P int8 int64 reduce_max
+atomic Atomic Int64 fetch_add load np __version__ math pi c2 d2 date today bi sum z abs julia x0 y0 raise Error next uv add ______ NameError Did Print
+name is defined you error invalid call to value passed cannot be converted expression must mutable assignment function that may context uninitialized at
+the implicit this V ns note constraint failed Strict inequality only Scalar did use gt Unhandled exception caught during execution module requires least one
+data point numpy from_numpy_array arange dtype Exception literal int build emit shared lib o so mov u32 r1 tid r2 ctaid r3 ntid mul wide rd11 s64 rd12 rd10
+setp u64 p1 bra L__BB0_2 ld global b32 r4 rd2 r5 rd1 f32 r6 st rd3 pip install supported accelerators que de la el no los se

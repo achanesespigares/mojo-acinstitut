@@ -1,0 +1,112 @@
+# widgets/deprisa.mjs · una frase por línea: español⟹inglés
+# los números: 10 000 y 0,1 en español; 10,000 y 0.1 en inglés
+e.replace(/\B(?=(\d{3})+$)/g, " ")⟹e.replace(/\B(?=(\d{3})+$)/g, ",")
+(d ? "," + d : "")⟹(d ? "." + d : "")
+(us / 1000).toFixed(1).replace(".", ",") + " ms"⟹(us / 1000).toFixed(1) + " ms"
+# medidas (13)
+["Ejecución 1", "Ejecución 2", "Ejecución 3"]⟹["Run 1", "Run 2", "Run 3"]
+"La media: " + miles(c.media)⟹"The mean: " + miles(c.media)
+"Según salieron" : "De menor a mayor", "cada barra, una medida"⟹"In the order they came" : "From smallest to largest", "each bar is a measurement"
+"la más alta, " + miles(c.mayor) + " ns: no cabe"⟹"the tallest, " + miles(c.mayor) + " ns: it doesn't fit"
+(k < 3 ? "la primera" : "la más rápida")⟹(k < 3 ? "the first" : "the fastest")
+(k < 3 ? "la " + n : "la más lenta")⟹(k < 3 ? "number " + n : "the slowest")
+["La primera", c.ns[0], 0], ["La mediana", c.mediana, 3], ["La media", c.media, 4], ["La más lenta", c.mayor, 2]⟹["The first", c.ns[0], 0], ["The median", c.mediana, 3], ["The mean", c.media, 4], ["The slowest", c.mayor, 2]
+t === "La mediana" ? "vale"⟹t === "The median" ? "vale"
+# tandas (15)
+(n === "1" ? " carril" : " carriles")⟹(n === "1" ? " lane" : " lanes")
+"De uno en uno, como un bucle normal: el " + c.desde + "."⟹"One at a time, like a normal loop: number " + c.desde + "."
+"Ya no llenan una tanda. `vectorize` llama con `ancho` igual a **1**, para el " + c.desde + "."⟹"They don't fill a batch anymore. `vectorize` calls it with `width` equal to **1**, for number " + c.desde + "."
+"Llama a `tanda` con `ancho` igual a **" + c.ancho + "**: del " + d.desde + " al " + d.hasta + ", de una vez."⟹"It calls `batch` with `width` equal to **" + c.ancho + "**: from " + d.desde + " to " + d.hasta + ", all at once."
+" Y ya están los diez: han hecho falta **" + cs.length + " llamadas**."⟹" And that's all ten: it took **" + cs.length + " calls**."
+"La lista v", "llamada " + (k + 1) + " de " + cs.length⟹"The list v", "call " + (k + 1) + " of " + cs.length
+<i>ancho, esta vez</i>⟹<i>width, this time</i>
+<i>suma, hasta aquí</i>⟹<i>total, so far</i>
+barra("En la pantalla", "vectorize["⟹barra("On the screen", "vectorize["
+">tanda de ' + x.ancho + " desde el " + x.desde⟹">batch of ' + x.ancho + " from " + x.desde
+# hilos (16)
+["Uno detrás de otro", "parallelize(trozo, 8)", "parallelize(trozo, 8, 8)"]⟹["One after another", "parallelize(chunk, 8)", "parallelize(chunk, 8, 8)"]
+"Quién hace cada trozo, y cuándo", "ocho trozos, del 0 al 7"⟹"Who does each chunk, and when", "eight chunks, from 0 to 7"
+aria-label="hilo ' + h + '"⟹aria-label="thread ' + h + '"
+# carrera (16)
+"El contador va por **" + D.antes + "**. Los dos hilos van a sumarle uno, varias veces."⟹"The counter is at **" + D.antes + "**. The two threads are going to add one to it, several times."
+"El azul" : "El vino"⟹"The blue thread" : "The burgundy thread"
+quien + " lee **" + e.valor + "**."⟹quien + " reads **" + e.valor + "**."
+" El otro también tiene un " + otro.valor + " en la mano, y todavía no ha escrito." : " Se lo lleva para sumarle uno."⟹" The other one is also holding a " + otro.valor + ", and hasn't written yet." : " It takes it away to add one to it."
+quien + " escribe **" + e.valor + "**."⟹quien + " writes **" + e.valor + "**."
+" ¡Pero ya ponía " + caja + "! Esta suma **se ha perdido**." : " Ha sumado uno."⟹" But it already said " + caja + "! This addition **has been lost**." : " It has added one."
+" En total, " + D.sumas + " sumas hechas y el contador solo ha subido " + (e.valor - D.antes) + "."⟹" In all, " + D.sumas + " additions done, and the counter has only gone up by " + (e.valor - D.antes) + "."
+["–", "todavía nada"]⟹["–", "nothing yet"]
+"leído; va a escribir " + (u.valor + 1)⟹"read; about to write " + (u.valor + 1)
+"escrito"]⟹"written"]
+"Hilo azul" : "Hilo vino"⟹"Blue" : "Burgundy"
+"Dos hilos, un contador", k ? "a los " + e.ns + " ns" : "antes de empezar"⟹"Two threads, one counter", k ? "after " + e.ns + " ns" : "before starting"
+<h5>El contador</h5>⟹<h5>The counter</h5>
+<i>lo ven los dos</i>⟹<i>they both see it</i>
+<i>sumas hechas</i>⟹<i>additions done</i>
+<i>lo que ha subido el contador</i>⟹<i>how much the counter has gone up</i>
+# lineas (17)
+["Por filas", "Por columnas"]⟹["By rows", "By columns"]
+"Las 96 casillas, leídas. Se ha cambiado de línea **" + c + " veces**." + (o ? " Una por casilla." : " Una por cada ocho casillas.")⟹"All 96 cells have been read. The line has changed **" + c + " times**." + (o ? " Once per cell." : " Once for every eight cells.")
+"Hace falta otra línea. Llega entera, con sus ocho casillas." + (o && k ? " Y de las ocho, solo se usa una." : "") : "Esta casilla ya había llegado con la línea. Sale gratis."⟹"Another line is needed. It arrives whole, with its eight cells." + (o && k ? " And of those eight, only one gets used." : "") : "This cell had already arrived with the line. It's free."
+"Una matriz de " + D.filas + " filas y " + D.columnas + " columnas", "casilla " + (k + 1) + " de " + s.length⟹"A matrix with " + D.filas + " rows and " + D.columnas + " columns", "cell " + (k + 1) + " of " + s.length
+<i>casillas leídas</i>⟹<i>cells read</i>
+<i>cambios de línea</i>⟹<i>line changes</i>
+# escalera (17)
+"Lo que ocupa la lista", "lo que tarda cada lectura"⟹"The size of the list", "how long each read takes"
+# frontera (18)
+barra("Mojo", "línea " + p.linea, true)⟹barra("Mojo", "line " + p.linea, true)
+<h5>En Mojo</h5>⟹<h5>In Mojo</h5>
+<h5 class="py">En Python</h5>⟹<h5 class="py">In Python</h5>
+barra("En la pantalla", "")⟹barra("On the screen", "")
+# comparar (19)
+"Primos que hay antes de " + miles(x.n) + ": **" + miles(x.hay) + "**. Mojo tarda **"⟹"Primes below " + miles(x.n) + ": **" + miles(x.hay) + "**. Mojo is **"
+" veces menos**."⟹" times faster**."
+" Aquí casi no hay nada que calcular: lo que se ve es, sobre todo, lo que cuesta llamar."⟹" There's almost nothing to calculate here: what you see is, above all, the cost of calling."
+" Un viaje largo, y muchísimo trabajo a la llegada."⟹" One trip, and a huge amount of work on arrival."
+barra("primos(" + miles(x.n) + ")", "lo que tarda una llamada")⟹barra("primes(" + miles(x.n) + ")", "how long one call takes")
+# gpu (20)
+["hilo " + h.hilo, ""]⟹["thread " + h.hilo, ""]
+h.c === "-" ? "nada" : +h.a + " y " + +h.b⟹h.c === "-" ? "nothing" : +h.a + " and " + +h.b
+h.c === "-" ? "nada" : h.c]⟹h.c === "-" ? "nothing" : h.c]
+"4 bloques de 4 hilos", ["cada hilo sabe quién es", "y calcula su sitio", "lee sus dos números", "y escribe la suma"]⟹"4 blocks of 4 threads", ["each thread knows who it is", "and works out its place", "it reads its two numbers", "and writes the sum"]
+<h5>Bloque " + b⟹<h5>Block " + b
+# corte (21)
+"Un **195**: es la primera mitad de una letra con tilde, o de una ñ. Se avanza **dos** bytes de golpe." : "El " + b + " está entre 97 y 122: es una letra. `j` avanza uno."⟹"A **195**: it's the first half of a letter with an accent, or of an ñ. We move forward **two** bytes at once." : "The " + b + " is between 97 and 122: it's a letter. `j` moves forward one."
+"El " + b + " no es una letra. " : "") + "La palabra va del " + p.i + " al " + (p.j - 1) + ": **" + p.palabra + "**. Se apunta, y se sigue desde ahí."⟹"The " + b + " isn't a letter. " : "") + "The word goes from " + p.i + " to " + (p.j - 1) + ": **" + p.palabra + "**. It's written down, and we keep going from there."
+"El " + b + " no es una letra, y no hay ninguna palabra a medias. Se pasa al siguiente."⟹"The " + b + " isn't a letter, and there's no word in progress. On to the next one."
+"Los bytes de «" + esc(D.texto.join(" ")) + "»"⟹"The bytes of “" + esc(D.texto.join(" ")) + "”"
+<i>palabras encontradas</i>⟹<i>words found</i>
+<i>cuántas</i>⟹<i>how many</i>
+# etapas (21)
+["leer", "minúsculas", "contar", "ordenar"], t = ["1 · Tal cual", "2 · Minúsculas con carriles", "3 · Sin copiar palabras", "4 · Con dos hilos"]⟹["read", "lowercase", "count", "sort"], t = ["1 · As it is", "2 · Lowercase with lanes", "3 · Without copying words", "4 · With two threads"]
+"Dónde se va el tiempo", "el Quijote entero"⟹"Where the time goes", "all of Don Quixote"
+# orbita (22)
+"Punto " + (i + 1)⟹"Point " + (i + 1)
+String(+x.toFixed(d)).replace(".", ",").replace("-", "−")).join("; ")⟹String(+x.toFixed(d)).replace("-", "−")).join(", ")
+"El punto elegido es " + c + ". El viaje empieza siempre en el **0**."⟹"The chosen point is " + c + ". The journey always starts at **0**."
+"Vuelta " + k + ", en " + aqui + ". Se ha salido del círculo de radio 2, y ya no vuelve. Este punto **no** es del conjunto. Ha aguantado " + p.vueltas + " vueltas: de ahí sale su color."⟹"Turn " + k + ", at " + aqui + ". It has left the circle of radius 2, and it won't come back. This point **isn't** in the set. It has lasted " + p.vueltas + " turns: that's where its color comes from."
+["Se ha quedado casi quieto, en (−0,366; 0).", "Ha acabado saltando entre **cuatro** sitios, siempre en el mismo orden.", "Y así para siempre: del 0 al −1 y del −1 al 0. **Dos** sitios.", "Ha acabado dando saltos entre **ocho** sitios, siempre en el mismo orden."][o] + " Con 200 tampoco se va. Se pinta de **negro**."⟹["It has almost stopped moving, at (−0.366, 0).", "It has ended up jumping among **four** places, always in the same order.", "And so on forever: from 0 to −1 and from −1 to 0. **Two** places.", "It has ended up jumping among **eight** places, always in the same order."][o] + " With 200 turns it doesn't leave either. It gets painted **black**."
+"Vuelta " + k + ". El punto de antes, al cuadrado, más " + c + ": ahora está en **" + aqui + "**."⟹"Turn " + k + ". The previous point, squared, plus " + c + ": now it's at **" + aqui + "**."
+"El plano, de −2,2 a 1 y de −1,2 a 1,2", "vuelta " + k⟹"The plane, from −2.2 to 1 and from −1.2 to 1.2", "turn " + k
+alt="El conjunto de Mandelbrot, dibujado con las vueltas que ha contado Mojo"⟹alt="The Mandelbrot set, drawn with the turns that Mojo has counted"
+# caen (22)
+"Ocho puntos vecinos, uno por carril. Salen todos a la vez."⟹"Eight neighboring points, one per lane. They all start at once."
+"Vuelta " + k + ". Se ha ido el último, y `any(dentro)` da `False`: se acaba la tanda. Lo rayado es trabajo tirado: los carriles que esperaban."⟹"Turn " + k + ". The last one has left, and `any(inside)` gives `False`: the batch is over. The striped part is wasted work: the lanes that were waiting."
+"Vuelta " + k + ". Se ha escapado el carril " + caen.join(" y el ") + ". Su máscara pasa a `False` y ya no suma vueltas, pero la palanca sigue bajando para todos. " + (vivos === 1 ? "Queda uno." : "Quedan " + vivos + ".") : "Vuelta " + k + ". " + (vivos === 1 ? "Uno solo, y los otros siete esperan." : "Siguen dentro " + vivos + ".")⟹"Turn " + k + ". " + (caen.length > 1 ? "Lanes " : "Lane ") + caen.join(" and ") + (caen.length > 1 ? " have escaped. Their masks change" : " has escaped. Its mask changes") + " to `False` and no more turns get counted there, but the lever keeps coming down for everybody. " + (vivos === 1 ? "One left." : vivos + " left.") : "Turn " + k + ". " + (vivos === 1 ? "Just one, and the other seven are waiting." : "Still inside: " + vivos + ".")
+"Una tanda de ocho puntos", "vuelta " + k + " de " + T⟹"A batch of eight points", "turn " + k + " of " + T
+<i>vueltas</i>'⟹<i>turns</i>'
+"<i>dentro</i>"⟹"<i>inside</i>"
+(k >= v ? "no" : "sí")⟹(k >= v ? "no" : "yes")
+# los mandos
+aria-label="Elige"⟹aria-label="Choose"
+aria-label="Paso anterior"⟹aria-label="Previous step"
+dp-sigue">Paso ▶<⟹dp-sigue">Step ▶<
+dp-play">Reproducir<⟹dp-play">Play<
+>Al final<⟹>To the end<
+title="Pantalla completa, para clase">Proyectar<⟹title="Full screen, for class">Present<
+"Paso " + (k + 1) + " de " + N⟹"Step " + (k + 1) + " of " + N
+q(".dp-play").textContent = "Reproducir"⟹q(".dp-play").textContent = "Play"
+"Pausa"⟹"Pause"
+"Cargando el visualizador…"⟹"Loading the viewer…"
+"No se ha podido cargar el visualizador ("⟹"The viewer couldn't be loaded ("
+=or of an ñ

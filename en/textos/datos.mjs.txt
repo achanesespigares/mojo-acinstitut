@@ -1,0 +1,32 @@
+# widgets/datos.mjs · una frase por línea: español⟹inglés
+aria-label="Paso anterior"⟹aria-label="Previous step"
+dt-sigue">Paso ▶<⟹dt-sigue">Step ▶<
+dt-play">Reproducir<⟹dt-play">Play<
+title="Pantalla completa, para clase">Proyectar<⟹title="Full screen, for class">Present<
+> Modo predicción<⟹> Prediction mode<
+<span>En la pantalla</span>⟹<span>On the screen</span>
+"hay valor"⟹"has a value"
+"no compila: línea "⟹"doesn't compile: line "
+<span>El compilador</span>⟹<span>The compiler</span>
+Nada. El programa no ha llegado a empezar.⟹Nothing. The program never got to start.
+"línea " + p.linea⟹"line " + p.linea
+"¿Qué cambiará al ejecutar esta línea? Piénsalo y pulsa **Paso ▶**."⟹"What will change when this line runs? Think about it and press **Step ▶**."
+"dada a "⟹"given to "
+"ya no existe"⟹"no longer exists"
+mira: "prestada, solo para mirar", mut: "prestada, y se puede cambiar", var: "es suya"⟹mira: "borrowed, just to look at", mut: "borrowed, and it can be changed", var: "it owns it"
+"según qué sea"⟹"depends on what it is"
+"sin llamar" : marcha ? "en marcha" : "espera"⟹"not called" : marcha ? "running" : "waiting"
+" · para "⟹" · for "
+"sus datos"⟹"its data"
+¿Qué habrá aquí?⟹What will be in here?
+No guarda ningún dato.⟹It stores no data.
+<span>El montón</span><span>las listas, por dentro</span>⟹<span>The heap</span><span>the lists, from the inside</span>
+"Es de <b>" + esc(due.n) + "</b>" + (pres.length ? ". La usa, prestada, <b>" + esc(pres[0].n) + "</b>." : ".") : ya ? "Devuelto. Ya no es de nadie." : "Todavía no se ha pedido."⟹"It belongs to <b>" + esc(due.n) + "</b>" + (pres.length ? ". <b>" + esc(pres[0].n) + "</b> is borrowing it." : ".") : ya ? "Returned. It doesn't belong to anybody now." : "Nobody has asked for it yet."
+<span>La tabla</span>⟹<span>The table</span>
+' casillas</span>⟹' slots</span>
+"El número de <b>" + esc(d.pares[j][0]) + "</b> es " + d.hash[j] + ". Entre " + n + ", sobran <b>" + d.casillas[j] + "</b>."⟹"The number for <b>" + esc(d.pares[j][0]) + "</b> is " + d.hash[j] + ". Divided by " + n + ", the remainder is <b>" + d.casillas[j] + "</b>."
+"Paso " + (k + 1) + " de " + N⟹"Step " + (k + 1) + " of " + N
+q(".dt-play").textContent = "Reproducir"⟹q(".dt-play").textContent = "Play"
+"Pausa"⟹"Pause"
+"Cargando el visualizador…"⟹"Loading the viewer…"
+"No se ha podido cargar el visualizador ("⟹"The viewer couldn't be loaded ("

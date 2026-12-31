@@ -1,0 +1,33 @@
+# datos/medidas/*.json · qué se midió y cómo («que» y «como»). No lo enseña ningún visualizador, pero va en la web.
+61 medidas seguidas de la suma de 10 000 decimales, en ns (programas/13-medir-2.mojo)⟹61 measurements in a row of the sum of 10,000 decimal numbers, in ns (programas/13-medir-2.mojo)
+60 ejecuciones; se guardan la que tuvo el tropiezo más grande, una con un tropiezo mediano y la más tranquila⟹60 runs; the ones kept are the run with the biggest hiccup, one with a medium hiccup, and the calmest one
+suma de los cuadrados de 8192 Float64 (herramientas/anchos.mojo)⟹sum of the squares of 8192 Float64 numbers (herramientas/anchos.mojo)
+nueve ejecuciones; de cada una, la mediana de 1001 medidas⟹nine runs; from each one, the median of 1001 measurements
+las llamadas de vectorize con diez números, para cada ancho⟹the calls vectorize makes with ten numbers, for each width
+lo que escribe herramientas/medidas/15-tandas.mojo⟹what herramientas/medidas/15-tandas.mojo prints
+8192 números, en ns: cambiarlos todos y sumar sus cuadrados⟹8192 numbers, in ns: changing them all and adding up their squares
+nueve ejecuciones; de cada una, la mediana de 1001⟹nine runs; from each one, the median of 1001
+un rato de verdad de dos hilos que suman a la vez en el mismo contador (herramientas/medidas/16-carrera.mojo)⟹a real moment of two threads adding to the same counter at the same time (herramientas/medidas/16-carrera.mojo)
+se ordenan por el reloj las lecturas y escrituras apuntadas, y se elige un rato en el que cuadran todas⟹the recorded reads and writes are sorted by the clock, and a moment is chosen in which they all add up
+contar un millón de notas, en ns: un hilo, dos con su cuenta, dos con un contador atómico, y poner en marcha dos hilos que no hacen nada⟹counting a million grades, in ns: one thread, two with their own count, two with an atomic counter, and starting two threads that do nothing
+cinco ejecuciones de la mediana de 51⟹five runs of the median of 51
+quién cuenta los primos de cada trozo y cuándo, en µs: uno detrás de otro, parallelize(trozo, 8) y parallelize(trozo, 8, 8)⟹who counts the primes in each chunk and when, in µs: one after another, parallelize(chunk, 8), and parallelize(chunk, 8, 8)
+31 ejecuciones; de cada modo, la más rápida⟹31 runs; for each mode, the fastest
+ns por lectura, en desorden, según lo que ocupa la lista⟹ns per read, out of order, depending on the size of the list
+siete ejecuciones, la mediana; en cada una, la menor de cinco⟹seven runs, the median; in each one, the smallest of five
+sumar dos millones de notas, en ns: de una lista de fichas de 64 bytes, de una lista de notas, y copiar la matriz de 4096 × 4096⟹adding up two million grades, in ns: from a list of 64-byte cards, from a list of grades, and copying the 4096 × 4096 matrix
+cinco ejecuciones; medianas de 21 y de 9⟹five runs; medians of 21 and of 9
+en qué línea de 64 bytes cae cada casilla de una matriz de 6 × 16, por su dirección⟹which 64-byte line each cell of a 6 × 16 matrix falls in, by its address
+un millón de veces, en ns⟹a million times, in ns
+nueve ejecuciones, la mediana⟹nine runs, the median
+qué variable nace en cada línea de 18-python-1, su tipo en Mojo y lo que hay detrás en Python⟹which variable is born on each line of 18-using-python-1, its type in Mojo, and what's behind it in Python
+ns por llamada desde Python: contar primos, un viaje casi vacío y la suma de los cuadrados de un millón de decimales⟹ns per call from Python: counting primes, an almost empty trip, and the sum of the squares of a million decimal numbers
+cinco ejecuciones; en cada una, la mediana de 15⟹five runs; in each one, the median of 15
+lo que calcula cada hilo del programa 20-gpu-1, hecho en el procesador de uno en uno⟹what each thread of the program 20-gpu-1 calculates, done on the processor one at a time
+cómo recorre el programa los bytes de «¡Él, SEÑOR!», ya en minúsculas⟹how the program goes through the bytes of “¡Él, SEÑOR!”, already in lowercase
+las cuatro versiones por etapas (leer, minúsculas, contar y ordenar), en µs, y los programas enteros, en ms⟹the four versions by stages (read, lowercase, count, and sort), in µs, and the whole programs, in ms
+41 ejecuciones, la mediana⟹41 runs, the median
+el camino de z para seis puntos, hasta 40 vueltas⟹the path of z for six points, up to 40 turns
+las vueltas de ocho puntos vecinos, y cuánto del trabajo de las tandas de ocho es útil en todo el dibujo⟹the turns of eight neighboring points, and how much of the work of the batches of eight is useful in the whole drawing
+el dibujo de 960 × 720 con 200 vueltas como mucho, en µs⟹the 960 × 720 drawing with 200 turns at most, in µs
+21 ejecuciones, la mediana; Python y NumPy, una⟹21 runs, the median; Python and NumPy, one

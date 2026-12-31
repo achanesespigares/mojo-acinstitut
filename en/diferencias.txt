@@ -1,0 +1,6 @@
+# Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
+# Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
+# «Corregido un error del original» quiere decir que el español sigue igual: están todos en erratas-original.md.
+02-variables.md | cifras | Se dice qué es el IVA («VAT, the sales tax in Europe, which is usually 21% in Spain»), que en inglés no se da por sabido.
+02-variables.md | texto | Corregido un error del original: en el capítulo 2 no se puede decir «acuérdate de la tostadora del capítulo 14», que el lector aún no ha visto.
+03-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5.
