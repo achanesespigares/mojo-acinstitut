@@ -40,7 +40,7 @@ def main() raises:
 
     var bytes = List[Byte]()
     for n in image:
-        bytes.append(255 if n == LIMIT else Byte(Int(n) * 5 % 256))
+        bytes.append(0 if n == LIMIT else Byte(Int(n) * 5 % 256))
     with open("mandelbrot.pgm", "w") as f:
         f.write("P5\n", WIDTH, " ", HEIGHT, "\n255\n")
         f.write_bytes(bytes)

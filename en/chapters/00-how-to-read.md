@@ -5,7 +5,7 @@ subtitle: What you need and what you're going to see
 
 ## Who it's for
 
-It's for you, if you've already written a program or two in Python and you want them to be fast. You don't need to know much: variables, `if`, loops, and functions.
+It's for you if you've already written a program or two in Python and you want them to run fast. You don't need to know much: variables, `if`, loops, and functions.
 
 If you're just starting to program, begin with the [Python book](https://python.antonychanes.com/en/) and come back later. Mojo looks a lot like Python, but it asks for more: you have to say what type each thing is and, later on, who owns it.
 
@@ -39,23 +39,23 @@ This is an “In depth” section. If you choose the core route, it disappears.
 Below each program there's a viewer. Press **Step ▶** and watch what changes.
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/02-variables-1.json","titulo":"A program, step by step","etiqueta":"Trial run","idea":"You don't need to understand it yet: it's from chapter 2. Just look at how it works.",
+{"archivo":"datos/trazas/02-variables-1.json","titulo":"A program, step by step","etiqueta":"Trial run","idea":"You don't need to understand the program yet: it's from chapter 2. Just look at how the viewer works.",
 "notas":{
-"2":"The highlighted line is the one that has just run. Next to it, its data: `age` already has a value.",
+"2":"The highlighted line is the one that has just run. Next to the code, the program's data: `age` already has a value.",
 "3":"Each piece of data shows its type and how many bytes it takes up. One little square is one byte.",
 "4":"What has just changed is shown in burgundy.",
-"5":"Data that doesn't exist yet has a dashed border.",
+"5":"Data that doesn't exist yet has a dashed border. `tall` had one until this step.",
 "6":"If a piece of data changes, it's highlighted again: now `age` is {age}.",
 "7":"Down here you can see what the program prints."}}
 ```
 
-**Prediction mode** hides the data before each step, so that you say first what's going to happen. It's the way you learn the most.
+**Prediction mode** hides the data before each step, so you have to say what's going to happen before you see it. That's how you learn the most.
 
 The viewers don't calculate anything. They show what Mojo's debugger saw when it ran that same program, line by line.
 
 ## Installing Mojo
 
-Mojo works on Linux and on Mac. On Windows, you use it inside WSL, the Linux you can install within Windows.
+Mojo runs on Linux and Mac. On Windows, you use it inside WSL, a Linux system you can install on Windows.
 
 The shortest way is with [uv](https://docs.astral.sh/uv/), a program that sets up Python projects:
 
@@ -82,4 +82,4 @@ The [official guide](https://docs.modular.com/mojo/manual/install) explains othe
 
 ## Which version
 
-The whole book was written and checked with **Mojo 1.3**. It's a young language and it changes fast. If something doesn't work for you, first check your version with `mojo --version`.
+The whole book was written and checked with **Mojo 1.3**. It's a young language and it changes fast. If something doesn't work for you, first check your version with `uv run mojo --version`. In the other chapters the commands start with just `mojo`: if you installed it this way, put `uv run` in front.

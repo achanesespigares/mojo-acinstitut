@@ -9,11 +9,11 @@ subtitle: What does your card say?
 
 ## Starting point
 
-At the library there's a drawer full of cards. They all say the same things: name, phone number, books you have out.
+At the library there's a drawer full of cards. They all ask for the same things: name, phone number, books you have out.
 
 There's only one **blank** card, and one day somebody decided which boxes it would have. There are thousands of filled-out ones.
 
-What if there were no cards? There'd be a list of names, another one of phone numbers, and another one of books. Ana's phone number would be the seventh on the second list, and deleting a single name would be enough for all the phone numbers to belong to somebody else.
+What if there were no cards? There'd be a list of names, another of phone numbers, and another of books. Ana's phone number would be the seventh on the second list, and if you deleted a single name, every phone number after it would belong to somebody else.
 
 ## The question
 
@@ -33,7 +33,7 @@ Numbers, strings, and lists came ready-made. How do you make a card of your own,
 ### 1 · The blank card
 
 :::{tip} Predict
-We raise Ana's grade. Will anything move on Leo's card?
+We raise Ana's grade. Will anything change on Leo's card?
 :::
 
 ```{literalinclude} ../programs/09-types-1.mojo
@@ -41,9 +41,9 @@ We raise Ana's grade. Will anything move on Leo's card?
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/09-types-1.json","titulo":"Two cards","etiqueta":"1 · Fields","idea":"`Student` is now a type, like `Int` or `String`. It takes up what its fields take up: 24 for the string and 8 for the grade.",
+{"archivo":"datos/trazas/09-types-1.json","titulo":"Two cards","etiqueta":"1 · Fields","idea":"`Student` is now a type, like `Int` or `String`. It takes up as much as its fields do: 24 bytes for the string and 8 for the grade.",
 "notas":{
-"8":"Ana's card, with its two boxes filled out.",
+"8":"Ana's card, with its two boxes filled in.",
 "9":"Leo's card. It's a different one, even though it has the same boxes.",
 "10":"A dot takes you to a box: `a.grade`. Only that one changes.",
 "11":"It prints Ana's.",
@@ -55,11 +55,11 @@ Two things about the top part:
 - Each field has `var` and its type. Here you can't leave the type out: there's no value yet to get it from.
 - **`@fieldwise_init`** means “to fill it out, give me the fields in order”. Without that line you'd have to explain how a card is filled out. That's what comes next.
 
-The boxes are the ones there are. If you write `a.color = "red"`, it doesn't compile, because nobody has added that box. In Python it would be created right then, only on Ana's card.
+Those are all the boxes there are. If you write `a.color = "red"`, it doesn't compile, because nobody has added that box. In Python it would be created right then, only on Ana's card.
 
 ### 2 · Cards that know how to do things
 
-A piggy bank remembers how much there is and how many times money has been put in. And it knows how to do two things: take coins and tell you the average.
+A piggy bank remembers how much money it holds and how many times you've put some in. And it knows how to do two things: take in money and tell you the average.
 
 ```{literalinclude} ../programs/09-types-2.mojo
 :language: text
@@ -71,11 +71,11 @@ A piggy bank remembers how much there is and how many times money has been put i
 "18":"An empty piggy bank is born. `__init__` takes care of that.",
 "19":"`h.deposit(10)`: `deposit` is called, and `self` is `h`. The same one, not a copy.",
 "10":["10 euros go in.","5 more go in."],
-"11":["And it's written down that this has been one time. Since `self` is `h`, the change is visible outside.","That makes two times."],
-"20":"Another coin.",
+"11":["And the count goes up to one. Since `self` is `h`, the change is visible outside.","That makes two."],
+"20":"Another deposit.",
 "21":"Now we ask for the average. This time, `self` is just to look at.",
 "14":"15 divided by 2, with decimals: {m}.",
-"22":"It prints how much there is and the average."}}
+"22":"It prints how much money there is and the average."}}
 ```
 
 A function that lives inside a `struct` is called a **method**. The first thing it receives is always `self`, and the doors are the ones from chapters 6 and 7:
@@ -86,13 +86,13 @@ A function that lives inside a `struct` is called a **method**. The first thing 
 | `mut self` | It can change it |
 | `out self` | It's making it right now: only in `__init__` |
 
-`__init__` has to fill out **all** the boxes. If it leaves one out, the compiler says so:
+`__init__` has to fill in **all** the boxes. If it leaves one out, the compiler says so:
 
 ```text
 error: 'self.times' is uninitialized at the implicit return from this function
 ```
 
-### 3 · You forget the `mut`
+### 3 · If you forget the `mut`
 
 ```{literalinclude} ../programs/09-types-3.mojo
 :language: text
@@ -103,7 +103,7 @@ error: 'self.times' is uninitialized at the implicit return from this function
 "traduce":"`self.euros` can't be changed here. If you want to change it, write `mut self`."}
 ```
 
-You notice the advantage when you read. Just by looking at the first lines of the methods, you know which ones change the card and which ones don't.
+You see the advantage when you read the code. Just by looking at the first lines of the methods, you know which ones change the card and which ones don't.
 
 ### 4 · Teaching it to add
 
@@ -129,7 +129,7 @@ There's a name like this for every operation: `__eq__` for `==`, `__lt__` for `<
 
 ### 5 · What can be done with your card
 
-Out of the box, a type of yours is very cautious: it can't be copied, and it can't be printed. Whatever you want to allow goes **in parentheses**, next to the name:
+By default, your own types are very cautious: they can't be copied, and they can't be printed. Whatever you want to allow goes **in parentheses**, next to the name:
 
 | In parentheses | Allows |
 |---|---|
@@ -139,7 +139,7 @@ Out of the box, a type of yours is very cautious: it can't be copied, and it can
 
 With `struct Student(Writable, Copyable):`, `print(a)` prints `Student(name=Ana, grade=7.5)`, and `a.copy()` gives you another card just like it.
 
-Those words are called *traits*, and they're chapter 11.
+Those words are called *traits*, and chapter 11 is about them.
 
 :::{admonition} The same idea in three languages
 :class: seealso
@@ -155,7 +155,7 @@ Those words are called *traits*, and they're chapter 11.
 ## Connections
 
 - The `Lamp` from chapter 8 was exactly this: a `struct` with a field, an `__init__`, and a `__deinit__`.
-- A fraction, a complex number, a vector, or a matrix are cards with operations. We'll use complex numbers in the project in chapter 22.
+- Fractions, complex numbers, vectors, and matrices are all cards with operations. We'll use complex numbers in the project in chapter 22.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -173,9 +173,9 @@ Where do I keep them? And how do I find Leo without looking at all thirty?
 
 ## Exercises
 
-1. **Make the card.** Write a `struct Book` with a title, pages, and whether it's on loan or not. Create one.
+1. **Make the card.** Write a `struct Book` with the title, the number of pages, and whether or not it's on loan. Create one.
 
-2. **With `mut` or without it?** Say which door `self` would have in each method of `Book`.
+2. **With `mut` or without it?** Say what goes at the door, `self` or `mut self`, in each method of `Book`.
    - `is_long`, which says whether it has more than 500 pages.
    - `lend`, which marks it as on loan.
 
@@ -216,8 +216,8 @@ Where do I keep them? And how do I find Leo without looking at all thirty?
        print(q.title, q.pages)
    ```
 
-2. `is_long`, just `self`: it looks. `lend`, `mut self`: it changes a box.
-3. It's missing `y`. Either you ask for it too, or you give it a value: `self.y = 0`.
+2. `is_long` takes just `self`: it only looks. `lend` takes `mut self`: it changes a box.
+3. Nobody fills in `y`. Either ask for it too, or give it a value: `self.y = 0`.
 4. You multiply top by top and bottom by bottom:
 
    ```text

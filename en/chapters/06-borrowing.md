@@ -13,15 +13,15 @@ A classmate asks you for your notes. There are two ways of saying yes.
 
 One: “look at them, but don't write on them”. Your classmate reads them, learns whatever there is to learn, and gives them back just as they were.
 
-The other: “here, and if you see anything wrong, correct it”. You trust them. When you get the notes back, they're your notes, but they've changed.
+The other: “here, and if you see anything wrong, correct it”. You trust your classmate. When you get the notes back, they're your notes, but they've changed.
 
-In neither case have you made photocopies. And in neither case have they stopped being yours.
+In neither case have you made photocopies. And in neither case have the notes stopped being yours.
 
-One thing, though: you can let ten people **read** them at once. Two people **correcting** them at once, no. You'd end up with a mess.
+One thing, though: you can let ten people **read** them at once. But you can't let two people **correct** them at once. You'd end up with a mess.
 
 ## The question
 
-If I give a list to a function, how do I tell it whether it can touch it or not?
+If I give a list to a function, how do I say whether it's allowed to touch the list?
 
 ## The idea
 
@@ -59,7 +59,7 @@ When `add_up` is called, will another block be requested from the heap?
 "11":"It prints the list and the total."}}
 ```
 
-That's the normal thing in Mojo: if you don't say anything, what goes into a function is **lent just to look at**. It doesn't matter whether the list has three grades or three million, because it isn't copied.
+That's the default in Mojo: unless you say otherwise, what goes into a function is **lent just to look at**. It doesn't matter whether the list has three grades or three million, because it isn't copied.
 
 If the function tries to change it, for example with `grades[0] = 0`, the program doesn't compile. It's the same rule you saw with the exam grade in chapter 4.
 
@@ -80,11 +80,11 @@ With `mut` in front, it can.
 "8":"When the function returns, the list has changed, and it still belongs to `group`."}}
 ```
 
-In Python, any function can do this to a list, and nothing tells you so. Here, the sign on the door says it. If you see `mut`, you know that what you hand over may come back different.
+In Python, any function can do this to a list, and nothing warns you. Here, the sign on the door says so. If you see `mut`, you know that what you hand over may come back different.
 
-### 3 · Two at once, no
+### 3 · Never two at once
 
-This function adds the grades in one list to another. Somebody gives it **the same one** twice.
+This function appends the grades in one list to another. Somebody gives it **the same list** twice.
 
 :::{tip} Predict
 It keeps reading from `source` and adding to `target`. If they're the same list, when does it end?
@@ -95,26 +95,26 @@ It keeps reading from `source` and adding to `target`. If they're the same list,
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/06-borrowing-3.json","titulo":"Reading and correcting the same notes","etiqueta":"3 · The rule","idea":"One of them wants the list to change it and the other one to look at it, at the same time.",
-"traduce":"You've handed over the same thing twice: to `target` to change it, and to `source` to look at it. You can't have both at once."}
+{"archivo":"datos/trazas/06-borrowing-3.json","titulo":"Reading and correcting the same notes","etiqueta":"3 · The rule","idea":"One argument is there to change the list and the other one to look at it, at the same time.",
+"traduce":"You've handed over the same list twice: as `target`, to be changed, and as `source`, to be looked at. You can't have both at once."}
 ```
 
 The rule fits on one line:
 
-> Lent to look at, to as many as you like. Lent to change, **to only one**, and meanwhile nobody else looks.
+> Lent just to look at: to as many as you like. Lent to change: **to only one**, and meanwhile nobody else looks.
 
-Anyone who's reading counts on nobody changing the page. If somebody changes it halfway through, anything can happen, and a different thing each time. Mojo doesn't let that program exist.
+Anyone who's reading counts on nobody changing the page. If somebody changes it halfway through, anything can happen, and something different each time. Mojo doesn't let that program exist.
 
 ### 4 · In a loop too
 
-Adding a point for the whole class.
+Let's give the whole class one more point.
 
 ```text
 for n in grades:
     n += 1
 ```
 
-It doesn't compile: in a `for`, each element comes lent **just to look at**. If you want it so that you can change it, you ask for it with `ref`:
+It doesn't compile: in a `for`, each element is lent to you **just to look at**. If you want to change it, you ask for it with `ref`:
 
 ```{literalinclude} ../programs/06-borrowing-4.mojo
 :language: text
@@ -130,7 +130,7 @@ It doesn't compile: in a `for`, each element comes lent **just to look at**. If 
 "5":"All of them with one more point."}}
 ```
 
-In Python, that first loop works, but it does nothing: it adds one to `n` and the list stays the same. It's another one of those Friday surprises.
+In Python, that first loop runs, but it does nothing: it adds one to `n` and the list stays the same. It's another one of those Friday surprises.
 
 ::::{div}
 :class: afondo
@@ -147,9 +147,9 @@ In Python, that first loop works, but it does nothing: it adds one to `n` and th
 "traduce":"You're using a loan that's no longer valid. It stopped being valid on line 4, when an element was added to `grades`."}
 ```
 
-When a list grows and doesn't fit in its block, a bigger one is requested, all the elements move there, and the old one is given back. `first` would still be pointing to the empty house.
+When a list grows and no longer fits in its block, a bigger one is requested, all the elements move there, and the old one is given back. `first` would still be pointing to the empty house.
 
-In C and in C++, that program compiles. Sometimes it works, sometimes it prints a strange number, and sometimes it crashes. It's one of the most expensive bugs in the history of computing.
+In C and in C++, that program compiles. Sometimes it works, sometimes it prints a strange number, and sometimes it crashes. It's one of the most expensive kinds of bug in the history of computing.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -164,7 +164,7 @@ In C and in C++, that program compiles. Sometimes it works, sometimes it prints 
 
 ## Connections
 
-- The rule “many read or one writes” is the same one that databases and shared documents use.
+- The rule “many readers or one writer” is the same one that databases and shared documents use.
 - With several threads working at once, breaking this rule costs you dearly. And there, for now, Mojo doesn't always warn you (chapter 16).
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -179,7 +179,7 @@ In C and in C++, that program compiles. Sometimes it works, sometimes it prints 
 
 Lending works when you want the thing back afterward. But sometimes you don't.
 
-I prepare a long list, I give it to another part of the program, which is going to keep it, and I don't need it anymore. If I lend it, it's still mine, and I'm the one who has to take care of it. If I give it a copy, there will be two, and one goes in the trash. Can't I just **give it away**?
+I prepare a long list and give it to another part of the program, which is going to keep it. I don't need it anymore. If I lend it, it's still mine, and I'm the one who has to take care of it. If I give it a copy, there will be two, and one goes in the trash. Can't I just **give it away**?
 
 ## Exercises
 
@@ -192,7 +192,7 @@ I prepare a long list, I give it to another part of the program, which is going 
 
 2. **Write `largest`.** It should return the largest number in the list. Hint: start with `v[0]`.
 
-3. **Write `double_all`.** It should multiply by two every element of the list it's given.
+3. **Write `double_all`.** It should double every element of the list it's given.
 
 4. **Find the error.** Why doesn't it compile? There are two ways to fix it. Which one is the right one?
 
@@ -227,5 +227,5 @@ I prepare a long list, I give it to another part of the program, which is going 
            n *= 2
    ```
 
-4. `grades` is lent to look at. You can write `mut`, or make a copy inside and change the copy. The second one compiles, but it's useless: the copy disappears when the function ends, and the list outside stays the same. If what you want is to clear the one outside, you need `mut`.
-5. The first one, yes: two that look don't get in each other's way. The second one, no: two that change the same thing at once.
+4. `grades` is only lent to look at. You can write `mut`, or make a copy inside and change the copy. The second way compiles, but it's useless: the copy disappears when the function ends, and the list outside stays the same. If what you want is to clear the one outside, you need `mut`.
+5. The first one does: two readers don't get in each other's way. The second one doesn't: both would be changing the same thing at once.

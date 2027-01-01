@@ -3,8 +3,8 @@ title: When a value dies
 subtitle: Who turns off the light?
 ---
 
-:::{note} An In depth chapter
-This whole chapter is “In depth”. If you're following the core route, you can skip to the next one without missing anything. Just keep one sentence: **in Mojo, each value disappears right after it's used for the last time**.
+:::{note} An “In depth” chapter
+This whole chapter is “In depth”. If you're following the core route, you can skip to the next one without missing anything. Just remember one thing: **in Mojo, each value disappears right after it's used for the last time**.
 :::
 
 ## Starting point
@@ -13,13 +13,13 @@ At home there are three ways to turn off the lights.
 
 One is for somebody to come by at night and turn off the ones nobody is using. It works, but until they come by, the lights stay on.
 
-Another is to turn off the light in each room **when you leave it**. Better. Although if you spend three hours reading in the kitchen with the oven on, the oven stays on too, because you haven't left.
+Another is to turn off the light in each room **when you leave it**. Better. But if you spend three hours reading in the kitchen with the oven on, the oven stays on too, because you haven't left.
 
 The third is to turn off each thing **as soon as you're done with it**. You take out the tray and turn off the oven, even if you're staying in the kitchen.
 
 ## The question
 
-A list takes up memory. An open file is in use. All of that has to be let go.
+A list takes up memory. An open file is in use. All of that has to be released.
 
 Who does it, and when?
 
@@ -54,7 +54,7 @@ struct Lamp:
 It's a type of our own, like the ones we'll make in chapter 9. Here you only need to know that Mojo calls `__init__` when a lamp is born and `__deinit__` when it dies. **We never call the second one ourselves.**
 
 :::{tip} Predict
-We turn on two lamps and use them. At what moment will the desk lamp go off?
+We turn on two lamps and use them. When exactly will the desk lamp go off?
 :::
 
 ```text
@@ -68,7 +68,7 @@ def main():
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/08-last-use-1.json","titulo":"It goes off by itself","etiqueta":"1 · The last use","idea":"Look at the screen: there are lines nobody has asked to print.","muertes":true,"desde":12,
+{"archivo":"datos/trazas/08-last-use-1.json","titulo":"It goes off by itself","etiqueta":"1 · The last use","idea":"Look at the screen: there are lines nobody asked for.","muertes":true,"desde":12,
 "notas":{
 "13":"The desk lamp is born, and says so.",
 "14":"The kitchen lamp is born.",
@@ -80,7 +80,7 @@ def main():
 
 The desk lamp went off **before** “Off to have dinner”. In C++ or in Rust it would have stayed on until the end of `main`.
 
-How does it know? The compiler has read the whole program. It looks for the last line where each variable appears and puts the switch-off there. Nobody walks around the house while the program runs.
+How does it know? The compiler has read the whole program. It looks for the last line where each variable appears and puts the instruction to turn off the lamp right there. Nobody walks around the house while the program runs.
 
 ### 2 · If you give it away, you're not the one who turns it off
 
@@ -97,7 +97,7 @@ How many times will “Turning off” appear?
 :::
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/08-last-use-2.json","titulo":"One switch-off per lamp","etiqueta":"2 · Giving","idea":"There are two variables and only one lamp.","muertes":true,"desde":12,
+{"archivo":"datos/trazas/08-last-use-2.json","titulo":"Each lamp goes off once","etiqueta":"2 · Giving","idea":"There are two variables and only one lamp.","muertes":true,"desde":12,
 "notas":{
 "13":"A lamp is born, and it belongs to `a`.",
 "14":"It goes to `b`. No other lamp is born, and none dies either: nothing is printed.",
@@ -105,7 +105,7 @@ How many times will “Turning off” appear?
 "16":"`a` had nothing to turn off."}}
 ```
 
-This is where you see what all that about owners was for. Each value has **one**, and it's the owner that turns it off. If there were two, it would be turned off twice. If there were none, it would stay on forever. With memory, those two bugs have names, *double free* and *memory leak*, and in C they're among the most common.
+This is where you see what all that talk about owners was for. Each value has **one**, and it's the owner that turns it off. If there were two, it would be turned off twice. If there were none, it would stay on forever. With memory, those two bugs have names, *double free* and *memory leak*, and in C they're among the most common.
 
 ### 3 · Inside a function
 
@@ -128,7 +128,7 @@ def main():
 "19":"`main` gives it to `put_away`. Now it belongs to `l`.",
 "13":"Last use of `l`. It goes off here, without waiting for the function to end.",
 "14":"The door closes with the light already off.",
-"20":"`main` has nothing left to do."}}
+"20":"`main` has nothing left to turn off."}}
 ```
 
 If `put_away` had only borrowed it, without `var`, it wouldn't be the one to turn it off: the lamp would still belong to `main`. Whoever lends you something is counting on getting it back.
@@ -137,26 +137,26 @@ If `put_away` had only borrowed it, without `var`, it wouldn't be the one to tur
 
 Memory is given back sooner. If a program creates an enormous list, uses it, and then works on something else for a good while, in Mojo that list is no longer taking up room.
 
-And there's a consequence that you won't see often, but it's good to know. If you keep something only because turning it off does something useful, like closing a file, it will be turned off as soon as you stop mentioning it. For those cases there's `with`, which works as in Python: it keeps the file open as long as its block lasts.
+And there's one consequence that you won't run into often, but should know about. If you keep something only because turning it off does something useful, like closing a file, it will be turned off as soon as you stop mentioning it. For those cases there's `with`, which works as in Python: it keeps the file open as long as its block lasts.
 
 :::{admonition} The same idea in three languages
 :class: seealso
 | | Mojo | Python | C++ |
 |---|---|---|---|
 | When it dies | After the last use | When nobody refers to it anymore | When the block ends |
-| Who decides | The compiler, beforehand | A counter, as it runs | The compiler, beforehand |
+| Who decides | The compiler, beforehand | A counter, at runtime | The compiler, beforehand |
 | What you write | `__deinit__` | `__del__` | `~Lamp()` |
 :::
 
 ## Connections
 
 - Python's counter costs a little on every assignment. It's part of the difference in times you saw in chapter 1.
-- “Whoever takes it lets it go” also holds for files, locks between threads, and connections.
+- “If you take it, you release it” also holds for files, locks between threads, and connections.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"cpp","ruta":"/en/chapters/destructor","texto":"The destructor, and turning things off when you leave the room."},
-{"libro":"rust","ruta":"/en/chapters/ownership","texto":"One owner for each value, and when it lets it go."},
+{"libro":"rust","ruta":"/en/chapters/ownership","texto":"One owner for each value, and when that owner lets it go."},
 {"libro":"c","ruta":"/en/chapters/malloc","texto":"The same thing by hand, with `malloc` and `free`."}
 ]}
 ```
@@ -189,7 +189,7 @@ Can you make a type like that for whatever you want: a fraction, a student, a po
        print("Done")
    ```
 
-4. **Owners.** If in section 2 we wrote `var b = a`, without `^`, the program wouldn't compile. Why? What would happen with the switch-off if it did compile?
+4. **Owners.** If in section 2 we wrote `var b = a`, without `^`, the program wouldn't compile. Why? And if it did compile, what would happen when it was time to turn off the lamp?
 
 ## Answers
 
@@ -205,4 +205,4 @@ Can you make a type like that for whatever you want: a fraction, a student, a po
 
 2. The desk lamp no longer goes off before dinner. Its last use is now the new line, so it stays on until the end. You've added a line at the end and something in the middle has changed.
 3. It's born and goes off right away, before “Done”. Its last use is its birth. Mojo even warns you that you've created something you don't use.
-4. Because a `Lamp` isn't copied without permission, just like a list. If `a` and `b` both owned the same lamp, each of them would turn it off when it was done: two switch-offs for a single lamp.
+4. Because a `Lamp` isn't copied without permission, just like a list. If `a` and `b` both owned the same lamp, each of them would turn it off when it was done: a single lamp, turned off twice.

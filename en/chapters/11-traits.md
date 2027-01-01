@@ -1,6 +1,6 @@
 ---
 title: Traits
-subtitle: What does it need so that you can plug it in?
+subtitle: What does it need before you can plug it in?
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -11,13 +11,13 @@ subtitle: What does it need so that you can plug it in?
 
 There's an outlet in the wall. It doesn't know whether you're going to plug in a lamp, a charger, or a toaster, and it doesn't care.
 
-It only asks for one thing: whatever comes has to have **a plug with two prongs**. Whoever invented the outlet had never seen your charger, and it works.
+It only asks for one thing: whatever you bring has to have **a plug with two prongs**. Whoever invented the outlet had never seen your charger, and it still works.
 
 A shoe, on the other hand, can't be plugged in. And you can see that before you try.
 
 ## The question
 
-How do you write a function that works for things that don't exist yet, and that turns away the ones that won't do **before** it starts?
+How do you write a function that works for things that don't exist yet, and that turns away the ones that don't fit **before** it starts?
 
 ## The idea
 
@@ -34,7 +34,7 @@ A *trait* does nothing by itself. It's a promise: “whoever carries this name w
 
 ### 1 · One function for many shapes
 
-A liter of paint covers ten square meters. The shape of the wall doesn't matter: it only has to be able to say **its area**.
+A liter of paint covers ten square meters. The shape of the wall doesn't matter: it just has to be able to tell you **its area**.
 
 :::{tip} Predict
 There's only one `paint` function. How will it know which formula to use?
@@ -47,7 +47,7 @@ There's only one `paint` function. How will it know which formula to use?
 ```{anywidget} ../widgets/datos.mjs
 {"archivo":"datos/trazas/11-traits-1.json","titulo":"Two walls, one function","etiqueta":"1 · Traits","idea":"Look at the title of the `paint` box: it says which shape it's working for.",
 "notas":{
-"28":"A square with 5-meter sides. `paint` is called, the one for squares.",
+"28":"A square with 5-meter sides. The `paint` for squares is called.",
 "23":["It asks for the area. Since the wall is a `Square`, it goes to its `area`.","Now the wall is a `Rectangle`, and the same line goes to another `area`."],
 "10":"Side times side.",
 "19":"Base times height.",
@@ -56,9 +56,9 @@ There's only one `paint` function. How will it know which formula to use?
 "30":"The liters for each one."}}
 ```
 
-`trait Shape` asks for just one thing: an `area` method that returns a decimal number. The three dots mean “how it's done is for each one to say”.
+`trait Shape` asks for just one thing: an `area` method that returns a decimal number. The three dots mean “how to do it is up to each one”.
 
-And you read `[S: Shape]` as “`S` is any type, as long as it's a `Shape`”. The compiler works out who `S` is when it sees what you give it.
+And you read `[S: Shape]` as “`S` is any type, as long as it's a `Shape`”. The compiler works out what `S` is when it sees what you give it.
 
 ### 2 · You can't paint a point
 
@@ -67,11 +67,11 @@ And you read `[S: Shape]` as “`S` is any type, as long as it's a `Shape`”. T
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/11-traits-2.json","titulo":"A shoe in the outlet","etiqueta":"2 · It won't do","idea":"`Point` hasn't promised to be a `Shape`.",
+{"archivo":"datos/trazas/11-traits-2.json","titulo":"A shoe in the outlet","etiqueta":"2 · It doesn't fit","idea":"`Point` hasn't promised to be a `Shape`.",
 "traduce":"`paint` takes any `S` that's a `Shape`, and `Point` isn't one."}
 ```
 
-The error is in the call, not inside the function. In Python it would show up inside, when it asks for an area that doesn't exist, and only if the program gets that far.
+The error is in the call, not inside the function. In Python it would show up inside, when the function asks for an area that doesn't exist, and only if the program gets that far.
 
 ### 3 · Promising and not delivering
 
@@ -80,13 +80,13 @@ The error is in the call, not inside the function. In Python it would show up in
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/11-traits-3.json","titulo":"A fake plug","etiqueta":"3 · The promise","idea":"`Circle` says it's a `Shape`, but it can't say its area.",
+{"archivo":"datos/trazas/11-traits-3.json","titulo":"A fake plug","etiqueta":"3 · The promise","idea":"`Circle` says it's a `Shape`, but it can't tell you its area.",
 "traduce":"`Circle` doesn't have everything `Shape` asks for. The full message says what's missing: `area`."}
 ```
 
 ### 4 · The ones you already use
 
-Mojo comes with many ready-made ones, and you've been using them since the first chapter:
+Mojo comes with many ready-made traits, and you've been using them since the first chapter:
 
 | Trait | It promises | Who asks for it |
 |---|---|---|
@@ -95,7 +95,7 @@ Mojo comes with many ready-made ones, and you've been using them since the first
 | `Comparable` | You can tell which one is smaller | `sort` |
 | `Hashable` | It can be turned into a number | The key of a `Dict` |
 
-That's why `sort` sorts integers, strings and, if you keep the promise, your students. Whoever wrote `sort` knows nothing about your students.
+That's why `sort` sorts integers, strings, and, if you keep the promise, your students. Whoever wrote `sort` knows nothing about your students.
 
 You can ask for two at once with `&`:
 
@@ -106,7 +106,7 @@ def larger[T: Comparable & ImplicitlyCopyable](a: T, b: T) -> T:
     return b
 ```
 
-`larger(3, 8)` gives 8, `larger(2.5, 1.5)` gives 2.5 and, with two strings, you get the last one in alphabetical order.
+`larger(3, 8)` gives 8, `larger(2.5, 1.5)` gives 2.5, and with two strings you get the one that comes last in alphabetical order.
 
 ::::{div}
 :class: afondo
@@ -139,7 +139,7 @@ Any type that says nothing will be called “shape”. Any type that writes its 
 :class: seealso
 | | Mojo | Python | Rust |
 |---|---|---|---|
-| The promise | `trait Shape:` | Nothing: if it has `area`, it will do | `trait Shape { … }` |
+| The promise | `trait Shape:` | Nothing: if it has `area`, that's enough | `trait Shape { … }` |
 | Promising | `struct Square(Shape):` | — | `impl Shape for Square` |
 | Asking for it | `[S: Shape]` | — | `<S: Shape>` |
 | When it's checked | Before you start | When it gets to that line | Before you start |
@@ -147,22 +147,22 @@ Any type that says nothing will be called “shape”. Any type that writes its 
 
 ## Connections
 
-- It's the same in math. A group is “anything with an operation that follows these rules”, and what you prove holds for all of them.
+- It's the same in math. A group is “anything with an operation that follows these rules”, and what you prove about groups holds for every one of them.
 - `SIMD`, in chapter 14, uses square brackets in the same way: `SIMD[DType.float64, 4]`.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"rust","ruta":"/en/chapters/traits","texto":"Traits, in the language Mojo takes the word from."},
 {"libro":"haskell","ruta":"/en/chapters/classes","texto":"The original idea: type classes."},
-{"libro":"go","ruta":"/en/chapters/interfaces","texto":"Promises that are kept without saying so."}
+{"libro":"go","ruta":"/en/chapters/interfaces","texto":"Promises you keep without saying so."}
 ]}
 ```
 
 ## What is still missing
 
-Between the brackets of `paint[S: Shape]` goes a **type**. But in `SIMD[DType.float64, 4]` there's also a **number**, a 4.
+The brackets of `paint[S: Shape]` hold a **type**. But in `SIMD[DType.float64, 4]` there's also a **number**, a 4.
 
-A number, there? If brackets are for what gets settled before you start, that means the compiler can do calculations. How many? Can you leave work for it to do?
+A number, there? If brackets are for what gets settled before you start, that means the compiler can do calculations. How many? Can it get work done ahead of time?
 
 ## Exercises
 
@@ -177,10 +177,10 @@ A number, there? If brackets are for what gets settled before you start, that me
    launch(Rock())        # struct Rock
    ```
 
-3. **Choose the trait.** What would a type of yours have to promise in order to…?
-   - Be printed with `print`.
-   - Have a list of them sorted.
-   - Be used as the key of a dictionary.
+3. **Choose the trait.** What would your type have to promise so that you could…?
+   - Print it with `print`.
+   - Sort a list of them.
+   - Use it as the key of a dictionary.
 
 4. **The larger one.** Write `larger_area`, which takes two shapes, maybe of different types, and returns the larger area. Hint: you need two letters between the brackets.
 
@@ -203,8 +203,8 @@ A number, there? If brackets are for what gets settled before you start, that me
    ```
 
 2. The first one. `Rock` hasn't promised to fly, and it wouldn't matter if it had a `fly` method: in Mojo you have to say so.
-3. `Writable`, `Comparable`, and `Hashable`. A key also has to be `Copyable` and be able to tell whether it's equal to another one.
-4. Each shape can be of a different type, so each one gets its own letter:
+3. `Writable`, `Comparable`, and `Hashable`. To sort them, the type also has to be `Copyable`. And a key also has to be `Equatable`: able to tell whether it's equal to another one.
+4. Each shape can be a different type, so each one gets its own letter:
 
    ```text
    def larger_area[S: Shape, T: Shape](a: S, b: T) -> Float64:
@@ -213,7 +213,7 @@ A number, there? If brackets are for what gets settled before you start, that me
        return b.area()
    ```
 
-   With a single letter, both would have to be of the same type.
+   With a single letter, both would have to be the same type.
 
 ::::{div}
 :class: afondo

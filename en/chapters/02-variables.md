@@ -13,7 +13,7 @@ You're moving to a new home. There's a box for the shoes, one for the books, and
 
 Each box has its own shape, and that's why it's useful. You know how much room it takes up before you open it, you know what's inside without looking, and you can stack them without leaving gaps.
 
-In exchange, you can't put the guitar in the shoe box. You can swap one pair of shoes for another, though.
+The catch: you can't put the guitar in the shoe box. You can swap one pair of shoes for another, though.
 
 ## The question
 
@@ -54,9 +54,9 @@ The program doesn't mention any types. How many different ones do you think ther
 "7":"It prints all four."}}
 ```
 
-Here's the answer to what was still missing in the previous chapter. Mojo looks at the **first value** you give the variable, and gets the type from there.
+Here's the answer to the question we left open in the previous chapter. Mojo looks at the **first value** you give the variable, and gets the type from there.
 
-If you'd rather say it yourself, it goes after the name, with a colon:
+If you'd rather choose the type yourself, put it after the name, with a colon:
 
 ```text
 var height: Float64 = 2
@@ -82,7 +82,7 @@ A `String` takes up 24 bytes even if the text is enormous. Where's the rest? We'
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/02-variables-2.json","titulo":"A guitar in the shoe box","etiqueta":"2 · It doesn't fit","idea":"`age` was created as an `Int`, and it will be one to the end.",
+{"archivo":"datos/trazas/02-variables-2.json","titulo":"A guitar in the shoe box","etiqueta":"2 · It doesn't fit","idea":"`age` was created as an `Int`, and it will stay an `Int` to the end.",
 "traduce":"`age` is an `Int`, and `\"eighteen\"` is a string. I can't convert one into the other on my own."}
 ```
 
@@ -129,7 +129,7 @@ You fix it by saying so: `Float64(k) * m`. The other way around, if `m` is 3.9, 
 
 ### 4 · When the box fills up
 
-There are integers of several sizes. `Int8` takes up just one byte: eight places for zeros and ones. That's enough for the numbers from -128 to 127.
+Integers come in several sizes. `Int8` takes up just one byte: eight places for zeros and ones. That's enough for the numbers from -128 to 127.
 
 :::{tip} Predict
 `x` is 126. We add one, and then another one. What does the last line print?
@@ -149,15 +149,15 @@ There are integers of several sizes. `Int8` takes up just one byte: eight places
 "6":"And nobody has said a word."}}
 ```
 
-It's like the odometer in an old car: after 999,999 comes 000,000. It's called **overflow**.
+It's like the odometer in an old car: after 999,999 comes 000,000. This is called **overflow**.
 
 It happens with `Int` too, but that box is huge: it goes up to 9,223,372,036,854,775,807. For counting things in this world, that's more than enough.
 
-So why would I want a small box? You'll see in chapter 14: 64 bytes hold eight numbers of 8 bytes, or sixty-four numbers of one byte.
+So why would I want a small box? You'll see in chapter 14: 64 bytes hold eight 8-byte numbers, or sixty-four one-byte numbers.
 
 ### 5 · What isn't going to change
 
-Some values are fixed. If you say so, Mojo keeps watch over them. For example, VAT, the sales tax in Europe, which is usually 21% in Spain:
+Some values are fixed. If you say so, Mojo makes sure they stay that way. For example, VAT, the sales tax in Europe, is usually 21% in Spain:
 
 ```text
 comptime VAT = 21
@@ -190,11 +190,11 @@ print(a + b)
 0.30000000000000004
 ```
 
-The same sum, and two results? You may already know the second one from Python: in binary, 0.1 doesn't fit exactly, just as a third doesn't fit exactly in decimal.
+The same sum, and two results? You probably know the second one from Python: in binary, 0.1 doesn't fit exactly, just as one third doesn't fit exactly in decimal.
 
-The first one is the compiler's doing. When it sees two numbers written in the program, it adds them itself before you start, with as many decimals as it takes, and puts the finished result in the box.
+The first one is the compiler's doing. When it sees two numbers written in the program, it adds them itself before the program starts, with as many decimals as it takes, and puts the finished result in the box.
 
-For the same reason, `print(7 / 2)` prints 3.5, while with the variables in section 3 you get 3. A number just written in the program has no type yet. It gets one when it goes into a variable.
+For the same reason, `print(7 / 2)` prints 3.5, while with the variables in section 3 you get 3. A bare number in the program has no type yet. It gets one when it goes into a variable.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -209,7 +209,7 @@ For the same reason, `print(7 / 2)` prints 3.5, while with the variables in sect
 
 ## Connections
 
-- Integers that wrap around are **modular arithmetic**: with eight bits, everything is calculated modulo 256.
+- Integers that wrap around follow **modular arithmetic**: with eight bits, all the math is done modulo 256.
 - Choosing the right size for each number is half the battle when you're after speed (chapters 14 and 17).
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -230,9 +230,9 @@ How do you tell it “if the answer is yes, go this way; if not, go that way”?
 
 1. **What type is it?** Say which type Mojo gets for each one: `var a = 3`, `var b = 3.0`, `var c = "3"`, `var d = 3 > 2`.
 
-2. **Hours and minutes.** A movie is 135 minutes long. Write the program that says how many hours and how many minutes that is.
+2. **Hours and minutes.** A movie is 135 minutes long. Write a program that says how many hours and how many minutes that is.
 
-3. **Find the error.** Three exams add up to 20, and somebody calculates the average. What does it print? How do you fix it?
+3. **Find the error.** The grades on three exams add up to 20, and somebody calculates the average. What does it print? How do you fix it?
 
    ```text
    def main():
@@ -244,7 +244,7 @@ How do you tell it “if the answer is yes, go this way; if not, go that way”?
 
 4. **From Celsius to Fahrenheit.** The formula is F = C · 9 / 5 + 32. With `var c = 26`, what's the difference between `c * 9 // 5 + 32` and `Float64(c) * 9 / 5 + 32`?
 
-5. **Unsigned.** `UInt8` takes up one byte and doesn't store negative numbers: it goes from 0 to 255. If `u` is 250 and you add 10, how much is it now?
+5. **Unsigned.** `UInt8` takes up one byte and doesn't store negative numbers: it goes from 0 to 255. If `u` is 250 and you add 10, what is it now?
 
 ::::{div}
 :class: afondo

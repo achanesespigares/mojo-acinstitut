@@ -14,9 +14,9 @@ e.replace(/\B(?=(\d{3})+$)/g, " ")⟹e.replace(/\B(?=(\d{3})+$)/g, ",")
 t === "La mediana" ? "vale"⟹t === "The median" ? "vale"
 # tandas (15)
 (n === "1" ? " carril" : " carriles")⟹(n === "1" ? " lane" : " lanes")
-"De uno en uno, como un bucle normal: el " + c.desde + "."⟹"One at a time, like a normal loop: number " + c.desde + "."
-"Ya no llenan una tanda. `vectorize` llama con `ancho` igual a **1**, para el " + c.desde + "."⟹"They don't fill a batch anymore. `vectorize` calls it with `width` equal to **1**, for number " + c.desde + "."
-"Llama a `tanda` con `ancho` igual a **" + c.ancho + "**: del " + d.desde + " al " + d.hasta + ", de una vez."⟹"It calls `batch` with `width` equal to **" + c.ancho + "**: from " + d.desde + " to " + d.hasta + ", all at once."
+"De uno en uno, como un bucle normal: el " + c.desde + "."⟹"One at a time, like a normal loop: position " + c.desde + "."
+"Ya no llenan una tanda. `vectorize` llama con `ancho` igual a **1**, para el " + c.desde + "."⟹"What's left doesn't fill a batch. `vectorize` calls `batch` with `width` equal to **1**, for position " + c.desde + "."
+"Llama a `tanda` con `ancho` igual a **" + c.ancho + "**: del " + d.desde + " al " + d.hasta + ", de una vez."⟹"`vectorize` calls `batch` with `width` equal to **" + c.ancho + "**: positions " + d.desde + " to " + d.hasta + ", all at once."
 " Y ya están los diez: han hecho falta **" + cs.length + " llamadas**."⟹" And that's all ten: it took **" + cs.length + " calls**."
 "La lista v", "llamada " + (k + 1) + " de " + cs.length⟹"The list v", "call " + (k + 1) + " of " + cs.length
 <i>ancho, esta vez</i>⟹<i>width, this time</i>
@@ -31,9 +31,9 @@ aria-label="hilo ' + h + '"⟹aria-label="thread ' + h + '"
 "El contador va por **" + D.antes + "**. Los dos hilos van a sumarle uno, varias veces."⟹"The counter is at **" + D.antes + "**. The two threads are going to add one to it, several times."
 "El azul" : "El vino"⟹"The blue thread" : "The burgundy thread"
 quien + " lee **" + e.valor + "**."⟹quien + " reads **" + e.valor + "**."
-" El otro también tiene un " + otro.valor + " en la mano, y todavía no ha escrito." : " Se lo lleva para sumarle uno."⟹" The other one is also holding a " + otro.valor + ", and hasn't written yet." : " It takes it away to add one to it."
+" El otro también tiene un " + otro.valor + " en la mano, y todavía no ha escrito." : " Se lo lleva para sumarle uno."⟹" The other one is also holding a " + otro.valor + ", and hasn't written yet." : " It goes off to add one to it."
 quien + " escribe **" + e.valor + "**."⟹quien + " writes **" + e.valor + "**."
-" ¡Pero ya ponía " + caja + "! Esta suma **se ha perdido**." : " Ha sumado uno."⟹" But it already said " + caja + "! This addition **has been lost**." : " It has added one."
+" ¡Pero ya ponía " + caja + "! Esta suma **se ha perdido**." : " Ha sumado uno."⟹" But the counter already said " + caja + "! This addition **has been lost**." : " It has added one."
 " En total, " + D.sumas + " sumas hechas y el contador solo ha subido " + (e.valor - D.antes) + "."⟹" In all, " + D.sumas + " additions done, and the counter has only gone up by " + (e.valor - D.antes) + "."
 ["–", "todavía nada"]⟹["–", "nothing yet"]
 "leído; va a escribir " + (u.valor + 1)⟹"read; about to write " + (u.valor + 1)
@@ -68,7 +68,7 @@ barra("primos(" + miles(x.n) + ")", "lo que tarda una llamada")⟹barra("primes(
 ["hilo " + h.hilo, ""]⟹["thread " + h.hilo, ""]
 h.c === "-" ? "nada" : +h.a + " y " + +h.b⟹h.c === "-" ? "nothing" : +h.a + " and " + +h.b
 h.c === "-" ? "nada" : h.c]⟹h.c === "-" ? "nothing" : h.c]
-"4 bloques de 4 hilos", ["cada hilo sabe quién es", "y calcula su sitio", "lee sus dos números", "y escribe la suma"]⟹"4 blocks of 4 threads", ["each thread knows who it is", "and works out its place", "it reads its two numbers", "and writes the sum"]
+"4 bloques de 4 hilos", ["cada hilo sabe quién es", "y calcula su sitio", "lee sus dos números", "y escribe la suma"]⟹"4 blocks of 4 threads", ["each thread knows who it is", "and works out its number", "it reads its two numbers", "and writes the sum"]
 <h5>Bloque " + b⟹<h5>Block " + b
 # corte (21)
 "Un **195**: es la primera mitad de una letra con tilde, o de una ñ. Se avanza **dos** bytes de golpe." : "El " + b + " está entre 97 y 122: es una letra. `j` avanza uno."⟹"A **195**: it's the first half of a letter with an accent, or of an ñ. We move forward **two** bytes at once." : "The " + b + " is between 97 and 122: it's a letter. `j` moves forward one."

@@ -13,7 +13,7 @@ Somebody gives you a recipe written in Japanese, and you have a friend who knows
 
 You can call your friend and have them read it to you while you cook: one sentence, you do it; another sentence, you do it. It works. But if the recipe says “stir a hundred times”, your friend translates “stir” a hundred times.
 
-Or you can ask your friend to translate the whole thing before you start. It takes you a little longer to turn on the stove. After that, you cook without stopping.
+Or you can ask your friend to translate the whole thing before you start. You turn on the stove a little later. After that, you cook without stopping.
 
 And there's another advantage: if the recipe is missing a page, you find out before you've cracked the eggs.
 
@@ -32,7 +32,7 @@ Can you write almost the same thing, and have it translated before you start?
 | Whoever translates it | The **compiler** |
 | A page is missing | An error, before you start |
 
-You write Mojo almost like Python. What changes is the moment when it gets translated.
+Mojo looks almost like Python. What changes is when it gets translated.
 
 ## Building it
 
@@ -73,16 +73,16 @@ What if you forget it?
 "traduce":"You've used `grade` without creating it. If you want a new variable, put `var` in front of it."}
 ```
 
-It looks fussy, but it's looking after you. In Python, if you write `garde = 9` when you meant to change `grade`, another variable is silently created and the program goes on with the old grade. Mojo asks you: “where did this one come from?”.
+It may seem fussy, but it's looking out for you. In Python, if you write `garde = 9` when you meant to change `grade`, another variable is silently created and the program goes on with the old grade. Mojo asks you, “Where did this one come from?”
 
-You only write `var` **the first time**. To change the value later, `grade = 9` and that's it.
+You only write `var` **the first time**. To change the value later, write `grade = 9` and that's it.
 
 ### 3 · Errors, before you start
 
 This program has a typo in the last line: it says `totl` instead of `total`.
 
 :::{tip} Predict
-Will it get to print “Adding...”? Think about it for Python and for Mojo.
+Will it get as far as printing “Adding...”? Think about it for Python and for Mojo.
 :::
 
 ```{literalinclude} ../programs/01-python-3.mojo
@@ -112,9 +112,9 @@ There are two ways to use the compiler:
 | `mojo hello.mojo` | Translates and runs, all in one step |
 | `mojo build hello.mojo` | Translates and leaves you a file, `hello`, to run whenever you want |
 
-The first one is good while you're writing. The second one, when the program is finished: the file runs without being translated again, with `./hello`.
+The first one is good while you're writing. The second one is for when the program is finished: you run the file with `./hello`, and it doesn't get translated again.
 
-### 5 · Can you tell?
+### 5 · Can you tell the difference?
 
 Let's give it some work. Take a number. If it's even, divide it by two; if it's odd, multiply it by three and add one. Repeat until you get to 1. With 6 it takes eight steps: 6, 3, 10, 5, 16, 8, 4, 2, 1.
 
@@ -157,7 +157,7 @@ About **18 times** faster, with almost the same code. And look at the third row:
 
 When Python sees `3 * n + 1`, it doesn't know what `n` is. It could be an integer, a decimal number, or a list. So each time, on every pass, it checks what `n` is, looks up how to multiply that, and stores the result in a new object.
 
-Mojo's compiler knows from the beginning that `n` is an integer, because it says so: `start: Int`. It writes the right multiplication just once, and the processor does it without asking.
+Mojo's compiler knows from the beginning that `n` is an integer, because the program says so: `start: Int`. It writes the right multiplication just once, and the processor does it without asking.
 
 So the speed doesn't come only from translating beforehand. It comes from **knowing the types**. And that's what the next chapter is about.
 ::::
@@ -174,14 +174,14 @@ So the speed doesn't come only from translating beforehand. It comes from **know
 
 ## Connections
 
-- The calculation in section 5 is the **Collatz conjecture**. People believe you always get to 1, but nobody has proved it.
+- Behind the calculation in section 5 is the **Collatz conjecture**: people believe you always get to 1, but nobody has proved it.
 - You can speed up the Python loop without leaving Python: you write only the slow part in Mojo. We'll do it in chapter 19.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/how-python-works","texto":"The other side: what Python does internally while it reads your program."},
 {"libro":"c","ruta":"/en/chapters/compiling","texto":"Compiling, step by step, in the language that made it famous."},
-{"libro":"rust","ruta":"/en/chapters/compiling","texto":"Another compiler that reads everything before it starts, and with more questions."}
+{"libro":"rust","ruta":"/en/chapters/compiling","texto":"Another compiler that reads everything before it starts, and it asks more questions."}
 ]}
 ```
 
@@ -189,7 +189,7 @@ So the speed doesn't come only from translating beforehand. It comes from **know
 
 I've written `var name = "Vic"` and `var grade = 8.5`, and nowhere have I said what each thing was. But I've just told you that the speed comes from knowing the types.
 
-So how did it know?
+So how did Mojo know?
 
 ## Exercises
 
@@ -201,7 +201,7 @@ So how did it know?
    print("That's", price, "euros")
    ```
 
-2. **Who prints what?** The program in section 3 has the typo in the last line. What would you see on the screen with Python, and what with Mojo?
+2. **Who prints what?** The program in section 3 has the typo in the last line. What would you see on the screen with Python? And with Mojo?
 
 3. **Find the two errors.**
 
@@ -228,6 +228,6 @@ So how did it know?
    ```
 
 2. With Python, “Adding...” and then the error. With Mojo, only the error: nothing has run.
-3. `ponits` doesn't exist: it's a typo for `points`, and Mojo thinks you want to create another variable. And neither does `Print`: capital letters matter, it's `print`.
+3. `ponits` doesn't exist: it's a typo for `points`, and Mojo thinks you want to create another variable. `Print` doesn't exist either: capital letters matter, so it has to be `print`.
 4. Once: Mojo, with 0.71 s versus 1.60. Ten times: with Mojo it's 0.6 s to translate and ten times 0.09, **1.5 s** in all. With Python, **16 s**. You pay for the translation only once.
 5. **16 steps**: 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1.

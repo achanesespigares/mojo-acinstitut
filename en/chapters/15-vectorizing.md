@@ -11,9 +11,9 @@ subtitle: What if the toaster filled itself?
 
 In the previous chapter we filled the toaster by hand. Four slices, lever. Four more, lever. The two left over, separately.
 
-In a hotel kitchen they don't do it that way. They leave the bread on a conveyor belt and the machine divides it up: full batches as long as it can, and at the end whatever is left.
+In a hotel kitchen they don't do it that way. They put the bread on a conveyor belt and the machine divides it up: full batches as long as it can, and at the end whatever is left.
 
-Whoever works there only decides one thing: **what gets done to a batch**.
+Whoever works there only has to decide one thing: **what gets done to a batch**.
 
 ## The question
 
@@ -32,7 +32,7 @@ The loop for the remainder is always the same, and it's always where you make mi
 
 ### 1 · You say what, it says how many
 
-The function `batch` receives two things. In parentheses, `i`: where it's up to in the list. In square brackets, `width`: how many numbers it gets **this time**.
+The function `batch` receives two things. In parentheses, `i`: how far it has gotten in the list. In square brackets, `width`: how many numbers it gets **this time**.
 
 :::{tip} Predict
 Ten numbers and four lanes. How many times will `vectorize` call `batch`? And with which widths?
@@ -50,11 +50,11 @@ There's no loop. Not the one for the batches, and not the one for the remainder.
 
 And the code in `batch` hasn't noticed. `x * x` works just as well with four numbers as with one, because a `Float64` is also SIMD, with one lane.
 
-Look at the line with the curly braces, `{imm p, mut total}`. As in chapter 13, the function says what it uses from outside: `p` to look at, `total` to change it.
+Look at the line with the curly braces, `{imm p, mut total}`. As in chapter 13, the function says what it uses from outside: `p`, just to look at, and `total`, to change it.
 
 ### 2 · Let the computer set the width
 
-The first thing that was still missing in chapter 14 was that 4 written by hand. `simd_width_of`, which looks at your processor at compile time, settles it.
+The first problem we left open in chapter 14 was that 4 written by hand. `simd_width_of`, which looks at your processor at compile time, solves it.
 
 :::{tip} Predict
 This program doesn't add anything up: it **changes** each temperature. What has to be done with the result of each batch?
@@ -70,7 +70,7 @@ This program doesn't add anything up: it **changes** each temperature. What has 
 
 `unsafe_store` is the partner of `unsafe_load`: it writes the whole batch at once, in the same place it came from.
 
-And now this function works for any computer and for any amount of numbers. Ten, a thousand, or three.
+And now this function works on any computer, however many numbers you have. Ten, a thousand, or three.
 
 ### 3 · How much do you gain?
 
@@ -86,13 +86,13 @@ Measured with Mojo 1.3 on a 2.3 GHz Intel Xeon. It isn't the same computer as in
 
 By hand, with the loop for the remainder and everything, the first one takes the same time: 1.14 µs. The convenience costs nothing.
 
-But there's something strange. Why do you gain twice the speed in one column and almost seven times in the other?
+But there's something strange. Why is it only twice as fast in one column and almost seven times as fast in the other?
 
-Because in the first one, **the compiler had already put in lanes on its own**. Changing one number doesn't depend on the others, so it can do several at a time without asking.
+Because in the first one, **the usual loop was already fast**. Changing one number doesn't depend on the others, so the processor starts on the next one without waiting for the previous one to finish.
 
-With the sum it doesn't dare. Changing the order of a sum of decimal numbers changes the result a little, and that's for you to decide. When you use `vectorize`, you decide.
+In the sum it does have to wait: each addition needs the previous total. With lanes, every wait covers eight numbers. But that changes the order of the additions, and with decimal numbers the result changes a little. That's for you to decide. When you use `vectorize`, you decide.
 
-### 4 · The one that won't be divided
+### 4 · What you can't divide up
 
 `vectorize` divides up work that can be done in any order. This loop isn't like that:
 
@@ -107,7 +107,7 @@ The question you have to ask is a short one: *does this pass need anything from 
 
 - If not, go ahead.
 - If it's only for a running result (a total, a maximum), you can do it too.
-- If it needs the exact result of the previous one, no.
+- If it needs the exact result of the previous pass, you can't.
 
 ::::{div}
 :class: afondo
@@ -133,12 +133,12 @@ You can also ask it to do several batches per pass, with `vectorize[8, unroll_fa
 
 ## Connections
 
-- [Chapter 14](14-simd.md) shows what happens inside each batch. This one, who divides them up.
+- [Chapter 14](14-simd.md) shows what happens inside each batch. This one shows who divides up the work.
 - Before you divide work among several threads (chapter 16), you have to ask yourself the same question: does one pass need the previous one?
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"matlab","ruta":"/capitulos/vectorizar","texto":"Writing the operation with the whole vector, with no loop."},
+{"libro":"matlab","ruta":"/capitulos/vectorizar","texto":"Writing the operation on the whole vector, without a loop."},
 {"libro":"python","ruta":"/en/chapters/functions-as-values","texto":"Functions that are passed to other functions, and the ones that take something along from outside."},
 {"libro":"c","ruta":"/en/chapters/optimizer","texto":"Which loops GCC vectorizes on its own, and which ones it doesn't."}
 ]}
@@ -146,22 +146,22 @@ You can also ask it to do several batches per pass, with `vectorize[8, unroll_fa
 
 ## What is still missing
 
-We have a toaster filled to the brim. But look at the kitchen: there's another toaster next to it, turned off.
+Our toaster is completely full. But look at the kitchen: there's another toaster next to it, turned off.
 
-Your computer has several **cores**, and so far we've only used one. What if they all work?
+Your computer has several **cores**, and so far we've only used one. What if we put them all to work?
 
 ## Exercises
 
 1. **The calls.** With `vectorize[8]` and 27 numbers, which calls are made? Give the width and the position of each one.
 
-2. **Can you do it?** Which of these jobs can be divided into batches?
+2. **Can it be done?** Which of these jobs can be divided into batches?
    - Raising all the prices by 10%.
    - Finding the highest price.
    - The balance of an account after each transaction.
 
 3. **Twice as much.** Write `double(v)`, which multiplies each number in the list by 2, with `vectorize` and your computer's width.
 
-4. **Find the error.** This doesn't compile. What's missing?
+4. **Find the error.** This doesn't compile. What's wrong?
 
    ```text
    def batch[width: Int](i: Int) {imm p, imm total}:
@@ -177,7 +177,7 @@ Your computer has several **cores**, and so far we've only used one. What if the
 
 ## Answers
 
-1. Three batches of 8, from 0, 8, and 16. And three of 1: 24, 25, and 26. **Six** calls.
+1. Three batches of 8, starting at 0, 8, and 16. And three of 1, at 24, 25, and 26. **Six** calls.
 2. The first two. The balance needs the previous balance.
 3. For example:
 
@@ -210,5 +210,5 @@ Your computer has several **cores**, and so far we've only used one. What if the
 
 ::::{div}
 :class: afondo
-6. With 64 lanes, **63** calls, one at a time: not a single batch fits. With 8, seven batches and seven loose ones: **14**. If the list is short, a large width comes to nothing.
+6. With 64 lanes, **63** calls, one at a time: not a single batch fits. With 8, seven batches and seven loose ones: **14**. If the list is short, a large width gains you nothing.
 ::::

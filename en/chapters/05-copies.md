@@ -11,7 +11,7 @@ subtitle: Do you share the document or send a copy?
 
 You're planning a trip with a friend, and you have the list of things to take.
 
-You can **share** the document with her. There's only one, and you both see it. If she crosses out the umbrella, it disappears from yours too.
+You can **share** the document with her. There's only one, and you both see it. If she crosses out the umbrella, it disappears for you too.
 
 Or you can send her a **copy**. Now there are two lists. Hers is hers, and yours stays as it was.
 
@@ -81,17 +81,17 @@ Look at the heap panel. How many lists will there be at the end?
 :::
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/05-copies-3.json","titulo":"Two actual lists","etiqueta":"3 · copy","idea":"A list's box doesn't hold the numbers. It holds the address of the place where they live.","monton":true,
+{"archivo":"datos/trazas/05-copies-3.json","titulo":"Two separate lists","etiqueta":"3 · copy","idea":"A list's box doesn't hold the numbers. It holds the address of the place where they live.","monton":true,
 "notas":{
-"2":"The three numbers go to the heap, to block A. The box `a` keeps the address.",
+"2":"The three numbers go to the heap, to block A. Box `a` holds the address.",
 "3":"`copy` asks for another block, B, and copies the numbers there. `b` stores the address of the new one.",
 "4":"The first number in `b` changes. Only block B is touched.",
 "5":"Two different lists."}}
 ```
 
-Here's the answer I've owed you since chapter 2. A list of three numbers and one of three million take up the same room in their box: **24 bytes**. That's enough for an address, how many elements there are, and how many there's room for.
+Here's the answer I've owed you since chapter 2. A list of three numbers and one of three million take up the same room in their box: **24 bytes**. That's enough to store an address, how many elements there are, and how many there's room for.
 
-The elements live somewhere else in memory, a place called the **heap**. That's where you ask for as much space as you need, and later you have to give it back.
+The elements live somewhere else in memory, a place called the **heap**. That's where a program asks for as much space as it needs, and later that space has to be given back.
 
 That's why you have to choose. Copying the box means copying 24 bytes. Copying the list means asking for another block and copying all the elements.
 
@@ -110,7 +110,7 @@ That's why you have to choose. Copying the box means copying 24 bytes. Copying t
 "5":"`a` is still {a}."}}
 ```
 
-The result is that of a copy, as with numbers. Whoever made Mojo's strings decided that they could be copied automatically, and whoever made the lists decided that they couldn't. When you make your own types, in chapter 9, you'll be the one who decides.
+It behaves like a copy, just as numbers do. Whoever made Mojo's strings decided that they could be copied automatically, and whoever made the lists decided that they couldn't. When you make your own types, in chapter 9, you'll be the one who decides.
 
 ### 5 · Does it really cost that much?
 
@@ -131,7 +131,7 @@ Twelve milliseconds is nothing. But if it happens without you knowing, inside a 
 
 I said that strings are copied automatically. That's not quite true, and the reason is a nice one.
 
-With a long string, `var b = a` doesn't copy the letters: both of them look at the same place. The actual copy is made the first time somebody **changes** one of the two. As long as nobody touches anything, it doesn't matter whether there's one or two, and the copy is free.
+With a long string, `var b = a` doesn't copy the letters: both variables point to the same place. The actual copy is made the first time somebody **changes** one of the two. As long as nobody touches anything, it doesn't matter whether there's one or two, and the copy is free.
 
 ```text
 var a = "hello everybody, this is a pretty long piece of text"
@@ -160,7 +160,7 @@ It prints `True` and then `False`. It's called **copy-on-write**, and your opera
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"python","ruta":"/en/chapters/lists-in-depth","texto":"The other arrangement: when two names are the same list."},
+{"libro":"python","ruta":"/en/chapters/lists-in-depth","texto":"The other way to do it: when two names are the same list."},
 {"libro":"c","ruta":"/en/chapters/malloc","texto":"The heap by hand: asking for memory, and remembering to give it back."},
 {"libro":"cpp","ruta":"/en/chapters/copying","texto":"Where `b = a` copies the whole list without telling you."}
 ]}
@@ -168,7 +168,7 @@ It prints `True` and then `False`. It's called **copy-on-write**, and your opera
 
 ## What is still missing
 
-No more nasty surprises, but we've paid a price: for every little thing, a copy.
+No more nasty surprises, but we've paid a price: a copy for every little thing.
 
 If I have a list of a million grades and I want a function that tells me the total, I don't want to copy it. Or give it away. I just want the function to **look at it for a moment** and leave it where it was.
 
@@ -195,19 +195,19 @@ If I have a list of a million grades and I want a function that tells me the tot
        print(x, y)
    ```
 
-3. **How many blocks.** You have a list `a` and you make three copies, `b`, `c`, and `d`. How many boxes are there? And how many blocks on the heap?
+3. **How many blocks?** You have a list `a` and you make three copies, `b`, `c`, and `d`. How many boxes are there? And how many blocks on the heap?
 
 4. **In Python.** What would exercise 2 print in Python if, instead of `y = x.copy()`, it said `y = x`?
 
 5. **Share or copy?** Say what you'd do in each case.
    - A function that calculates the average of an enormous list.
    - Saving what the board looked like before trying a move.
-   - Two people filling in the same shopping list at the same time.
+   - Two people adding to the same shopping list at the same time.
 
 ## Answers
 
-1. **3 10 3**. They're three boxes. `k` copied the 3 that was in `j` at that moment, and whatever happens to `j` afterward doesn't affect it.
-2. **[9, 2] [1, 2]**. `x` changes, and `y` keeps the copy from before.
+1. **3 10 3**. There are three boxes. `k` copied the 3 that was in `j` at that moment, and whatever happens to `j` afterward doesn't affect it.
+2. **[9, 2] [1, 2]**. `x` changes, and `y` keeps the copy made before the change.
 3. Four boxes and four blocks, one for each list.
 4. `[9, 2] [9, 2]`: it would be a single list with two names.
-5. The average doesn't change anything: don't even copy, just look (chapter 6). The board, copy: you want the one from before, no matter what happens next. The shopping list, share.
+5. The average doesn't change anything, so don't even copy: just look (chapter 6). Copy the board: you want to keep the old one, no matter what happens next. Share the shopping list.

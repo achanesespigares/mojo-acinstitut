@@ -3,16 +3,16 @@ title: Mirar y ver · Mojo
 subtitle: how your code thinks
 ---
 
-You write Mojo almost like Python, and it can run like C. This book teaches what you need to know to make that happen.
+Mojo looks almost like Python, and it can run like C. This book teaches what you need to know to make that happen.
 
-*Mirar y ver* is Spanish for “to look and to see”. In each chapter there are short programs and, below each one, a viewer: you move forward line by line and see each piece of data, its type, how much room it takes up, and its value.
+*Mirar y ver* is Spanish for “to look and to see”. In each chapter there are short programs and, below each one, a viewer: you step through the program line by line and see each piece of data, its type, how much room it takes up, and its value.
 
 ```{anywidget} ./widgets/rutas.mjs
 {}
 ```
 
 :::{note} Which version
-All the programs have been run with **Mojo 1.3**. It's a young language and it changes fast: if something doesn't compile for you, first check your version.
+All the programs have been run with **Mojo 1.3**. It's a young language and it changes fast: if something doesn't compile, check your version first.
 :::
 
 Start with [How to read this book](chapters/00-how-to-read.md).
@@ -44,7 +44,7 @@ Start with [How to read this book](chapters/00-how-to-read.md).
 14. [Several numbers at once: SIMD](chapters/14-simd.md)
 15. [Vectorizing a loop](chapters/15-vectorizing.md)
 16. [Several threads](chapters/16-threads.md) (In depth)
-17. [Keeping memory close](chapters/17-memory.md) (In depth)
+17. [Keeping data close](chapters/17-memory.md) (In depth)
 
 **Part V · With the rest of the world**
 

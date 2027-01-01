@@ -51,7 +51,7 @@ How many blocks will there be on the heap: one or two?
 "5":"It prints `b`'s list."}}
 ```
 
-Giving costs the same with three numbers as with three million: only the 24 bytes of the box, with the address in them, go from one variable to the other.
+Giving costs the same with three numbers as with three million: only the 24 bytes in the box, address included, go from one variable to the other.
 
 ### 2 · No take-backs
 
@@ -78,27 +78,27 @@ At the function's door you write `var`. It means: “whatever comes in here will
 {"archivo":"datos/trazas/07-giving-3.json","titulo":"A function with var","etiqueta":"3 · Keeping it","idea":"When the function ends, what happens to the list?","monton":true,
 "notas":{
 "7":"The list belongs to `a`.",
-"8":"`a^`: it's given to `store`. Now the owner is `grades`.",
+"8":"`a^`: the list is given to `store`. Now its owner is `grades`.",
 "2":"The function owns it, so it can change it without asking permission.",
-"3":"It returns how many there are, {how_many}. The function ends and, with it, the list: the block is given back.",
+"3":"It returns how many there are, {how_many}. The function ends, and the list goes with it: the block is given back.",
 "9":"Only the number is left."}}
 ```
 
-What if I want the function to keep one, but me to have one too? Then you give it a copy: `store(a.copy())`. You decide, when you make the call, and it's there for everyone to see.
+What if I want the function to keep the list, but I want to keep it too? Then you give the function a copy: `store(a.copy())`. You decide, when you make the call, and it's there for everyone to see.
 
 ### 4 · A function that gives it to you
 
-It works in the other direction too. The one who creates the list is inside, and gives it away on the way out.
+It works in the other direction too. The list is created inside the function, and the function gives it away on the way out.
 
 ```{literalinclude} ../programs/07-giving-4.mojo
 :language: text
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/07-giving-4.json","titulo":"Made inside, used outside","etiqueta":"4 · Returning","idea":"The list is born in a function and is still alive when the function no longer exists.","monton":true,
+{"archivo":"datos/trazas/07-giving-4.json","titulo":"Made inside, used outside","etiqueta":"4 · Returning","idea":"The list is created in a function and is still alive when the function is gone.","monton":true,
 "notas":{
-"7":"Somebody orders the {n} times table.",
-"2":"`v` creates the list. It owns it.",
+"7":"Somebody asks for the {n} times table.",
+"2":"The list is created, and `v` owns it.",
 "3":"`return v^` gives it to whoever made the call. The function closes, and block A is still there, now belonging to `seven`.",
 "8":"It prints the table."}}
 ```
@@ -123,9 +123,9 @@ Which one should you use? The first one that works for you, starting from the to
 
 You might think Mojo could do this on its own: check whether `a` is used later and, if it isn't, give it away instead of copying it.
 
-It does, in part. But if it always did it silently, one line added at the end of the program, an innocent `print(a)`, would turn a gift into an 80-megabyte copy, and nobody would know why it's slower today.
+It does, in part. But if it always did it silently, one line added at the end of the program, an innocent `print(a)`, would turn a gift into an 80-megabyte copy, and nobody would know why the program is slower today.
 
-With the `^` written down, that new line gives an error, and you're the one who decides.
+With `^` in the code, that new line gives an error, and you're the one who decides.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -133,7 +133,7 @@ With the `^` written down, that new line gives an error, and you're the one who 
 | | Mojo | C++ | Rust |
 |---|---|---|---|
 | Giving | `var b = a^` | `auto b = std::move(a);` | `let b = a;` |
-| Using `a` afterward | Doesn't compile | Compiles, and it's empty or who knows what | Doesn't compile |
+| Using `a` afterward | Doesn't compile | Compiles, and `a` is empty, or who knows what | Doesn't compile |
 | Copying | `a.copy()` | `auto b = a;` | `a.clone()` |
 | What you get if you write nothing | An error | A copy | It's given away |
 
@@ -143,21 +143,21 @@ In Python this doesn't exist: everything is shared.
 ## Connections
 
 - Giving is what makes it free to return an enormous list from a function.
-- It's the same with an open file or a connection: there are things that make no sense to copy, and can only be given.
+- It's the same with an open file or a connection: some things make no sense to copy, and can only be given away.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"cpp","ruta":"/en/chapters/moving","texto":"`std::move`: the same thing, with less supervision."},
-{"libro":"rust","ruta":"/en/chapters/ownership","texto":"Where giving is the normal thing and copying is the exception."},
-{"libro":"c","ruta":"/en/chapters/malloc","texto":"With no owners: whose job is it to give the memory back?"}
+{"libro":"rust","ruta":"/en/chapters/ownership","texto":"Where giving is the default and copying is the exception."},
+{"libro":"c","ruta":"/en/chapters/malloc","texto":"With no owners, whose job is it to give the memory back?"}
 ]}
 ```
 
 ## What is still missing
 
-In section 3 I let something slip: “the function ends and, with it, the list: the block is given back”.
+In section 3 I let something slip: “the function ends, and the list goes with it: the block is given back”.
 
-Who gives it back? I haven't written anything. And if the list dies when nobody is going to use it, when is that, exactly? When the function ends, or before?
+Who gives it back? I haven't written anything. And if the list dies when nobody is going to use it anymore, when is that, exactly? When the function ends, or before?
 
 ## Exercises
 
@@ -186,7 +186,7 @@ Who gives it back? I haven't written anything. And if the list dies when nobody 
    - One that removes the repeated words from a list.
    - One that takes the list of players and uses it to make a team, which keeps it.
 
-4. **Sorting without spoiling.** You have this function:
+4. **Sorting without messing up the original.** You have this function:
 
    ```text
    def in_order(var v: List[Int]) -> List[Int]:
@@ -198,17 +198,17 @@ Who gives it back? I haven't written anything. And if the list dies when nobody 
 
 ::::{div}
 :class: afondo
-5. **How many copies.** In exercise 4, how many blocks are there on the heap at the end in each case?
+5. **How many copies?** In exercise 4, how many blocks are there on the heap at the end in each case?
 ::::
 
 ## Answers
 
-1. Both of them. `d` has the first one, `[1, 2]`, and `c` a new one, `[5]`. It prints `[5] [1, 2]`.
-2. `store` keeps what it receives, and `grades` isn't copied automatically. Either you give it away, `store(grades^)`, and you don't have it anymore, or you give it a copy, `store(grades.copy())`.
-3. Counting: nothing, it only looks. Removing the repeated ones: `mut`, it changes yours. The team: `var`, it keeps it.
-4. With a copy: `var b = in_order(a.copy())`. Without a copy: `a = in_order(a^)`. You give it the list, it sorts it, and it gives it back to you.
+1. Both of them. `d` has the first one, `[1, 2]`, and `c` has a new one, `[5]`. It prints `[5] [1, 2]`.
+2. `store` keeps what it receives, and `grades` isn't copied automatically. Either you give the list away, `store(grades^)`, and you don't have it anymore, or you give the function a copy, `store(grades.copy())`.
+3. Counting: nothing, because it only looks. Removing the repeated words: `mut`, because it changes your list. The team: `var`, because it keeps the list.
+4. With a copy: `var b = in_order(a.copy())`. Without a copy: `a = in_order(a^)`. You give the list away, the function sorts it, and you get it back.
 
 ::::{div}
 :class: afondo
-5. With a copy, two: `a`'s block and `b`'s block. Without a copy, one: it's the same one all the time, and it has only changed owners.
+5. With a copy, two: `a`'s block and `b`'s block. Without a copy, one: it's the same one the whole time, and it has only changed owners.
 ::::

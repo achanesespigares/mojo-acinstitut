@@ -17,7 +17,7 @@ If you had only measured that day, you'd say your elevator is a disaster.
 
 ## The question
 
-In Part IV we're going to make programs run fast. But first you have to know whether they have.
+In Part IV we're going to make programs run fast. But first we need a way to tell whether they really do.
 
 How do you measure a program without letting the neighbor fool you?
 
@@ -27,8 +27,8 @@ How do you measure a program without letting the neighbor fool you?
 |---|---|
 | Looking at the clock when you get in and when you get out | `perf_counter_ns()`, before and after |
 | Not trusting a single trip | Measuring many times |
-| Not counting the day of the neighbor | Keeping the **median** |
-| Making sure it actually goes up | `keep`, so that it doesn't skip the work |
+| Ignoring the day the neighbor held the door | Using the **median** |
+| Making sure it actually goes up | `keep`, so that the work doesn't get skipped |
 
 ## Building it
 
@@ -49,7 +49,7 @@ I ran it four times in a row, without touching anything:
 5000.0 in 6155 ns
 ```
 
-About 6000 nanoseconds: six millionths of a second to add up ten thousand numbers. And each time, a different result.
+About 6000 nanoseconds: six millionths of a second to add up ten thousand numbers. And every run gives a different time.
 
 Which one is the right one?
 
@@ -58,7 +58,7 @@ Which one is the right one?
 Let's measure the same thing 61 times, one after another. I'll explain `keep` in a moment.
 
 :::{tip} Predict
-Out of 61 measurements, a couple are sky-high because the computer was busy with something else. Which gets spoiled more, the mean or the median?
+Out of 61 measurements, a couple are sky-high because the computer was busy with something else. Which one gets thrown off more, the mean or the median?
 :::
 
 ```{literalinclude} ../programs/13-measuring-2.mojo
@@ -77,9 +77,9 @@ Out of 61 measurements, a couple are sky-high because the computer was busy with
 
 Switch from one run to another and look at the two figures. The median is the same in all three. The mean isn't.
 
-I ran this program 60 times. In 29 of them there was a hiccup. That isn't bad luck: it's normal.
+I ran this program 60 times. In 29 of those runs there was at least one hiccup. That isn't bad luck: it's normal.
 
-There's a reason to trust the low end. A program can take longer than it should for a thousand reasons, but **it never takes less than it costs**. Noise only adds.
+There's a reason to trust the low end. A program can take longer than it should for a thousand reasons, but **it never takes less time than the work needs**. Noise only adds.
 
 ### 3 · The compiler that skips the exam
 
@@ -100,7 +100,7 @@ with keep: 5675 ns
 
 Ten thousand additions in 31 nanoseconds? No. The thing is, **it hasn't done them**.
 
-The compiler saw that nobody looks at the result and thought: what for? It's right, and that's why Mojo programs are fast. But you wanted to measure that work.
+The compiler saw that nobody looks at the result and thought: why bother? It's right, and that's why Mojo programs are fast. But you wanted to measure that work.
 
 `keep(x)` means “act as if somebody were going to look at `x`”. It doesn't change the value. It just keeps the calculation from being skipped.
 
@@ -120,22 +120,22 @@ Mojo comes with a benchmarking tool. It repeats the function until it has a stab
 5.178795927698927 µs on average, in 1178793 runs
 ```
 
-There's something new here: `trial` is **inside** `main`. A function like that can use what's around it, but it has to say so. It goes in curly braces:
+There's something new here: `trial` is **inside** `main`. A function like that can use what's around it, but it has to say so, in curly braces:
 
-- `{imm v}`: it uses `v`, just to look at.
+- `{imm v}`: it uses `v`, but only to look at it.
 - `{mut v}`: it uses `v`, and can change it.
 
-They're the loans from chapter 6. `imm` comes from *immutable*, which can't be changed. We'll use it again in the coming chapters.
+These are the loans from chapter 6. `imm` comes from *immutable*: it can't be changed. We'll use functions like this again in the coming chapters.
 
-`run` gives the mean, and I've just been running down the mean. So? Among more than a million repetitions, a hiccup hardly counts. Among 61, it does.
+`run` gives the mean, and I've just been saying bad things about the mean. So what's going on? With more than a million repetitions, a hiccup hardly counts. With 61, it does.
 
 ### 5 · The recipe
 
-The times in this part of the book were made this way:
+Here's how the times in this part of the book were measured:
 
-1. **It has to do the work.** `keep` with the result.
-2. **Many times.** And the median.
-3. **All on the same computer**, and saying which one. On yours you'll get other numbers.
+1. **Make sure it does the work.** Use `keep` on the result.
+2. **Measure many times.** And take the median.
+3. **All on the same computer**, and saying which one. On yours you'll get different numbers.
 4. **With nothing else running.** While preparing chapter 16 I started two measurements at once and had to throw them out: they got in each other's way.
 
 ::::{div}
@@ -148,7 +148,7 @@ Look at how much each one moves when you repeat it. If the first one goes from 5
 
 On the other hand, 5151 versus 1214 needs no discussion.
 
-And another thing: even if the difference is real, does it matter? Gaining 2% in a function that takes up a tenth of the program is gaining 0.2%. Before you speed something up, check whether that's where the time goes.
+And another thing: even if the difference is real, does it matter? Gaining 2% in a function that takes a tenth of the program's time means gaining 0.2% overall. Before you speed something up, check whether that's where the time goes.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -156,14 +156,14 @@ And another thing: even if the difference is real, does it matter? Gaining 2% in
 | | Mojo | Python | Rust |
 |---|---|---|---|
 | A stopwatch | `perf_counter_ns()` | `time.perf_counter_ns()` | `Instant::now()` |
-| A benchmarking tool | `std.benchmark`, with `run` | `timeit` | `criterion`, separately |
+| A benchmarking tool | `std.benchmark`, with `run` | `timeit` | `criterion`, a separate library |
 | Keeping the calculation from being skipped | `keep` | Not needed: Python doesn't skip it | `black_box` |
 :::
 
 ## Connections
 
-- The median stands up to odd values and the mean doesn't. It's basic statistics, and here you can see why it matters.
-- Chapter 12 was about what the compiler does ahead of time. This one, about what it saves itself.
+- The median holds up against outliers and the mean doesn't. It's basic statistics, and here you can see why it matters.
+- Chapter 12 was about what the compiler does ahead of time. This one is about the work it saves itself.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -178,7 +178,7 @@ And another thing: even if the difference is real, does it matter? Gaining 2% in
 
 Now we know how to measure: ten thousand additions, 5151 ns. More or less half a nanosecond per addition.
 
-Is that a lot or a little? The loop takes a number, adds it, and goes for the next one. One at a time. And it turns out that the processor has room for several.
+Is that a lot or a little? The loop takes a number, adds it, and goes back for the next one. One at a time. And it turns out that the processor has room for several.
 
 ## Exercises
 
@@ -205,8 +205,8 @@ Is that a lot or a little? The loop takes a number, adds it, and goes for the ne
 
 ## Answers
 
-1. The mean is 1000 / 5 = **200**. The median, **100**. I'd report the median: four of the five measurements are right next to it.
-2. Nobody uses the result, so the compiler has skipped the sum. It's missing `keep(add_up(v))`.
+1. The mean is 1000 / 5 = **200**. The median is **100**. I'd report the median: four of the five measurements are right next to it.
+2. Nobody uses the result, so the compiler has skipped the sum. What's missing is `keep(add_up(v))`.
 3. **2.5 ms**. It fits **400** times in a second.
 4. For example:
 

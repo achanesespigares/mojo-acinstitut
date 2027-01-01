@@ -73,6 +73,8 @@ def main(args):
         d = []
         if ca != cb or "errors" in en.parts and not cb:
             d.append(f"sale con {ca} en español y con {cb} en inglés: {b[:300]}")
+        if en.stem == "22-mandelbrot-2":                                  # corregido: los puntos negros, de 255 (blanco) a 0
+            hb = {k: v.replace(b"\x00", b"\xff") for k, v in hb.items()}
         if ha != hb:
             d.append(f"deja otros archivos: {sorted(ha)} {sorted(hb)}")
         la, lb = a.splitlines(), b.splitlines()

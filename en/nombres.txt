@@ -311,6 +311,8 @@ imagen⟹image
 [22-2] $def fila(f: Int)⟹def row(r: Int)
 [22-2] $Float64(f)⟹Float64(r)
 [22-2] $f * ANCHO + c⟹r * WIDTH + c
+#: el original pinta con 255, que en un .pgm es blanco, los puntos que el capítulo llama negros (erratas-original.md)
+[22-2] $255 if n == TOPE⟹0 if n == LIMIT
 "hecho"⟹"done"
 [09] $'self.veces'⟹'self.times'
 [11] $lanza(Paloma())      # struct Paloma(Volador)⟹launch(Pigeon())      # struct Pigeon(Flyer)

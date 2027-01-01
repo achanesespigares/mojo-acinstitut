@@ -1,10 +1,10 @@
 ---
-title: Keeping memory close
+title: Keeping data close
 subtitle: Would you go to the supermarket for one egg?
 ---
 
-:::{note} An In depth chapter
-This whole chapter is “In depth”. If you're following the core route, just keep one sentence: **go through the data in the order in which it's stored**.
+:::{note} An “In depth” chapter
+This whole chapter is “In depth”. If you're following the core route, just remember one thing: **go through the data in the order it's stored in**.
 :::
 
 ## Starting point
@@ -27,10 +27,10 @@ Where is the data, and why does some of it arrive before the rest?
 |---|---|
 | The counter | The L1 **cache**: very close and very small |
 | The fridge | The L2 cache: bigger and a little farther away |
-| The supermarket | The main **memory**: enormous and far away |
+| The supermarket | Main **memory**: enormous and far away |
 | The dozen | A **line**: 64 bytes that travel together |
 
-The processor never fetches a single number. It fetches the whole line. **Eight** decimal numbers fit in 64 bytes.
+The processor never fetches just one number. It fetches the whole line. **Eight** decimal numbers fit in 64 bytes.
 
 ## Building it
 
@@ -38,7 +38,7 @@ The processor never fetches a single number. It fetches the whole line. **Eight*
 
 A matrix with 6 rows and 16 columns. In memory there are no rows or columns: the 96 cells are one after another, one row after the next.
 
-The program asks each cell for its address, and that tells you which line it falls in.
+A program asks each cell for its address, and that tells you which line it falls in.
 
 :::{tip} Predict
 You're going to read all 96 cells. By rows, how many times will you have to change lines? And by columns?
@@ -69,15 +69,15 @@ How much longer will it take by columns? 10% more? Twice as long?
 | By rows | 20 ms |
 | By columns | 160 ms |
 
-**Eight times longer.** Just for swapping two lines.
+**Eight times longer.** Just for swapping two lines of code.
 
-It's the median of 15 runs, with Mojo 1.3 on a 2.3 GHz Intel Xeon. That eight agrees with the dozen: by rows you use all eight numbers in each line, and by columns, one. It isn't an exact law. On your computer you may get six or twelve.
+It's the median of 15 runs, with Mojo 1.3 on a 2.3 GHz Intel Xeon. That eight agrees with the dozen: by rows you use all eight numbers in each line, and by columns you use just one. It isn't an exact law. On your computer you may get six or twelve.
 
 ### 3 · The staircase
 
 How far away is each place? You can measure it from outside.
 
-The trick is a treasure hunt: a list in which each element says **which one is next**, out of order. That way the processor can't get ahead. You repeat it with bigger and bigger lists, and see how long each read takes.
+The trick is a treasure hunt: a list in which each element says **which one is next**, in jumbled order. That way the processor can't get ahead. You repeat it with bigger and bigger lists, and see how long each read takes.
 
 ```{anywidget} ../widgets/deprisa.mjs
 {"archivo":"datos/medidas/17-escalera.json","tipo":"escalera","titulo":"One read, depending on how far away it is","etiqueta":"3 · The staircase","idea":"The program is always the same. Only the size of the list changes.",
@@ -85,7 +85,7 @@ The trick is a treasure hunt: a list in which each element says **which one is n
 "Up to 32 KB, 1.3 ns per read. The whole list fits on the counter: this processor's L1 is 48 KB.",
 "From 64 KB on it no longer fits, and you have to go to the fridge: between 4 and 5 ns. The L2 is 2 MB.",
 "Past the L2, it jumps to 19 ns and keeps going up. There's a third cache, bigger and shared.",
-"And with lists of 16 MB or more, between 127 and 168 ns. More than **a hundred times** what the counter takes."]}
+"And with lists of 16 MB or more, between 127 and 168 ns. That's **a hundred times** what the counter takes, or more."]}
 ```
 
 A single processor, the same instruction, and it takes 1.3 or 168 nanoseconds. It depends on where the data is.
@@ -112,7 +112,7 @@ You want the average of the grades. With the cards, each grade arrives with seve
 
 Almost three times longer. That doesn't mean the cards are a bad idea. If you're going to use all of a student's data, keeping it together is best.
 
-The question is always the same: **what I'm going to use together, is it together?**
+The question is always the same: **is what I'm going to use together stored together?**
 
 :::{admonition} The same idea in three languages
 :class: seealso
@@ -147,13 +147,13 @@ But they're on their own. Plots, tables, artificial intelligence: nearly all of 
 
 ## Exercises
 
-1. **How many fit.** In a 64-byte line, how many `Int8` values fit? And how many `Float32` values, which take up 4 bytes?
+1. **How many fit.** In a 64-byte line, how many `Int8` values fit? What about `Float32` values, which take up 4 bytes each?
 
-2. **Which loop on the outside?** A table has 1000 students (rows) and 10 subjects (columns), stored by rows. You want the average for each subject. The first impulse is to go subject by subject. Is there a way to go through it by rows?
+2. **Which loop on the outside?** A table has 1000 students (rows) and 10 subjects (columns), stored by rows. You want the average for each subject. Your first impulse is to go subject by subject. Is there a way to go through it by rows?
 
-3. **Where does it fit?** The L1 is 48 KB. Does a list of 5000 `Float64` values fit? And one of 10,000?
+3. **Where does it fit?** The L1 is 48 KB. Does a list of 5000 `Float64` values fit? What about one of 10,000?
 
-4. **Guess.** With the 4096 matrix, you change `Float64` to `Float32`. How many numbers does each line bring now? Will the difference between rows and columns be larger or smaller?
+4. **Guess.** With the 4096 matrix, you change `Float64` to `Float32`. How many numbers fit in each line now? Will the difference between rows and columns be larger or smaller?
 
 5. **Write it.** Do exercise 2 with a table of 3 students and 2 subjects, `[5, 6, 7, 8, 9, 10]`, going through it by rows.
 
@@ -164,7 +164,7 @@ But they're on their own. Plots, tables, artificial intelligence: nearly all of 
 1. **64** and **16**.
 2. Yes: keep all ten totals at once, one per subject, and go through the table student by student. Each row is read in one stretch and each grade goes to its own total.
 3. 5000 × 8 = 40,000 bytes: **it fits**. 10,000 × 8 = 80,000: **it doesn't**.
-4. **Sixteen**. By rows you use all sixteen, and by columns, one. The difference should be larger.
+4. **Sixteen**. By rows you use all sixteen, and by columns you use just one. The difference should be larger.
 5. It prints `[7.0, 8.0]`:
 
    ```text

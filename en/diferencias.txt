@@ -1,10 +1,26 @@
 # Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
 # Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
 # «Corregido un error del original» quiere decir que el español sigue igual: están todos en erratas-original.md.
-02-variables.md | cifras | Se dice qué es el IVA («VAT, the sales tax in Europe, which is usually 21% in Spain»), que en inglés no se da por sabido.
+00-how-to-read.md | texto | Corregido un error del original: con la instalación que se explica (uv), `mojo` a secas no se encuentra; hace falta `uv run` delante. Y la nota del borde discontinuo llega cuando ya no queda ninguno en pantalla: se dice cuál lo tenía.
+02-variables.md | cifras | Se dice qué es el IVA («VAT, the sales tax in Europe, is usually 21% in Spain»), que en inglés no se da por sabido.
 02-variables.md | texto | Corregido un error del original: en el capítulo 2 no se puede decir «acuérdate de la tostadora del capítulo 14», que el lector aún no ha visto.
 03-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5.
+03-deciding.md | texto | Corregido un error del original: el programa del ejercicio 2 no dice «siempre» «Aprobado» (con un 3 no dice nada); lo que no dice nunca es «Sobresaliente».
+04-functions.md | texto | Corregidos dos errores del original: en La grieta, «en el 4» es el visualizador 4, no el apartado 4; y en la tabla, Python no cambia «la copia de dentro», porque no copia.
 05-copies.md | texto | «24 bytes, una dirección…», igual. El texto largo es otro, también de más de 23 bytes (vuelto a ejecutar).
 10-lists.md | texto | El segundo apellido se explica: en España casi todo el mundo tiene dos. Corregido un error del original: el ejercicio 4 se titula «Contar letras» y cuenta notas.
 11-traits.md | texto | Las letras de los tipos son S y T (de «shape»), no F y G.
 12-comptime.md | texto | `dado[caras](tirada)` es `roll[sides](number)`: en inglés, `die` se lee como «morir».
+07-giving.md | texto | Corregido un error del original: los 24 bytes son los de la caja entera, no los de la dirección, que ocupa 8.
+09-types.md | texto | La hucha admite dinero y no monedas, que no las hay de 5 ni de 10 euros; al borrar un nombre se descolocan los teléfonos que van detrás, no todos; y los complejos del capítulo 22 se usan, pero no se hace un tipo con ellos.
+11-traits.md | texto | Corregido un error del original: una clave de diccionario no tiene que ser `Copyable`; lo pide `sort`. Comprobado con el compilador.
+13-measuring.md | texto | Corregido un error del original: lo de {imm} no vuelve «en los dos capítulos que vienen» (en el 14 no sale), sino en el 15 y en el 16.
+14-simd.md | texto | No se explica qué quiere decir *unsafe*, que en inglés ya se entiende.
+15-vectorizing.md | texto | Corregidos tres errores del original: Mojo 1.3 no pone carriles por su cuenta en ninguno de los dos bucles (visto en el ensamblador), así que la razón es otra; en el visualizador, «el 8» es una posición; y en el ejercicio 4 no falta nada: sobra un `imm`.
+16-threads.md | texto | No se traduce *data race*, que ya está en inglés. «El tercer número» de parallelize es el tercer argumento.
+17-memory.md | texto | De 127 a 168 ns es «cien veces o más», no «más de cien veces» (con 16 MB son 98).
+19-from-python.md | texto | Corregidos dos errores del original: `calc.so` necesita una biblioteca de Mojo y no se puede importar donde Mojo no está (probado); y con números tan pequeños la aduana cuesta más que la cuenta, no lo mismo.
+20-gpu.md | texto | Corregido un error del original: en el ejercicio 4, `map_to_host` ya espera por su cuenta (está en el código que genera el compilador y en el ejemplo de la documentación), así que el programa funcionaría.
+21-quixote.md | texto | Las palabras del Quijote siguen en español, con su significado al lado. Corregido un error del original: las últimas líneas de `lowercase` que arreglan el susto son dos, no tres.
+21-quixote.md | texto | El susto sale con «**E**l ingenioso hidalgo», y se dice que son las primeras palabras del título.
+22-mandelbrot.md | texto | Corregidos tres errores del original: de las veinticinco líneas del dibujo, la primera y la última salen en blanco; la cabecera del .pgm no es una línea; y el programa pintaba de blanco (255) los puntos que el capítulo llama negros: en inglés escribe 0.

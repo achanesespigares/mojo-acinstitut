@@ -46,16 +46,16 @@ Inside `average` there's a variable called `total`. Can `main` see it?
 "notas":{
 "7":"`main` calls `average`. The program jumps to line 1 and leaves `main` waiting. {a} and {b} have gone in.",
 "2":["Inside `average`, `total` is {total}.","Again, with other numbers: {total}."],
-"3":["`return` gives back half of it and closes the shop. Everything that was inside disappears. `main` picks up the result: `ana` is {ana}.","And the second average goes to `leo`: {leo}."],
+"3":["`return` gives back half of `total` and closes the shop. Everything that was inside disappears. `main` picks up the result: `ana` is {ana}.","And the second average goes to `leo`: {leo}."],
 "8":"Second job, with {a} and {b}. The shop opens again, and it remembers nothing about the first one.",
 "9":"It prints the two averages."}}
 ```
 
 Three things you can see in the boxes:
 
-- While `average` works, `main` **waits** on the line where it made the call.
+- While `average` is running, `main` **waits** on the line where it made the call.
 - Each function has **its own variables**. `total` belongs to `average`, and `main` can't see it.
-- When it finishes, what was inside is erased. The only thing that gets out is what `return` carries.
+- When a function finishes, everything inside it is erased. The only thing that gets out is what `return` carries.
 
 ### 2 · The sign on the door
 
@@ -65,18 +65,18 @@ In Python you can write `def average(a, b):` and that's it. In Mojo you can't: y
 def average(a: Float64, b: Float64) -> Float64:
 ```
 
-You read it like this: two decimal numbers go in and one decimal number comes out. In exchange for writing it, the compiler watches the door:
+You read it like this: two decimal numbers go in and one decimal number comes out. You write a little more, and in exchange the compiler watches the door:
 
 ```{literalinclude} ../programs/04-functions-2.mojo
 :language: text
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/04-functions-2.json","titulo":"A watch at the shoe repair shop","etiqueta":"2 · Types","idea":"The error isn't inside the function, but in the line that calls it.",
+{"archivo":"datos/trazas/04-functions-2.json","titulo":"A watch at the shoe repair shop","etiqueta":"2 · Types","idea":"The error isn't inside the function. It's on the line that calls it.",
 "traduce":"`average` asks for a `Float64` in `a`, and you've given it the string `\"seven\"`. I can't convert it."}
 ```
 
-Notice where it points: to line 7, where the wrong thing was handed over. In Python, the error would show up **inside** `average`, when it adds, and you'd have to track down who sent that.
+Notice where the compiler points: to line 7, where the wrong thing was handed over. In Python, the error would show up **inside** `average`, when it tries to add, and you'd have to track down who sent that.
 
 If the function doesn't return anything, like `main`, you drop the arrow and you're done.
 
@@ -93,11 +93,11 @@ In Python, what would this program print: 6.0 or 7.0?
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/04-functions-3.json","titulo":"Changing an argument","etiqueta":"3 · Just looking","idea":"`grade` has come from outside. The function can read it, and nothing else.",
+{"archivo":"datos/trazas/04-functions-3.json","titulo":"Changing an argument","etiqueta":"3 · Just looking","idea":"`grade` has come from outside. The function can read it, and that's all.",
 "traduce":"`grade` can't be changed: it was only lent to you to look at."}
 ```
 
-Python would print 6.0 without a peep: the teacher thinks the grade has gone up, and nothing has gone up. Mojo doesn't let you get into that mess.
+Python would print 6.0 without a peep: the teacher thinks the grade has gone up, and it hasn't. Mojo doesn't let you get into that mess.
 
 The right way to do it is to calculate a new grade and **return it**:
 
@@ -109,10 +109,10 @@ The right way to do it is to calculate a new grade and **return it**:
 {"archivo":"datos/trazas/04-functions-4.json","titulo":"A new grade","etiqueta":"4 · Returning","idea":"`exam` stays as it was. The result goes to another box.",
 "notas":{
 "7":"The exam grade is {exam}.",
-"8":"It calls `add_point`. In `grade` there's the same number as in `exam`: {grade}.",
+"8":"`main` calls `add_point`. `grade` holds the same number as `exam`: {grade}.",
 "2":"A new box, which belongs to the function: {new_grade}.",
-"3":"It returns it, and `main` stores it in `final`: {final}.",
-"9":"Both of them: the one from before and the one from after."}}
+"3":"`add_point` returns it, and `main` stores it in `final`: {final}.",
+"9":"Both grades: before and after."}}
 ```
 
 ### 4 · With fewer words
@@ -128,9 +128,9 @@ def price(base: Float64, vat: Float64 = 21) -> Float64:
 
 ### 5 · “I can't fix this”
 
-Some jobs can go wrong without anybody having made a programming mistake. For example, turning a string that someone else typed into a number.
+Some jobs can go wrong without anybody having made a programming mistake. For example, somebody else types a string, and you have to convert it to a number.
 
-A function like that has to warn you on its sign, with **`raises`**. Whoever calls it knows, and prepares a plan B with `try` and `except`.
+A function like that has to warn you on its sign, with **`raises`**. Whoever calls it has been warned, and prepares a plan B with `try` and `except`.
 
 :::{tip} Predict
 Will line 10, the second `print`, run?
@@ -141,13 +141,13 @@ Will line 10, the second `print`, run?
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/04-functions-5.json","titulo":"A string that isn't a number","etiqueta":"5 · Errors","idea":"The first time it goes well. The second time, it doesn't.",
+{"archivo":"datos/trazas/04-functions-5.json","titulo":"A string that isn't a number","etiqueta":"5 · Errors","idea":"The first time, it works. The second time, it doesn't.",
 "notas":{
 "7":"First job: the string {text}.",
 "2":["It can be converted: `a` is {a}, and now it's a number.","`\"ten\"` has letters, not digits. `Int` doesn't know how, and it raises the error. The program leaves `parse` and the `try`, and goes straight to the `except`."],
 "8":"17 + 1, printed.",
 "9":"Second job: {text}.",
-"12":"Plan B. Line 10 hasn't run."}}
+"12":"Plan B. Line 10 never ran."}}
 ```
 
 If you forget the `try`, the compiler reminds you:
@@ -194,14 +194,14 @@ And you pick both up at once: with `var each, left_over = split(17, 5)`, `each` 
 | | Mojo | Python | Rust |
 |---|---|---|---|
 | The first line | `def average(a: Float64, b: Float64) -> Float64:` | `def average(a, b):` | `fn average(a: f64, b: f64) -> f64` |
-| Changing an argument | Doesn't compile | Changes only the copy inside | Doesn't compile |
+| Changing an argument | Doesn't compile | Only changes it inside the function | Doesn't compile |
 | Warning that it can fail | `raises` | No warning | `-> Result<…>` |
 | Forgetting the `return` | Doesn't compile | Returns `None` | Doesn't compile |
 :::
 
 ## Connections
 
-- A function that only looks at what goes in and only changes what it returns is the closest thing to a **function in math**: with the same data, always the same result.
+- A function that only looks at what goes in and only changes what it returns is the closest thing to a **function in math**: give it the same data, and you always get the same result.
 - The sign on the door is also what you read when you use other people's code. The first line already tells you what to give it.
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -214,7 +214,7 @@ And you pick both up at once: with `var each, left_over = split(17, 5)`, `each` 
 
 ## What is still missing
 
-In section 3 I said that the function has the grade “to look at”. And in viewer 4, that `grade` holds the same number as `exam`.
+In section 3 I said that the function has the grade “to look at”. And viewer 4 said that `grade` holds the same number as `exam`.
 
 Is it the same one, or a copy? With a number it hardly matters. But if instead of one grade it were a list with a million grades, copying it would cost quite a bit. And if it isn't copied, then there are two names for a single list. Who owns it?
 
@@ -295,7 +295,7 @@ Is it the same one, or a copy? With a number it hardly matters. But if instead o
 
 ::::{div}
 :class: afondo
-6. You need the case that stops the chain, 0. Without it, it would never end:
+6. You need the case that stops the chain: 0. Without it, the chain would never end:
 
    ```text
    def factorial(n: Int) -> Int:

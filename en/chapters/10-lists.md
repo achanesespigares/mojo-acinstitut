@@ -17,7 +17,7 @@ And sometimes you give a name and they tell you: “there's nothing here under t
 
 ## The question
 
-How do you store lots of data so that you can find it by its position? And by its name? And what do you return when it isn't there?
+How do you store lots of data so that you can find it by position? What about by name? And what do you return when it isn't there?
 
 ## The idea
 
@@ -27,7 +27,7 @@ How do you store lots of data so that you can find it by its position? And by it
 | The coat check | `Dict[String, Int]` | The **key** |
 | “There's nothing here” | `Optional[Int]` | |
 
-In square brackets goes the type of what's inside. A `Dict[String, Int]` has strings as keys and integers as values.
+The type of what's inside goes in square brackets. A `Dict[String, Int]` has strings as keys and integers as values.
 
 ## Building it
 
@@ -47,15 +47,15 @@ How many times will the list move to another block?
 {"archivo":"datos/trazas/10-lists-1.json","titulo":"The list moves","etiqueta":"1 · Growing","idea":"Follow the block's letter. It changes, but not every time.","monton":true,
 "notas":{
 "2":"A list with one number. Its block, A, has room for exactly one.",
-"3":"Another one doesn't fit. A bigger block, B, is requested, what was there is copied, and A is given back.",
+"3":"There's no room for another one. The list asks for a bigger block, B, copies over what it had, and gives A back.",
 "4":"Full again, and another move: to C. This time there's room to spare.",
-"5":"Now it does fit. Nobody moves.",
+"5":"Now there's room. Nobody moves.",
 "6":"It prints the list."}}
 ```
 
-Every time it fills up, the new block is **twice** as big. I added twenty numbers to an empty list, and it moved at 1, 2, 3, 5, 9, and 17 elements: its room went from 1 to 2, 4, 8, 16, and 32.
+Every time it fills up, the new block is **twice** as big. I added twenty numbers to an empty list, and it moved when it reached 1, 2, 3, 5, 9, and 17 elements, to blocks with room for 1, 2, 4, 8, 16, and 32.
 
-It looks wasteful, but it saves work. If it grew one by one, getting to a thousand would take a thousand moves. Doubling, eleven are enough.
+It looks wasteful, but it saves work. If it grew one element at a time, getting to a thousand would take a thousand moves. By doubling, it only needs eleven.
 
 What you'll use the most:
 
@@ -70,7 +70,7 @@ What you'll use the most:
 
 Two things are different from Python:
 
-- **There are no negative indexes.** The last one isn't `v[-1]`, but `v[len(v) - 1]`. If you write `v[-1]`, it doesn't compile.
+- **There are no negative indexes.** The last one isn't `v[-1]`. It's `v[len(v) - 1]`. If you write `v[-1]`, it doesn't compile.
 - If you ask for a position that doesn't exist, the program **stops** and says where: `index 10 is out of bounds, valid range is 0 to 2`. You can't catch it with `try`.
 
 ### 2 · By name
@@ -84,14 +84,14 @@ Two things are different from Python:
 "notas":{
 "2":"Two pairs, each with a key and a value.",
 "3":"“Vic” wasn't there. It's added.",
-"4":"“Ana” was already there. Her value changes, and no second one appears.",
+"4":"“Ana” was already there. Her value changes, and no second “Ana” appears.",
 "5":"You ask by name: {a}.",
 "6":"It prints Ana's age and how many pairs there are."}}
 ```
 
 Notice `def main() raises:`. Asking for a key **can fail**, because it might not be there. That's why `ages["Zoe"]` raises an error, and you have to say what to do with it, as in chapter 4.
 
-There's another way, with no errors: `ages.get("Zoe", 0)` means “give me Zoe's and, if she isn't there, a 0”.
+There's another way, with no errors: `ages.get("Zoe", 0)` means “give me Zoe's age or, if she isn't there, a 0”.
 
 ### 3 · Counting words
 
@@ -116,11 +116,11 @@ The word “sun” appears twice. How many pairs will there be at the end?
 "6":"It prints the counts."}}
 ```
 
-In chapter 21 we'll do the same thing with the whole of *Don Quixote*.
+In chapter 21 we'll do the same thing with all of *Don Quixote*.
 
 ### 4 · “There's nothing here”
 
-A function looks for a number in a list and says which position it's in. What if it isn't there? Some people return a -1. The problem is that -1 is a number like any other, and somebody will end up adding it to something.
+A function looks for a number in a list and says which position it's in. What if it isn't there? Some people return -1. The problem is that -1 is a number like any other, and somebody will end up adding it to something.
 
 Mojo has a type for that: **`Optional[Int]`**, which is an integer **or nothing**. “Nothing” is written `None`.
 
@@ -129,7 +129,7 @@ Mojo has a type for that: **`Optional[Int]`**, which is an integer **or nothing*
 ```
 
 ```{anywidget} ../widgets/datos.mjs
-{"archivo":"datos/trazas/10-lists-3.json","titulo":"Maybe yes, maybe no","etiqueta":"4 · Optional","idea":"Two searches: one finds it and the other doesn't.",
+{"archivo":"datos/trazas/10-lists-3.json","titulo":"Maybe yes, maybe no","etiqueta":"4 · Optional","idea":"Two searches: one finds its number and the other doesn't.",
 "notas":{
 "9":"The list we're going to search.",
 "10":"First search: the {target}.",
@@ -141,11 +141,11 @@ Mojo has a type for that: **`Optional[Int]`**, which is an integer **or nothing*
 "5":"It returns `None`: there's nothing to say.",
 "12":"`if eight` asks whether there's a value. Yes.",
 "13":"You get it out with `.value()`.",
-"14":"`if not ten`: there's no value. It goes in.",
+"14":"`if not ten`: there's no value, so the `if` runs.",
 "15":"And it says so."}}
 ```
 
-The good thing is that you can't forget. `eight + 1` doesn't compile, because `eight` isn't a number: it's a maybe. Before you use it you have to open it:
+The good thing is that you can't forget to check. `eight + 1` doesn't compile, because `eight` isn't a number: it's a maybe. Before you use it you have to open it:
 
 - `if eight:` and, inside, `eight.value()`.
 - `eight.or_else(0)`, if a backup value works for you.
@@ -166,15 +166,15 @@ The coat check has a trick. It doesn't look for your name among all the others: 
 {"archivo":"datos/trazas/10-lists-5.json","titulo":"From name to slot","etiqueta":"5 · In depth","idea":"The 16 slots are the actual ones, read from memory. See which one each name lands in.","tabla":true,
 "notas":{
 "2":"One pair. Why did it go to that slot? Look at the calculation below the table.",
-"3":"Leo, to another one. He doesn't go after Ana, but where his number says.",
+"3":"Leo goes to another one: not after Ana, but wherever his number says.",
 "4":"And Vic.",
 "5":"And Pol.",
-"6":"To find Pol, it does his calculation and goes straight to his slot. It doesn't look at any other."}}
+"6":"To find Pol, it works out his number and goes straight to his slot. It doesn't look at any others."}}
 ```
 
 The big number comes from mixing the letters of the name, always in the same way. It's called a **hash**. Then it's divided by 16, and the remainder is the slot.
 
-With four names it doesn't matter. With a million, a list would have to look at half a million on average, and the dictionary goes just as straight to the spot.
+With four names it doesn't matter. With a million, a list would have to look at half a million on average, and the dictionary still goes straight to the spot.
 
 What if two names land in the same slot? It happens. The second one goes in another free slot, following a fixed order, and when you search, the name is checked. To keep it from happening too often, the table grows before it fills up.
 ::::
@@ -227,7 +227,7 @@ But when I write a function, I have to say the type. If I write `larger(a: Int, 
        print(u, v, len(v))
    ```
 
-3. **Moves.** An empty list keeps doubling its room: 1, 2, 4, 8… If you add 100 numbers to it, how many times does it ask for a block?
+3. **Moves.** An empty list keeps doubling the room it has: 1, 2, 4, 8… If you add 100 numbers to it, how many times does it ask for a block?
 
 4. **Counting grades.** Change the program in section 3 so that it counts the grades in a class: `[7, 5, 7, 9, 5, 7]`. What type will the dictionary have?
 
@@ -240,7 +240,7 @@ But when I write a function, I have to say the type. If I write `larger(a: Int, 
 
 ## Answers
 
-1. The temperatures, a list: the order and the day matter. The prices, a dictionary: you look them up by name. The second last name, an optional: some people don't have one.
+1. The temperatures go in a list: the order and the day matter. The prices go in a dictionary: you look them up by name. The second last name is an optional: some people don't have one.
 2. **1 [3, 5, 8] 3**. `pop` removes the 1 that has just been added.
 3. **Eight**: with room for 1, 2, 4, 8, 16, 32, 64, and 128.
 4. `Dict[Int, Int]`: the keys are the grades and the values are how many times they appear.
@@ -256,7 +256,7 @@ But when I write a function, I have to say the type. If I write `larger(a: Int, 
 
    It prints `{7: 3, 5: 2, 9: 1}`.
 
-5. You have to ask before you request the last one:
+5. You have to check before you ask for the last one:
 
    ```text
    def last(v: List[Int]) -> Optional[Int]:

@@ -3,12 +3,12 @@ title: Reading a GPU program
 subtitle: One star chef or a thousand helpers?
 ---
 
-:::{note} An In depth chapter
-This whole chapter is “In depth”. If you're following the core route, just keep one sentence: **on a GPU you write what one thread does, and thousands do it at once, each one with its own number**.
+:::{note} An “In depth” chapter
+This whole chapter is “In depth”. If you're following the core route, just remember one thing: **on a GPU you write what one thread does, and thousands do it at once, each one with its own number**.
 :::
 
 :::{warning} What I've been able to check and what I haven't
-The computer I'm preparing this book on has no GPU. I've **compiled** the program for NVIDIA, AMD, and Apple cards, and all three versions compile without errors. I haven't **run** it on any of them. That's why there are no times here. Let's read it.
+The computer I'm preparing this book on has no GPU. I've **compiled** the program for NVIDIA, AMD, and Apple cards, with no errors in any of the three. I haven't **run** it on any of them. That's why there are no times here. Let's read it.
 :::
 
 ## Starting point
@@ -21,7 +21,7 @@ To invent a dish, the chef. For the potatoes, the helpers.
 
 ## The question
 
-The chef is the usual processor, the **CPU**. The helpers are the **GPU**, the graphics card.
+The chef is your regular processor, the **CPU**. The helpers are the **GPU**, the graphics card.
 
 How do you tell a thousand of them at once what they have to do, without writing a thousand orders?
 
@@ -47,7 +47,7 @@ It adds two lists of fourteen numbers. That's ridiculously little for a GPU, but
 :language: text
 ```
 
-It's long, but it has two parts that don't mix. `add` runs **on the card**. `main`, on the computer, as usual.
+It's long, but it has two parts that don't mix. `add` runs **on the card**. `main` runs on the computer, as usual.
 
 ### 2 · What one thread does
 
@@ -57,7 +57,7 @@ if i < N:
     c[unsafe_offset=i] = a[unsafe_offset=i] + b[unsafe_offset=i]
 ```
 
-Look for the loop. There isn't one. `add` doesn't go through anything: **it adds two numbers and finishes**. The loop is that sixteen threads do it.
+Look for the loop. There isn't one. `add` doesn't loop over anything: **it adds two numbers and finishes**. The loop is sixteen threads doing it.
 
 :::{tip} Predict
 There are 4 blocks of 4 threads, and 14 numbers. Which number does thread 1 of block 3 have? What do the extra ones do?
@@ -69,10 +69,10 @@ There are 4 blocks of 4 threads, and 14 numbers. Which number does thread 1 of b
 "They all have the same program. The only thing that's different is who they are: which block they're in and which place they have in it.",
 "That gives them their number: **block times 4, plus their place**. Thread 1 of block 3 is 3 · 4 + 1 = 13. That's `global_idx`.",
 "Each one reads its pair, `a[i]` and `b[i]`. The last two have 14 and 15, and there are only numbers up to 13. That's what the `if` is for.",
-"And each one writes in its own element of `c`. Nobody writes where another does, so what happened with the whiteboard in chapter 16 doesn't happen here."]}
+"And each one writes to its own element of `c`. No two threads write to the same place, so what happened with the whiteboard in chapter 16 can't happen here."]}
 ```
 
-The `if i < N` is the **remainder** from chapter 14 in different clothes. The blocks come in fours, the numbers don't, and the extra threads have to be told to keep still.
+The `if i < N` is the **remainder** from chapter 14 in different clothes. The threads come in fours and the numbers don't, so the extra threads have to be told to keep still.
 
 Forgetting it is just as dangerous here: they'd write outside the list.
 
@@ -82,18 +82,18 @@ The card has **its own memory**. It can't see yours. That's why `main` looks lik
 
 1. `DeviceContext()`: it talks to the card.
 2. `enqueue_create_buffer`: it asks for room **over there**, three times.
-3. `map_to_host`: it opens that room from here to fill it in. When the `with` ends, what you wrote is on the card.
-4. `enqueue_function[add]`: do `add`, in 4 blocks of 4.
+3. `map_to_host`: it opens that room from here so you can fill it. When the `with` ends, what you wrote is on the card.
+4. `enqueue_function[add]`: it tells the threads to do `add`, in 4 blocks of 4.
 5. `synchronize`: it waits for them to finish.
 6. `map_to_host` again, to read the result.
 
-On Macs with an Apple chip, both share the same memory. You write the program the same way.
+On Macs with an Apple chip, the CPU and the GPU share the same memory. You write the program the same way.
 
-*Enqueue* means **put in the queue**. Your program doesn't stand there waiting: it leaves the job and goes on. If you read `c` too soon, it may not be there yet. That's what step 5 is for.
+*Enqueue* means **put in the queue**. Your program doesn't stand there waiting: it drops off the job and keeps going. If you read `c` too soon, it may not be there yet. That's what step 5 is for.
 
 ### 4 · What the card receives
 
-This is the real thing: what Mojo generates for an NVIDIA card. I've left the lines that matter.
+This is the real thing: what Mojo generates for an NVIDIA card. I've kept only the lines that matter.
 
 ```text
 mov.u32       %r1, %tid.x          my place in the block
@@ -111,7 +111,7 @@ st.global.b32 [%rd3], %r6          I write c[i]
 
 On the right, my translation. Compare it with the viewer: they're the same steps, one after another.
 
-And look at the 13. `N` was a `comptime`, and the compiler has left the calculation done: `i < 14` has turned into “if it's greater than 13, out”.
+And look at the 13. `N` was a `comptime`, and the compiler has already done the calculation: `i < 14` has turned into “if it's greater than 13, out”.
 
 ### 5 · When to use it and when not to
 
@@ -119,7 +119,7 @@ The GPU is another kitchen, and you have to take the potatoes there. If there ar
 
 | For the GPU | For the CPU |
 |---|---|
-| Millions of pieces of data | Few pieces of data |
+| Millions of pieces of data | Just a few |
 | The same calculation for all of them | Every case is different |
 | The data stays there for a good while | It comes and goes at every step |
 | Images, simulations, neural networks | A menu, a form, looking up a word |
@@ -155,7 +155,7 @@ mojo build --print-supported-accelerators
 
 ## Connections
 
-- Lanes, threads, and GPUs are the same question at three sizes: does one pass need the previous one? If not, you divide it up.
+- Lanes, threads, and GPUs are the same question at three sizes: does one pass need the previous one? If not, you can divide up the work.
 - `comptime` ([chapter 12](12-comptime.md)) decides here which part of the program exists.
 - Moving data is the expensive part, as in [chapter 17](17-memory.md). Only now the supermarket is in another city.
 
@@ -179,7 +179,7 @@ What's missing is what teaches you the most: a whole problem, from beginning to 
 
 2. **The extra ones.** You have 100 numbers and blocks of 16. How many blocks do you need? How many threads will do nothing?
 
-3. **Change the order.** Write the kernel `double`, which multiplies each number in `a` by 2 and leaves it in `c`.
+3. **A new order.** Write the kernel `double`, which multiplies each number in `a` by 2 and leaves it in `c`.
 
 4. **Find the error.** What can go wrong here?
 
@@ -209,6 +209,6 @@ What's missing is what teaches you the most: a whole problem, from beginning to 
            c[unsafe_offset=i] = a[unsafe_offset=i] * 2
    ```
 
-4. It's missing `gpu.synchronize()`. The job is in the queue, and nobody has said to wait until it finishes. It's best to always ask for it.
+4. It's missing `gpu.synchronize()`. The job is in the queue, and nobody has said to wait until it finishes. Here you'd get away with it, because `map_to_host` waits on its own. But not everything does, so it's best to always ask for it.
 5. The photo, **yes**: the same calculation for each pixel, and there are lots of them. The interest, **no**: each month needs the previous one. The password, **no**: it's just one thing.
 6. The whiteboard from chapter 16, with thousands of bouncers. Nearly all the additions are lost. You have to keep partial totals and bring them together afterward.

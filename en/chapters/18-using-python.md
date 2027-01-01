@@ -39,7 +39,7 @@ It isn't an imitation of Python. It's **the Python you have installed**, running
 `statistics` is a library that comes with Python. Let's ask it for a mean.
 
 :::{tip} Predict
-`m` and `average` are both 6.25. Are they the same?
+`m` and `average` are both 6.25. Are they the same thing?
 :::
 
 ```{literalinclude} ../programs/18-using-python-1.mojo
@@ -58,7 +58,7 @@ It isn't an imitation of Python. It's **the Python you have installed**, running
 
 `m` is a claim ticket and `average` is a number. They look the same when you print them, but for Mojo they're two different types.
 
-Notice that the first three have **the same type**, even though one is a module, another a list, and another a decimal number. Mojo doesn't know what's on the other side. Only that it's something from Python.
+Notice that the first three variables have **the same type**, even though one is a module, another a list, and another a decimal number. Mojo doesn't know what's on the other side. Only that it's something from Python.
 
 ### 2 · What Mojo stops checking
 
@@ -81,7 +81,7 @@ print(stats.average(grades))
 Unhandled exception caught during execution: module 'statistics' has no attribute 'average'
 ```
 
-The function is called `mean`. In pure Mojo, the bug would have shown up before you start. Here it shows up **when it gets to that line**.
+The function is called `mean`. In pure Mojo, the bug would have shown up before the program even started. Here it shows up **when the program gets to that line**.
 
 That's why `main` has `raises`: anything that crosses the border can fail. And you can catch it:
 
@@ -109,7 +109,7 @@ We calculate a million square roots. First, asking Python for them one by one. T
 
 **More than a hundred times longer.** And Python isn't slow at calculating a square root. What costs you is the trip: preparing the claim ticket, calling, waiting, bringing the number over, and translating it. A million times.
 
-So the rule is the same as for any trip: **take few, and with a full suitcase**. Instead of asking for a million square roots, ask for one big thing.
+So the rule is the same as for any trip: **take only a few, and pack a full suitcase**. Instead of asking for a million square roots, ask for one big thing.
 
 ::::{div}
 :class: afondo
@@ -197,11 +197,11 @@ You don't want to change languages. You want to change that function.
        total = bi.sum(Python.list(total, x))
    ```
 
-5. **With a safety net.** Write a program that tries to load `numpy` and, if it isn't installed, says so with a friendly sentence instead of crashing.
+5. **With a safety net.** Write a program that tries to load `numpy` and, if it isn't installed, says so with a friendly message instead of crashing.
 
 ::::{div}
 :class: afondo
-6. **The price of the trip.** With the times in section 3, how much does one square root requested from Python cost? And one from Mojo? If each call to Python did 1 ms of real work, would the trip matter?
+6. **The price of the trip.** With the times in section 3, how much does one square root cost if you ask Python for it? What about one from Mojo? If each call to Python did 1 ms of real work, would the trip matter?
 ::::
 
 ## Answers
@@ -218,7 +218,7 @@ You don't want to change languages. You want to change that function.
        print(dates.date.today())
    ```
 
-4. With `bi.sum(grades)`: a single trip, and Python goes through the list at home.
+4. With `bi.sum(grades)`: a single trip, and Python goes through the list on its own side of the border.
 5. For example:
 
    ```text
