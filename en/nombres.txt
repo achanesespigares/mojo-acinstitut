@@ -195,8 +195,8 @@ aprueba⟹passing
 puntos⟹points
 mayores⟹largest
 unos⟹ones
-$de uno en uno:         ⟹one at a time:  
-$de cuatro en cuatro:  ⟹four at a time: 
+$de uno en uno:         ⟹one at a time:   
+$de cuatro en cuatro:  ⟹four at a time:  
 # ── 15 · Vectorizar un bucle
 tanda⟹batch
 ancho⟹width

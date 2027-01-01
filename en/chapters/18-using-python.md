@@ -52,7 +52,7 @@ It isn't an imitation of Python. It's **the Python you have installed**, running
 "Python starts up and loads `statistics`. Mojo keeps a claim ticket.",
 "The list is created **over there**. The four numbers are inside it, and over here there's only an arrow.",
 "Python calculates the mean. The 6.25 is on its side, and `m` is another claim ticket.",
-"Now yes: the value is brought over and converted. `average` is a Mojo `Float64`, with no arrow. Python has nothing to do with it anymore.",
+"This time, the value itself is brought over and converted. `average` is a Mojo `Float64`, with no arrow. Python has nothing to do with it anymore.",
 "Mojo does this calculation, with a number of its own."]}
 ```
 
