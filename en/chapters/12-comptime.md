@@ -59,7 +59,7 @@ Notice that `factorial` is **a normal function**. There's nothing special about 
 
 In chapter 2 we used `comptime VAT = 21`. That was the same thing, with a very easy calculation.
 
-### 2 · Can you tell?
+### 2 · Can you tell the difference?
 
 I counted the prime numbers up to 200,000 (there are 17,984) both ways:
 
@@ -80,8 +80,8 @@ A Mojo function can have two doors:
 def repeat[times: Int](text: String):
 ```
 
-- In **square brackets**, what has to be known before you start. These are called *parameters*.
-- In **parentheses**, what arrives while it runs. These are the usual arguments.
+- **Square brackets** are for what has to be known before you start. These values are called *parameters*.
+- **Parentheses** are for what arrives while the program runs. These are the usual arguments.
 
 You call it like this: `repeat[3]("hello")`. What if the 3 is in a variable?
 
@@ -109,7 +109,7 @@ If something is known before you start, it can also be **checked** before you st
 "traduce":"A condition isn't met, and the compiler repeats the message we wrote ourselves: a die needs at least two sides. The culprit is `roll[1]`."}
 ```
 
-The program with the impossible die **never comes into being**. It doesn't fail when you roll the die. You can't even build it.
+The program with the impossible die **never comes into being**. It's not that it fails when you roll the die: you can't even build the program.
 
 ### 5 · What it's actually used for
 

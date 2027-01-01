@@ -135,7 +135,7 @@ Here's how the times in this part of the book were measured:
 
 1. **Make sure it does the work.** Use `keep` on the result.
 2. **Measure many times.** And take the median.
-3. **All on the same computer**, and saying which one. On yours you'll get different numbers.
+3. **Do it all on the same computer**, and say which one. On yours you'll get different numbers.
 4. **With nothing else running.** While preparing chapter 16 I started two measurements at once and had to throw them out: they got in each other's way.
 
 ::::{div}

@@ -181,7 +181,7 @@ So the speed doesn't come only from translating beforehand. It comes from **know
 {"hilos":[
 {"libro":"python","ruta":"/en/chapters/how-python-works","texto":"The other side: what Python does internally while it reads your program."},
 {"libro":"c","ruta":"/en/chapters/compiling","texto":"Compiling, step by step, in the language that made it famous."},
-{"libro":"rust","ruta":"/en/chapters/compiling","texto":"Another compiler that reads everything before it starts, and it asks more questions."}
+{"libro":"rust","ruta":"/en/chapters/compiling","texto":"Another compiler that reads everything before it starts, and asks more questions."}
 ]}
 ```
 

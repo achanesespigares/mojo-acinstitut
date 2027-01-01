@@ -30,7 +30,7 @@ Can you write just that one in Mojo and leave the rest as it is?
 
 ### 1 · The wheel
 
-This is the file `calc.mojo`. The function is one you already know, with two customs checks: on the way in, it translates from Python to Mojo; on the way out, the other way around.
+This is the file `calc.mojo`. The function is an ordinary one, with two customs checks: on the way in, it translates from Python to Mojo; on the way out, the other way around.
 
 ```{literalinclude} ../programs/calc.mojo
 :language: text
@@ -40,7 +40,7 @@ The second part looks scary, but it's always the same. Only the names change:
 
 - `PyInit_` and the name of the module. Python looks for exactly that.
 - One `def_function` line for each function you want Python to see. The name in square brackets is the Mojo one. The string is what Python will call it.
-- `finalize` closes it and hands it over.
+- `finalize` closes the module and hands it over.
 
 ### 2 · Putting it on
 
@@ -56,7 +56,7 @@ And now, from Python:
 
 `import mojo.importer` teaches Python to import `.mojo` files. The first time, it compiles the file and stores the result in a folder called `__mojocache__`. After that, it's already done.
 
-For whoever uses `calc.primes`, it's just another function. They don't know it's in Mojo.
+For whoever uses `calc.primes`, it's just another function. They don't know it's written in Mojo.
 
 ### 3 · Was it worth it?
 
@@ -134,7 +134,7 @@ Whoever gets your program doesn't have to compile it. You can hand it over alrea
 mojo build calc.mojo --emit shared-lib -o calc.so
 ```
 
-With `calc.so` in the folder, `import calc` is enough, without `mojo.importer`. One thing, though: it only works on one kind of computer. The one you made on Linux won't work on a Mac. And it still needs a library that comes with Mojo: on a computer where Mojo isn't installed, the `import` fails.
+With `calc.so` in the folder, `import calc` is enough, without `mojo.importer`. One thing, though: it only works on one kind of computer. A file you made on Linux won't work on a Mac. And it still needs a library that comes with Mojo: on a computer where Mojo isn't installed, the `import` fails.
 ::::
 
 Measured with Mojo 1.3, Python 3.13, and NumPy 2.5 on a 2.3 GHz Intel Xeon.
@@ -163,7 +163,7 @@ Measured with Mojo 1.3, Python 3.13, and NumPy 2.5 on a 2.3 GHz Intel Xeon.
 
 ## What is still missing
 
-With lanes, threads, and memory close at hand, we've squeezed everything out of the processor. But many computers have **another one**, built to draw video games. It doesn't have eight cores, or sixteen. It has thousands.
+With lanes, threads, and the data close at hand, we've squeezed everything out of the processor. But many computers have **another one**, built to draw video games. It doesn't have eight cores, or sixteen. It has thousands.
 
 Mojo was created largely with that one in mind.
 
@@ -206,7 +206,7 @@ Mojo was created largely with that one in mind.
        return PythonObject(True)
    ```
 
-4. Once. Each call has to go through customs, and with numbers this small, customs costs more than the calculation.
+4. A single call. Every trip has to go through customs, and with numbers this small, customs costs more than the calculation.
 5. Right after translating:
 
    ```text

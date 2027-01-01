@@ -33,6 +33,8 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 
 ## Dudas, sin tocar en ningún idioma
 
+- La portada dice que todos los programas se han ejecutado con Mojo 1.3. El de la GPU (capítulo 20) solo se ha compilado, y el capítulo lo dice.
+- Capítulo 22, apartado 3. «Con 200 vueltas como mucho, salen 30 millones» parece una multiplicación, y 691 200 × 200 son 138 millones. En inglés se ha dicho de otra manera.
 - Algunas cifras del texto no son las de `datos/medidas/`: 7,7 y 2,8 ms (capítulo 17, fichas; en los datos, 7,84 y 2,56), 24 µs (capítulo 16, `parallelize` vacío; en los datos, 25,2) y 0,5 ms (dos hilos, cada uno su cuenta; en los datos, 0,55).
 - Capítulo 17, ejercicio 4. Con `Float32` «la diferencia debería ser mayor»: en el ordenador de la revisión no lo fue (8,4 veces con los dos tipos).
 - Capítulo 6, ejercicio 4. La función se llama `vacia`, pero solo pone a cero la primera nota.
@@ -40,4 +42,4 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 
 ## La web
 
-- La cabecera se sale de la pantalla entre 320 y 340, 525 y 570, y 640 y 860 píxeles de ancho (hasta 194 píxeles). Es el fallo común de la colección que ya está en `PLAN.md`. En inglés está arreglado con `en/estilo-en.css`.
+- La cabecera se sale de la pantalla entre 320 y 340, 525 y 570, y 640 y 860 píxeles de ancho (hasta 194 píxeles). Pasaba en otros libros de la colección y se arregla en `estilo/ac-institut.css`, como en `git-acinstitut`. En inglés lo arregla `en/estilo-en.css`.

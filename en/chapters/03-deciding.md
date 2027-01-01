@@ -109,7 +109,7 @@ What do the numbers from 1 to 5 add up to?
 "5":"It prints the total."}}
 ```
 
-`range(1, 6)` gives 1, 2, 3, 4, and 5. The second number **isn't included**, just as in Python. With a single number, `range(5)`, it starts at zero: 0, 1, 2, 3, and 4.
+`range(1, 6)` gives 1, 2, 3, 4, and 5. The 6 **isn't included**, just as in Python. With a single number, `range(5)`, it starts at zero: 0, 1, 2, 3, and 4.
 
 There's one small difference. In Python, when the loop ends, `n` is still alive and it's 5. In Mojo, `n` belongs to the loop and disappears with it.
 

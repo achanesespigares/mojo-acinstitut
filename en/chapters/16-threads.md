@@ -174,7 +174,7 @@ In standard Python, threads take turns: only one runs code at a time. I tried it
 
 ## Connections
 
-- “Many to look at, or one to change” is the rule from [chapter 6](06-borrowing.md). Here you see what happens when it's broken.
+- “Many readers or one writer” is the rule from [chapter 6](06-borrowing.md). Here you see what happens when it's broken.
 - Chunks that don't depend on one another: it's the same question as for [vectorizing](15-vectorizing.md). And you can put the two together: threads on the outside, lanes on the inside.
 
 ```{anywidget} ../widgets/hilo.mjs

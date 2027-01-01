@@ -80,7 +80,7 @@ def main():
 
 The desk lamp went off **before** “Off to have dinner”. In C++ or in Rust it would have stayed on until the end of `main`.
 
-How does it know? The compiler has read the whole program. It looks for the last line where each variable appears and puts the instruction to turn off the lamp right there. Nobody walks around the house while the program runs.
+How does it know? The compiler has read the whole program. It looks for the last line where each variable appears, and right there it puts the instruction to turn off the lamp. Nobody walks around the house while the program runs.
 
 ### 2 · If you give it away, you're not the one who turns it off
 
@@ -165,7 +165,7 @@ And there's one consequence that you won't run into often, but should know about
 
 I've used a `Lamp` without explaining where it came from. It had a piece of data inside, `name`, and it knew how to do two things.
 
-Can you make a type like that for whatever you want: a fraction, a student, a point on the plane?
+Can you make a type like that for whatever you want: a fraction, a student, a point in the plane?
 
 ## Exercises
 

@@ -41,7 +41,7 @@ Below each program there's a viewer. Press **Step ▶** and watch what changes.
 ```{anywidget} ../widgets/datos.mjs
 {"archivo":"datos/trazas/02-variables-1.json","titulo":"A program, step by step","etiqueta":"Trial run","idea":"You don't need to understand the program yet: it's from chapter 2. Just look at how the viewer works.",
 "notas":{
-"2":"The highlighted line is the one that has just run. Next to the code, the program's data: `age` already has a value.",
+"2":"The highlighted line is the one that has just run. Next to the code is the program's data: `age` already has a value.",
 "3":"Each piece of data shows its type and how many bytes it takes up. One little square is one byte.",
 "4":"What has just changed is shown in burgundy.",
 "5":"Data that doesn't exist yet has a dashed border. `tall` had one until this step.",
@@ -82,4 +82,4 @@ The [official guide](https://docs.modular.com/mojo/manual/install) explains othe
 
 ## Which version
 
-The whole book was written and checked with **Mojo 1.3**. It's a young language and it changes fast. If something doesn't work for you, first check your version with `uv run mojo --version`. In the other chapters the commands start with just `mojo`: if you installed it this way, put `uv run` in front.
+The whole book was written and checked with **Mojo 1.3**. It's a young language and it changes fast. If something doesn't work for you, first check your version with `uv run mojo --version`. In the other chapters, the commands start with just `mojo`. If you installed it with uv, put `uv run` in front.

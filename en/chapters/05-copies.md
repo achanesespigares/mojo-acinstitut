@@ -110,7 +110,7 @@ That's why you have to choose. Copying the box means copying 24 bytes. Copying t
 "5":"`a` is still {a}."}}
 ```
 
-It behaves like a copy, just as numbers do. Whoever made Mojo's strings decided that they could be copied automatically, and whoever made the lists decided that they couldn't. When you make your own types, in chapter 9, you'll be the one who decides.
+The result is what you'd get from a copy, just as with numbers. Whoever made Mojo's strings decided that they could be copied automatically, and whoever made the lists decided that they couldn't. When you make your own types, in chapter 9, you'll be the one who decides.
 
 ### 5 · Does it really cost that much?
 

@@ -89,7 +89,7 @@ Twenty-five lines of characters, the first and the last of them blank, and you c
 
 ### 3 · Now, for real
 
-A 960 by 720 image is 691,200 points. With 200 turns at most, that comes to **30 million** turns.
+A 960 by 720 image is 691,200 points. With a limit of 200 turns for each one, the whole picture takes **30 million** turns.
 
 Each point is independent of the others. It's exactly what a processor with lanes asks for: eight neighboring points in a batch.
 
@@ -180,7 +180,7 @@ We started with a Python program that was almost a Mojo one. Since then you've s
 
 If you remember just one thing, let it be the order: **first make it work, then measure, and only then make it fast.** And always keep the slow version, which is the one that knows the truth.
 
-Mojo is a young language and it changes fast. This book uses version 1.3. If something doesn't compile, first check whether something has been renamed or moved, as happened with `parallelize`. What's underneath (the bytes, the owners, the lanes) doesn't go out of date.
+Mojo is a young language and it changes fast. This book uses version 1.3. If something doesn't compile, first check whether it has been renamed or moved, as happened with `parallelize`. What's underneath (the bytes, the owners, the lanes) doesn't go out of date.
 
 ## Exercises
 

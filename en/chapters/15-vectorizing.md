@@ -26,13 +26,13 @@ The loop for the remainder is always the same, and it's always where you make mi
 | The machine that divides the bread up | `vectorize` |
 | The slots | What goes in square brackets: `vectorize[4]` |
 | How much bread there is | The first argument: `len(v)` |
-| What gets done to a batch | A function of yours, with `width` in square brackets |
+| What gets done to a batch | A function you write, with `width` in square brackets |
 
 ## Building it
 
 ### 1 · You say what, it says how many
 
-The function `batch` receives two things. In parentheses, `i`: how far it has gotten in the list. In square brackets, `width`: how many numbers it gets **this time**.
+The function `batch` receives two things. In parentheses, `i`: where the batch starts in the list. In square brackets, `width`: how many numbers it gets **this time**.
 
 :::{tip} Predict
 Ten numbers and four lanes. How many times will `vectorize` call `batch`? And with which widths?
@@ -84,13 +84,13 @@ With 8192 numbers and the recipe from chapter 13:
 
 Measured with Mojo 1.3 on a 2.3 GHz Intel Xeon. It isn't the same computer as in chapter 14, and that's why the numbers don't match.
 
-By hand, with the loop for the remainder and everything, the first one takes the same time: 1.14 µs. The convenience costs nothing.
+By hand, with the loop for the remainder and everything, the first job takes the same time: 1.14 µs. The convenience costs nothing.
 
 But there's something strange. Why is it only twice as fast in one column and almost seven times as fast in the other?
 
 Because in the first one, **the usual loop was already fast**. Changing one number doesn't depend on the others, so the processor starts on the next one without waiting for the previous one to finish.
 
-In the sum it does have to wait: each addition needs the previous total. With lanes, every wait covers eight numbers. But that changes the order of the additions, and with decimal numbers the result changes a little. That's for you to decide. When you use `vectorize`, you decide.
+In the sum it does have to wait: each addition needs the previous total. With lanes, every wait covers eight numbers. But that changes the order of the additions, and with decimal numbers the result changes a little. That's for you to decide. Using `vectorize` is how you say yes.
 
 ### 4 · What you can't divide up
 
@@ -172,7 +172,7 @@ Your computer has several **cores**, and so far we've only used one. What if we 
 
 ::::{div}
 :class: afondo
-6. **The expensive remainder.** With 64 lanes and 63 numbers, how many calls are there? And with 8 lanes? What does that tell you about asking for very large widths for short lists?
+6. **The expensive remainder.** With 64 lanes and 63 numbers, how many calls are there? And with 8 lanes? What does that tell you about asking for a very large width when the list is short?
 ::::
 
 ## Answers
@@ -210,5 +210,5 @@ Your computer has several **cores**, and so far we've only used one. What if we 
 
 ::::{div}
 :class: afondo
-6. With 64 lanes, **63** calls, one at a time: not a single batch fits. With 8, seven batches and seven loose ones: **14**. If the list is short, a large width gains you nothing.
+6. With 64 lanes, **63** calls, one at a time: not a single batch fits. With 8, seven batches and seven numbers left over: **14**. If the list is short, a large width gains you nothing.
 ::::

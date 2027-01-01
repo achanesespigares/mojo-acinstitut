@@ -47,7 +47,7 @@ There's only one `paint` function. How will it know which formula to use?
 ```{anywidget} ../widgets/datos.mjs
 {"archivo":"datos/trazas/11-traits-1.json","titulo":"Two walls, one function","etiqueta":"1 · Traits","idea":"Look at the title of the `paint` box: it says which shape it's working for.",
 "notas":{
-"28":"A square with 5-meter sides. The `paint` for squares is called.",
+"28":"A square with 5-meter sides. The program calls the `paint` for squares.",
 "23":["It asks for the area. Since the wall is a `Square`, it goes to its `area`.","Now the wall is a `Rectangle`, and the same line goes to another `area`."],
 "10":"Side times side.",
 "19":"Base times height.",

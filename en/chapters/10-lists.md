@@ -141,7 +141,7 @@ Mojo has a type for that: **`Optional[Int]`**, which is an integer **or nothing*
 "5":"It returns `None`: there's nothing to say.",
 "12":"`if eight` asks whether there's a value. Yes.",
 "13":"You get it out with `.value()`.",
-"14":"`if not ten`: there's no value, so the `if` runs.",
+"14":"`if not ten`: there's no value, so the block inside runs.",
 "15":"And it says so."}}
 ```
 
@@ -166,7 +166,7 @@ The coat check has a trick. It doesn't look for your name among all the others: 
 {"archivo":"datos/trazas/10-lists-5.json","titulo":"From name to slot","etiqueta":"5 · In depth","idea":"The 16 slots are the actual ones, read from memory. See which one each name lands in.","tabla":true,
 "notas":{
 "2":"One pair. Why did it go to that slot? Look at the calculation below the table.",
-"3":"Leo goes to another one: not after Ana, but wherever his number says.",
+"3":"Leo goes to another slot: not after Ana, but wherever his number says.",
 "4":"And Vic.",
 "5":"And Pol.",
 "6":"To find Pol, it works out his number and goes straight to his slot. It doesn't look at any others."}}

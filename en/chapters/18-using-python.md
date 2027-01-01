@@ -109,7 +109,7 @@ We calculate a million square roots. First, asking Python for them one by one. T
 
 **More than a hundred times longer.** And Python isn't slow at calculating a square root. What costs you is the trip: preparing the claim ticket, calling, waiting, bringing the number over, and translating it. A million times.
 
-So the rule is the same as for any trip: **take only a few, and pack a full suitcase**. Instead of asking for a million square roots, ask for one big thing.
+So the rule is the same as for any trip: **go just a few times, and pack a full suitcase**. Instead of asking for a million square roots, ask for one big thing.
 
 ::::{div}
 :class: afondo

@@ -17,7 +17,7 @@ The other: “here, and if you see anything wrong, correct it”. You trust your
 
 In neither case have you made photocopies. And in neither case have the notes stopped being yours.
 
-One thing, though: you can let ten people **read** them at once. But you can't let two people **correct** them at once. You'd end up with a mess.
+One thing, though: ten people can **read** them at once, but two people can't **correct** them at once. You'd end up with a mess.
 
 ## The question
 
