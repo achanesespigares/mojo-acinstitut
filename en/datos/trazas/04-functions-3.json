@@ -1,0 +1,1 @@
+{"mojo":"1.3.0","codigo":"def add_point(grade: Float64):\n    grade = grade + 1\n\n\ndef main():\n    var exam = 6.0\n    add_point(exam)\n    print(exam)","salida":"","error":"04-functions-3.mojo:2:5: error: expression must be mutable in assignment\n    grade = grade + 1\n    ^~~~~\n/tmp/mj/v/bin/mojo: error: failed to parse the provided Mojo source module","pasos":[]}

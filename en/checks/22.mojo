@@ -26,7 +26,7 @@ def black(limit: Int) -> Int:
     for f in range(180):
         for k in range(240):
             var cx = -2.2 + 3.2 * Float64(k) / 239
-            var cy = 1.2 - 2.4 * Float64(r) / 179
+            var cy = 1.2 - 2.4 * Float64(f) / 179
             var x = 0.0
             var y = 0.0
             var n = 0
@@ -45,6 +45,6 @@ def main() raises:
     for f in range(25):
         var line = String()
         for k in range(70):
-            var n = julia(-1.6 + 3.2 * Float64(k) / 69, 1.0 - 2.0 * Float64(r) / 24, 100)
+            var n = julia(-1.6 + 3.2 * Float64(k) / 69, 1.0 - 2.0 * Float64(f) / 24, 100)
             line += "#" if n == 100 else "+" if n > 24 else "." if n > 7 else " "
         print(line)

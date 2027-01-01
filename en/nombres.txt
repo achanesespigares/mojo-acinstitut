@@ -308,9 +308,9 @@ ALTO⟹HEIGHT
 TOPE⟹LIMIT
 imagen⟹image
 [22] pasos⟹steps
-[22] $def fila(f: Int)⟹def row(r: Int)
-[22] $Float64(f)⟹Float64(r)
-[22] $f * ANCHO + c⟹r * WIDTH + c
+[22-2] $def fila(f: Int)⟹def row(r: Int)
+[22-2] $Float64(f)⟹Float64(r)
+[22-2] $f * ANCHO + c⟹r * WIDTH + c
 "hecho"⟹"done"
 [09] $'self.veces'⟹'self.times'
 [11] $lanza(Paloma())      # struct Paloma(Volador)⟹launch(Pigeon())      # struct Pigeon(Flyer)
