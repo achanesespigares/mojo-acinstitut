@@ -264,8 +264,8 @@ Measured on the same computer, with Mojo 1.3, NumPy 2.5 on Python 3.13, and GCC 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"c","ruta":"/en/chapters/optimizer","texto":"The other side of the lever: GCC puts in the lanes all by itself, and you can see them in the assembly."},
-{"libro":"matlab","ruta":"/capitulos/vectorizar","texto":"From the loop to the operation with the whole vector, and how much you actually gain."},
-{"libro":"matlab","ruta":"/capitulos/indices-mascaras","texto":"Masks, for asking every element at once."},
+{"libro":"matlab","ruta":"/en/chapters/vectorizing","texto":"From the loop to the operation with the whole vector, and how much you actually gain."},
+{"libro":"matlab","ruta":"/en/chapters/indices-and-masks","texto":"Masks, for asking every element at once."},
 {"libro":"julia","ruta":"/en/chapters/performance","texto":"A language where writing the loop is already fast, and the reason why."}
 ]}
 ```

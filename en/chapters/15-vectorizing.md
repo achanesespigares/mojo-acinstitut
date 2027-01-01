@@ -138,7 +138,7 @@ You can also ask it to do several batches per pass, with `vectorize[8, unroll_fa
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"matlab","ruta":"/capitulos/vectorizar","texto":"Writing the operation on the whole vector, without a loop."},
+{"libro":"matlab","ruta":"/en/chapters/vectorizing","texto":"Writing the operation on the whole vector, without a loop."},
 {"libro":"python","ruta":"/en/chapters/functions-as-values","texto":"Functions that are passed to other functions, and the ones that take something along from outside."},
 {"libro":"c","ruta":"/en/chapters/optimizer","texto":"Which loops GCC vectorizes on its own, and which ones it doesn't."}
 ]}

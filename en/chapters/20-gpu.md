@@ -162,7 +162,7 @@ mojo build --print-supported-accelerators
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"julia","ruta":"/en/chapters/parallelism","texto":"Dividing work among cores, the step before the card."},
-{"libro":"matlab","ruta":"/capitulos/rendimiento","texto":"The ceiling of parallelism, with numbers."},
+{"libro":"matlab","ruta":"/en/chapters/performance","texto":"The ceiling of parallelism, with numbers."},
 {"libro":"cpp","ruta":"/en/chapters/threads","texto":"Threads on the processor, with the language CUDA came from."}
 ]}
 ```
