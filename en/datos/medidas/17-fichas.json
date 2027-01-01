@@ -1,0 +1,1 @@
+{"que":"adding up two million grades, in ns: from a list of 64-byte cards, from a list of grades, and copying the 4096 × 4096 matrix","como":"five runs; medians of 21 and of 9","procesador":"Intel(R) Xeon(R) Processor @ 2.30GHz","nucleos":2,"mojo":"1.3.0","fecha":"2026-12-24","medianas":{"fichas":7838778,"notas":2563154,"copia":20602505}}

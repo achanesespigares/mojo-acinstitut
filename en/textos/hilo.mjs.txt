@@ -1,0 +1,4 @@
+# Los libros que todavía no están en inglés lo dicen. Los que sí, llevan en el capítulo una ruta que empieza por /en/.
+"<b>" + esc(l.nombre) + (listo⟹"<b>" + esc(l.nombre) + (/^\/en\//.test(h.ruta || "") ? "" : " (in Spanish)") + (listo
+en preparación⟹coming soon
+El mismo hilo en otros libros</p>⟹The same thread in other books</p>

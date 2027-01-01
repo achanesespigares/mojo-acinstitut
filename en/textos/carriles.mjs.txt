@@ -1,0 +1,22 @@
+# widgets/carriles.mjs · una frase por línea: español⟹inglés
+aria-label="Paso anterior"⟹aria-label="Previous step"
+cr-sigue">Paso ▶<⟹cr-sigue">Step ▶<
+cr-play">Reproducir<⟹cr-play">Play<
+title="Pantalla completa, para clase">Proyectar<⟹title="Full screen, for class">Present<
+> Modo predicción<⟹> Prediction mode<
+<span>Los carriles</span>⟹<span>The lanes</span>
+<span>En la pantalla</span>⟹<span>On the screen</span>
+"La lista " + lista⟹"The list " + lista
+"de uno en uno"⟹"one at a time"
+" a la vez"⟹" at once"
+"línea " + p.linea⟹"line " + p.linea
+"¿Qué cambiará al ejecutar esta línea? Piénsalo y pulsa **Paso ▶**."⟹"What will change when this line runs? Think about it and press **Step ▶**."
+"vuelta " + p.vuelta⟹"pass " + p.vuelta
+"bucle terminado: " + p.vuelta + " vueltas"⟹"loop finished: " + p.vuelta + " passes"
+¿Qué habrá en cada carril?⟹What will be in each lane?
+"carril " + j : "valor"⟹"lane " + j : "value"
+"Paso " + (k + 1) + " de " + N⟹"Step " + (k + 1) + " of " + N
+q(".cr-play").textContent = "Reproducir"⟹q(".cr-play").textContent = "Play"
+"Pausa"⟹"Pause"
+"Cargando el visualizador…"⟹"Loading the viewer…"
+"No se ha podido cargar el visualizador ("⟹"The viewer couldn't be loaded ("
